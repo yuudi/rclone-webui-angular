@@ -1,9 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Observable, lastValueFrom, of } from 'rxjs';
 
 import { MatDialog } from '@angular/material/dialog';
 
+import { AsyncPipe } from '@angular/common';
+import { MatAnchor } from '@angular/material/button';
+import { BackendInfoComponent } from './backend-info/backend-info.component';
 import { Backend, BackendUsage } from './backend.model';
 import { BackendService } from './backend.service';
 import { NewBackendNameComponent } from './new-backend-name/new-backend-name.component';
@@ -15,6 +18,7 @@ const Unmeasured = null;
   selector: 'app-backend',
   templateUrl: './backend.component.html',
   styleUrls: ['./backend.component.scss'],
+  imports: [MatAnchor, RouterLink, BackendInfoComponent, AsyncPipe],
 })
 export class BackendComponent implements OnInit {
   backendList: {

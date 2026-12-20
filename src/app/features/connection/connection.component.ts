@@ -1,21 +1,34 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
 
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
+import { AsyncPipe } from '@angular/common';
+import { MatButton } from '@angular/material/button';
+import { MatActionList, MatDivider, MatListItem } from '@angular/material/list';
 import {
   Connection,
   ConnectionService,
   NotSaved,
 } from 'src/app/cores/remote-control/connection.service';
+import { ConnectionEditorComponent } from './connection-editor/connection-editor.component';
 import { PromptPasswordComponent } from './prompt-password/prompt-password.component';
 
 @Component({
   selector: 'app-connection',
   templateUrl: './connection.component.html',
   styleUrls: ['./connection.component.scss'],
+  imports: [
+    MatActionList,
+    MatDivider,
+    MatListItem,
+    MatButton,
+    RouterLink,
+    ConnectionEditorComponent,
+    AsyncPipe,
+  ],
 })
 export class ConnectionComponent implements OnInit {
   connections$?: Observable<Connection[]>;

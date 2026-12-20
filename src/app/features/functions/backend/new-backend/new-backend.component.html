@@ -26,9 +26,7 @@
                 <mat-selection-list
                   multiple="false"
                   (selectionChange)="
-                    providerSelectedChanged(
-                      $event.options.values().next().value.value
-                    )
+                    providerSelectedChanged($event.options[0]?.value)
                   "
                 >
                   @for (
@@ -87,7 +85,7 @@
                 (option.Advanced && !showAdvancedOptions) ||
                 (providerSelected?.Name === "s3" &&
                   option.Provider &&
-                  option.Provider !== providerOptions?.["provider"])
+                  option.Provider !== providerOptions["provider"])
               )
             ) {
               <div class="new-backend__option-field">
@@ -172,7 +170,7 @@
     <mat-step>
       <ng-template matStepLabel i18n>Save</ng-template>
       <ng-template matStepContent>
-        @if (providerNeedAuth && !providerOptions?.["token"]) {
+        @if (providerNeedAuth && !providerOptions["token"]) {
           <div>
             <span i18n
               >You will be redirected to the provider's website to authorize,

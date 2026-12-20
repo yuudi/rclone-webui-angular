@@ -1,9 +1,13 @@
 import { Component, EventEmitter, Output } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatInput } from '@angular/material/input';
+import { MatOption, MatSelect } from '@angular/material/select';
 
 @Component({
   selector: 'app-easy-cron',
   templateUrl: './easy-cron.component.html',
   styleUrls: ['./easy-cron.component.scss'],
+  imports: [MatInput, FormsModule, MatSelect, MatOption],
 })
 export class EasyCronComponent {
   @Output() valueChange = new EventEmitter<string>();

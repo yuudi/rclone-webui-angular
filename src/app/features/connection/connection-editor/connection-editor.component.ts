@@ -2,6 +2,8 @@ import { Component, Input, OnChanges, OnInit } from '@angular/core';
 import {
   AsyncValidatorFn,
   FormBuilder,
+  FormsModule,
+  ReactiveFormsModule,
   ValidatorFn,
   Validators,
 } from '@angular/forms';
@@ -9,6 +11,10 @@ import { Router } from '@angular/router';
 
 import { MatSnackBar } from '@angular/material/snack-bar';
 
+import { MatButton } from '@angular/material/button';
+import { MatCheckbox } from '@angular/material/checkbox';
+import { MatError, MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
 import {
   Connection,
   ConnectionService,
@@ -22,6 +28,16 @@ import { environment } from 'src/environments/environment';
   selector: 'app-connection-editor',
   templateUrl: './connection-editor.component.html',
   styleUrls: ['./connection-editor.component.scss'],
+  imports: [
+    FormsModule,
+    ReactiveFormsModule,
+    MatFormField,
+    MatLabel,
+    MatInput,
+    MatError,
+    MatCheckbox,
+    MatButton,
+  ],
 })
 export class ConnectionEditorComponent implements OnInit, OnChanges {
   @Input() connection?: Connection;

@@ -10,12 +10,23 @@ import {
 import { lastValueFrom } from 'rxjs';
 
 import { MatDialog } from '@angular/material/dialog';
-import { MatSelectionList } from '@angular/material/list';
-import { MatMenuTrigger } from '@angular/material/menu';
+import {
+  MatDivider,
+  MatListItemIcon,
+  MatListItemLine,
+  MatListItemTitle,
+  MatListOption,
+  MatSelectionList,
+} from '@angular/material/list';
+import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
+import { DatePipe, NgClass, NgStyle } from '@angular/common';
+import { MatIcon } from '@angular/material/icon';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { RemoteControlService } from 'src/app/cores/remote-control/remote-control.service';
 import { environment } from 'src/environments/environment';
+import { BytesPipeStandalone } from '../../../../shared/bytes.pipe';
 import { FsInfo } from '../../backend/backend.model';
 import {
   AppClipboard,
@@ -27,6 +38,8 @@ import {
 import { ExplorerService } from '../explorer.service';
 import { CopyDialogComponent } from './copy-dialog/copy-dialog.component';
 import { DeleteConfirmDialogComponent } from './delete-confirm-dialog/delete-confirm-dialog.component';
+import { FileIconPipe } from './file-icon.pipe';
+import { PathSplitterComponent } from './path-splitter/path-splitter.component';
 import { RenameDialogComponent } from './rename-dialog/rename-dialog.component';
 
 const Loading = undefined;
@@ -36,6 +49,25 @@ type Loading = undefined;
   selector: 'app-explorer-viewer[backend][path]',
   templateUrl: './explorer-viewer.component.html',
   styleUrls: ['./explorer-viewer.component.scss'],
+  imports: [
+    PathSplitterComponent,
+    MatProgressSpinner,
+    MatSelectionList,
+    MatListOption,
+    NgClass,
+    MatIcon,
+    MatListItemIcon,
+    MatListItemTitle,
+    MatListItemLine,
+    MatDivider,
+    MatMenuTrigger,
+    NgStyle,
+    MatMenu,
+    MatMenuItem,
+    DatePipe,
+    BytesPipeStandalone,
+    FileIconPipe,
+  ],
 })
 export class ExplorerViewerComponent implements OnInit, OnChanges {
   @Input() backend!: string;

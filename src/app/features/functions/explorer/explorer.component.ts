@@ -4,10 +4,19 @@ import { ActivatedRoute } from '@angular/router';
 import { first, lastValueFrom } from 'rxjs';
 
 import { MatDialog } from '@angular/material/dialog';
-import { MatIconRegistry } from '@angular/material/icon';
+import { MatIcon, MatIconRegistry } from '@angular/material/icon';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
+import { AsyncPipe } from '@angular/common';
+import { MatBadge } from '@angular/material/badge';
+import { MatIconButton } from '@angular/material/button';
+import { MatCard, MatCardContent, MatCardHeader } from '@angular/material/card';
+import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
+import { MatTab, MatTabGroup, MatTabLabel } from '@angular/material/tabs';
+import { MatToolbar } from '@angular/material/toolbar';
+import { MatTooltip } from '@angular/material/tooltip';
 import { BackendService } from '../backend/backend.service';
+import { ExplorerViewerComponent } from './explorer-viewer/explorer-viewer.component';
 import { RenameDialogComponent } from './explorer-viewer/rename-dialog/rename-dialog.component';
 import { AppClipboard, ExplorerView } from './explorer.model';
 import { ExplorerService } from './explorer.service';
@@ -18,6 +27,24 @@ type ViewsGroup = { tabs: ExplorerView[]; currentTab: number };
   selector: 'app-explorer',
   templateUrl: './explorer.component.html',
   styleUrls: ['./explorer.component.scss'],
+  imports: [
+    MatCard,
+    MatCardHeader,
+    MatToolbar,
+    MatIconButton,
+    MatTooltip,
+    MatIcon,
+    MatMenuTrigger,
+    MatBadge,
+    MatMenu,
+    MatMenuItem,
+    MatCardContent,
+    MatTabGroup,
+    MatTab,
+    MatTabLabel,
+    ExplorerViewerComponent,
+    AsyncPipe,
+  ],
 })
 export class ExplorerComponent implements OnInit {
   viewsGroups: ViewsGroup[] = [{ tabs: [], currentTab: 0 }]; // Initially, there is one group with no view.

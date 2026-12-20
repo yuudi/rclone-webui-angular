@@ -1,12 +1,52 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, Validators } from '@angular/forms';
+import {
+  FormControl,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { Router } from '@angular/router';
 
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
+import { AsyncPipe } from '@angular/common';
+import {
+  MatAutocomplete,
+  MatAutocompleteTrigger,
+} from '@angular/material/autocomplete';
+import { MatButton, MatIconButton } from '@angular/material/button';
+import {
+  MatCard,
+  MatCardActions,
+  MatCardContent,
+} from '@angular/material/card';
+import {
+  MatFormField,
+  MatLabel,
+  MatSuffix,
+} from '@angular/material/form-field';
+import { MatIcon } from '@angular/material/icon';
+import { MatInput } from '@angular/material/input';
+import {
+  MatDivider,
+  MatListItemLine,
+  MatListItemTitle,
+  MatListOption,
+  MatSelectionList,
+} from '@angular/material/list';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { MatOption } from '@angular/material/select';
+import {
+  MatStep,
+  MatStepContent,
+  MatStepLabel,
+  MatStepper,
+  MatStepperNext,
+} from '@angular/material/stepper';
 import { ConnectionService } from 'src/app/cores/remote-control/connection.service';
 import { AppStorageService } from 'src/app/cores/storage';
+import { SearchPipe } from 'src/app/shared/search.pipe';
 import { SimpleDialogComponent } from 'src/app/shared/simple-dialog/simple-dialog.component';
 import { AppProvider } from './new-backend.model';
 import { NewBackendService } from './new-backend.service';
@@ -15,6 +55,36 @@ import { NewBackendService } from './new-backend.service';
   selector: 'app-new-backend',
   templateUrl: './new-backend.component.html',
   styleUrls: ['./new-backend.component.scss'],
+  imports: [
+    MatCard,
+    MatStepper,
+    MatStep,
+    MatStepLabel,
+    MatFormField,
+    MatLabel,
+    MatInput,
+    FormsModule,
+    MatIconButton,
+    MatSuffix,
+    MatIcon,
+    MatCardContent,
+    MatSelectionList,
+    MatListOption,
+    MatListItemTitle,
+    MatListItemLine,
+    MatButton,
+    MatStepperNext,
+    MatStepContent,
+    MatCardActions,
+    MatDivider,
+    MatAutocompleteTrigger,
+    MatAutocomplete,
+    MatOption,
+    ReactiveFormsModule,
+    MatProgressSpinner,
+    AsyncPipe,
+    SearchPipe,
+  ],
 })
 export class NewBackendComponent implements OnInit {
   stepperSelectedIndex = 0;
@@ -58,7 +128,9 @@ export class NewBackendComponent implements OnInit {
     this.requiredFieldHint = false;
   }
 
-  providerSelectedChanged(provider: AppProvider) {
+  providerSelectedChanged(provider?: AppProvider) {
+    if (!provider) return;
+
     this.providerSelected = provider;
     this.resetProviderOptions();
     this.providerNeedAuth = provider.Options.some(

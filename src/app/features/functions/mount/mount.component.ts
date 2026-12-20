@@ -4,6 +4,18 @@ import { Observable, lastValueFrom } from 'rxjs';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
+import { AsyncPipe } from '@angular/common';
+import { MatButton, MatIconButton } from '@angular/material/button';
+import { MatCard } from '@angular/material/card';
+import { MatIcon } from '@angular/material/icon';
+import {
+  MatDivider,
+  MatList,
+  MatListItem,
+  MatListItemLine,
+} from '@angular/material/list';
+import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { environment } from 'src/environments/environment';
 import { BackendService } from '../backend/backend.service';
 import { ExplorerService } from '../explorer/explorer.service';
@@ -14,6 +26,21 @@ import { NewMountDialogComponent } from './new-mount-dialog/new-mount-dialog.com
   selector: 'app-mount',
   templateUrl: './mount.component.html',
   styleUrls: ['./mount.component.scss'],
+  imports: [
+    MatButton,
+    MatIcon,
+    MatCard,
+    MatList,
+    MatListItem,
+    MatListItemLine,
+    MatSlideToggle,
+    MatIconButton,
+    MatMenuTrigger,
+    MatMenu,
+    MatMenuItem,
+    MatDivider,
+    AsyncPipe,
+  ],
 })
 export class MountComponent implements OnInit {
   settings$?: Observable<MountSetting[]>;

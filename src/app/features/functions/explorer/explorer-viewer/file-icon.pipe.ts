@@ -1,9 +1,7 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { DirectoryItem } from '../explorer.model';
 
-@Pipe({
-  name: 'fileIcon',
-})
+@Pipe({ name: 'fileIcon' })
 export class FileIconPipe implements PipeTransform {
   transform(value: DirectoryItem): string {
     if (value.IsDir) {

@@ -1,8 +1,33 @@
 import { Component, Inject } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 
-import { MAT_DIALOG_DATA, MatDialog } from '@angular/material/dialog';
+import {
+  MAT_DIALOG_DATA,
+  MatDialog,
+  MatDialogActions,
+  MatDialogClose,
+  MatDialogContent,
+  MatDialogTitle,
+} from '@angular/material/dialog';
 
+import { CdkScrollable } from '@angular/cdk/scrolling';
+import { MatButton, MatIconButton } from '@angular/material/button';
+import { MatCheckbox } from '@angular/material/checkbox';
+import {
+  MatFormField,
+  MatLabel,
+  MatSuffix,
+} from '@angular/material/form-field';
+import { MatIcon } from '@angular/material/icon';
+import { MatInput } from '@angular/material/input';
+import { MatOption, MatSelect } from '@angular/material/select';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { MatTooltip } from '@angular/material/tooltip';
 import { jsonStringValidator } from 'src/app/shared/json-string-validator.directive';
 import { SimpleDialogComponent } from 'src/app/shared/simple-dialog/simple-dialog.component';
 import { environment } from 'src/environments/environment';
@@ -11,6 +36,27 @@ import { environment } from 'src/environments/environment';
   selector: 'app-new-mount-dialog',
   templateUrl: './new-mount-dialog.component.html',
   styleUrls: ['./new-mount-dialog.component.scss'],
+  imports: [
+    MatDialogTitle,
+    FormsModule,
+    CdkScrollable,
+    MatDialogContent,
+    ReactiveFormsModule,
+    MatFormField,
+    MatLabel,
+    MatSelect,
+    MatOption,
+    MatSlideToggle,
+    MatInput,
+    MatCheckbox,
+    MatButton,
+    MatIcon,
+    MatIconButton,
+    MatTooltip,
+    MatSuffix,
+    MatDialogActions,
+    MatDialogClose,
+  ],
 })
 export class NewMountDialogComponent {
   mountForm = this.fb.nonNullable.group({

@@ -10,9 +10,7 @@ import {
 
 import { Subject, bufferTime, filter } from 'rxjs';
 
-@Directive({
-  selector: '[appSingleClick]',
-})
+@Directive({ selector: '[appSingleClick]' })
 export class SingleClickDirective implements OnInit, OnDestroy {
   @Input() appSingleClickDelay = 500;
   @Output() appSingleClick = new EventEmitter<MouseEvent>();

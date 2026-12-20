@@ -8,6 +8,10 @@ import {
   Output,
   ViewChild,
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { MatButton, MatIconButton } from '@angular/material/button';
+import { MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
@@ -15,6 +19,15 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   selector: 'app-path-splitter[backend][path]',
   templateUrl: './path-splitter.component.html',
   styleUrls: ['./path-splitter.component.scss'],
+  imports: [
+    MatButton,
+    MatIconButton,
+    MatIcon,
+    MatFormField,
+    MatLabel,
+    MatInput,
+    FormsModule,
+  ],
 })
 export class PathSplitterComponent implements OnInit, OnChanges {
   @Input() backend!: string;

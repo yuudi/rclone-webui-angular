@@ -9,6 +9,8 @@ import {
 import {
   AsyncValidatorFn,
   FormBuilder,
+  FormsModule,
+  ReactiveFormsModule,
   ValidationErrors,
   Validators,
 } from '@angular/forms';
@@ -23,12 +25,29 @@ import {
   switchMap,
 } from 'rxjs';
 
+import { MatError, MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { MatOption, MatSelect } from '@angular/material/select';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { CronService, Task } from '../cron.service';
+import { EasyCronComponent } from './easy-cron/easy-cron.component';
 
 @Component({
   selector: 'app-cron-editor',
   templateUrl: './cron-editor.component.html',
   styleUrls: ['./cron-editor.component.scss'],
+  imports: [
+    FormsModule,
+    ReactiveFormsModule,
+    MatSlideToggle,
+    EasyCronComponent,
+    MatFormField,
+    MatLabel,
+    MatInput,
+    MatError,
+    MatSelect,
+    MatOption,
+  ],
 })
 export class CronEditorComponent implements OnInit, OnDestroy {
   cronForm = this.fb.nonNullable.group({

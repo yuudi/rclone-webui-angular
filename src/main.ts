@@ -1,9 +1,34 @@
 /// <reference types="@angular/localize" />
 
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+import { provideHttpClient } from '@angular/common/http';
+import { isDevMode } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideAnimations } from '@angular/platform-browser/animations';
+import {
+  NoPreloading,
+  PreloadAllModules,
+  provideRouter,
+  withHashLocation,
+  withPreloading,
+} from '@angular/router';
+import { provideServiceWorker } from '@angular/service-worker';
 
-import { AppModule } from './app/app.module';
+import { AppComponent } from './app/app.component';
+import { routes } from './app/app.routes';
+import { environment } from './environments/environment';
 
-platformBrowserDynamic()
-  .bootstrapModule(AppModule)
-  .catch((err) => console.error(err));
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideHttpClient(),
+    provideAnimations(),
+    provideRouter(
+      routes,
+      withHashLocation(),
+      withPreloading(environment.prefetch ? PreloadAllModules : NoPreloading),
+    ),
+    provideServiceWorker('ngsw-worker.js', {
+      enabled: !isDevMode() && environment.useServiceWorker,
+      registrationStrategy: 'registerWhenStable:30000',
+    }),
+  ],
+}).catch((error) => console.error(error));
