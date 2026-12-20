@@ -339,8 +339,8 @@
         <target state="translated"> 本地文件 </target>
       </trans-unit>
       <trans-unit id="2109484463693647579" datatype="html">
-        <source> click <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;library_add&quot; class=&quot;material-icons-outlined&quot; &gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="t"/> to open a backend </source>
-        <target state="translated"> 点击<x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;library_add&quot; class=&quot;material-icons-outlined&quot; &gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="t"/> ，打开一个储存池 </target>
+        <source> click <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;library_add&quot; class=&quot;material-icons-outlined&quot; &gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;"/> to open a backend </source>
+        <target state="new"> 点击<x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;library_add&quot; class=&quot;material-icons-outlined&quot; &gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="t"/> ，打开一个储存池 </target>
       </trans-unit>
       <trans-unit id="7819314041543176992" datatype="html">
         <source>Close</source>
@@ -595,58 +595,6 @@
       <trans-unit id="1558461139634843126" datatype="html">
         <source>Scheduled Jobs</source>
         <target state="translated">计划任务</target>
-      </trans-unit>
-      <trans-unit id="9153452608611372640" datatype="html">
-        <source> Advanced Cron Expression </source>
-        <target state="translated"> 高级 Cron 表达式 </target>
-      </trans-unit>
-      <trans-unit id="8797571140213982792" datatype="html">
-        <source>CRON Expression</source>
-        <target state="translated">CRON 表达式</target>
-      </trans-unit>
-      <trans-unit id="1950868348901927527" datatype="html">
-        <source> Please enter a valid CRON expression </source>
-        <target state="translated">请输入有效的 CRON 表达式</target>
-      </trans-unit>
-      <trans-unit id="1283895920974679461" datatype="html">
-        <source>Operation</source>
-        <target state="translated">操作</target>
-      </trans-unit>
-      <trans-unit id="8233354833414258314" datatype="html">
-        <source> Sync (Delete items that is not present at source) </source>
-        <target state="translated"> 同步（删除源中不存在的项目） </target>
-      </trans-unit>
-      <trans-unit id="1859677652107567652" datatype="html">
-        <source> Copy (Keep items that is not present at source) </source>
-        <target state="translated"> 复制（保留源中不存在的项目） </target>
-      </trans-unit>
-      <trans-unit id="617331019136138957" datatype="html">
-        <source> Bi-direction Sync </source>
-        <target state="translated"> 双向同步 </target>
-      </trans-unit>
-      <trans-unit id="23518581647153834" datatype="html">
-        <source>from</source>
-        <target state="translated">从</target>
-      </trans-unit>
-      <trans-unit id="3207050836358092212" datatype="html">
-        <source>to</source>
-        <target state="translated">到</target>
-      </trans-unit>
-      <trans-unit id="8293670171001042991" datatype="html">
-        <source>every</source>
-        <target state="translated">每</target>
-      </trans-unit>
-      <trans-unit id="5689442636734876664" datatype="html">
-        <source>hour</source>
-        <target state="translated">小时</target>
-      </trans-unit>
-      <trans-unit id="6320319413541466015" datatype="html">
-        <source>day</source>
-        <target state="translated">天</target>
-      </trans-unit>
-      <trans-unit id="5338673541028692262" datatype="html">
-        <source>at</source>
-        <target state="translated">于</target>
       </trans-unit>
       <trans-unit id="7693034132286462542" datatype="html">
         <source> New Cron Job </source>
