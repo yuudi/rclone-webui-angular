@@ -78,9 +78,9 @@
   >
     <mat-icon
       [fontIcon]="
-        theme === 'light'
+        theme() === 'light'
           ? 'light_mode'
-          : theme === 'dark'
+          : theme() === 'dark'
             ? 'dark_mode'
             : 'brightness_auto'
       "

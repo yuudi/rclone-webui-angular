@@ -1,5 +1,5 @@
 import { OverlayContainer } from '@angular/cdk/overlay';
-import { Component, HostBinding, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 
 import { MatIcon, MatIconRegistry } from '@angular/material/icon';
@@ -16,7 +16,8 @@ type Theme = 'light' | 'dark' | 'auto';
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss'],
+  styleUrl: './app.component.scss',
+  host: { '[class]': 'className()' },
   imports: [
     MatToolbar,
     MatIconButton,
@@ -31,11 +32,11 @@ type Theme = 'light' | 'dark' | 'auto';
   ],
 })
 export class AppComponent implements OnInit {
-  @HostBinding('class') className = '';
+  protected readonly className = signal('');
 
   showRemoteSetting = environment.showRemoteSetting;
   showScheduledJobs = environment.electron;
-  theme: Theme = 'auto';
+  protected readonly theme = signal<Theme>('auto');
   languages = [
     {
       display: 'English',
@@ -209,7 +210,7 @@ export class AppComponent implements OnInit {
 
   activateThemeSetting(theme: Theme) {
     localStorage.setItem('rwa-theme', theme);
-    this.theme = theme;
+    this.theme.set(theme);
     if (theme === 'light') {
       this.activeLightTheme();
     } else if (theme === 'dark') {
@@ -229,12 +230,12 @@ export class AppComponent implements OnInit {
   }
 
   activeDarkTheme() {
-    this.className = 'dark-theme dark-theme-basic';
+    this.className.set('dark-theme dark-theme-basic');
     this.overlay.getContainerElement().classList.add('dark-theme');
   }
 
   activeLightTheme() {
-    this.className = '';
+    this.className.set('');
     this.overlay.getContainerElement().classList.remove('dark-theme');
   }
 
