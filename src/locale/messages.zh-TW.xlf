@@ -1,23 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
-  <file source-language="en" datatype="plaintext" original="ng2.template" target-language="ru">
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en-US" target-language="zh-TW" datatype="plaintext" original="ng2.template">
     <body>
       <trans-unit id="2102825898069375693" datatype="html">
         <source>Menu</source>
-        <target state="translated">Меню</target>
+        <target state="translated">菜單</target>
       </trans-unit>
       <trans-unit id="6570363013146073520" datatype="html">
         <source>Dashboard</source>
-        <target state="translated">Панель Управления</target>
+        <target state="translated">儀表板</target>
       </trans-unit>
       <trans-unit id="3152486099939084158" datatype="html">
         <source>Drives</source>
-        <target state="translated">Диски</target>
+        <target state="translated">驅動器</target>
+      </trans-unit>
+      <trans-unit id="3193976279273491157" datatype="html">
+        <source>Actions</source>
+        <target state="translated">操作</target>
       </trans-unit>
       <trans-unit id="2849267946273310379" datatype="html">
         <source>Mounting</source>
-        <target state="translated">Монтаж</target>
+        <target state="translated">掛載</target>
         <note>noun</note>
+        <note priority="1" from="description">noun</note>
       </trans-unit>
       <trans-unit id="7730992219911127538" datatype="html">
         <source>Rclone WebUI</source>
@@ -25,116 +30,145 @@
       </trans-unit>
       <trans-unit id="487077452159084336" datatype="html">
         <source>Select Language</source>
-        <target state="translated">Выбор Языка</target>
+        <target state="translated">選擇語言</target>
       </trans-unit>
       <trans-unit id="2557623954339695776" datatype="html">
         <source>Connections</source>
-        <target state="translated">Соединения</target>
+        <target state="translated">連接</target>
       </trans-unit>
       <trans-unit id="4352526755847379280" datatype="html">
         <source>Source Code</source>
-        <target state="translated">Исходный Код</target>
+        <target state="translated">源代碼</target>
       </trans-unit>
       <trans-unit id="2649252321173430744" datatype="html">
         <source>Not Found</source>
-        <target state="translated">Не найдено</target>
+        <target state="translated">未發現</target>
+      </trans-unit>
+      <trans-unit id="5413372320913453629" datatype="html">
+        <source>Save path</source>
+        <target state="translated">儲存路徑</target>
       </trans-unit>
       <trans-unit id="542838625985791371" datatype="html">
         <source>return home</source>
-        <target state="translated">Вернуться на главную</target>
+        <target state="translated">返回首頁</target>
       </trans-unit>
       <trans-unit id="6488103466338737410" datatype="html">
         <source>Name already exists</source>
-        <target state="translated">Имя уже существует</target>
+        <target state="translated">名稱已存在</target>
       </trans-unit>
       <trans-unit id="12491435104517248" datatype="html">
         <source>Connection ID not found</source>
-        <target state="translated">ID соединения не найден</target>
+        <target state="translated">找不到連接ID</target>
+      </trans-unit>
+      <trans-unit id="7268512804642532973" datatype="html">
+        <source>Close <x id="tabName" equiv-text="label"/></source>
+        <target state="translated">關閉 <x id="tabName" equiv-text="label"/></target>
       </trans-unit>
       <trans-unit id="7285459956951862232" datatype="html">
         <source>Connection not found</source>
-        <target state="translated">Соединение не найдено</target>
+        <target state="translated">連接未找到</target>
       </trans-unit>
       <trans-unit id="2659934568888177208" datatype="html">
         <source>Connection has no authentication</source>
-        <target state="translated">Для этого соединения не настроена аутентификация</target>
+        <target state="translated">連接沒有身份驗證</target>
       </trans-unit>
       <trans-unit id="3013055597615607317" datatype="html">
         <source>Display Name</source>
-        <target state="translated">Отображаемое Имя</target>
+        <target state="translated">顯示名稱</target>
       </trans-unit>
       <trans-unit id="8505935423745518392" datatype="html">
         <source> Please enter a display name </source>
-        <target state="translated"> Пожалуйста, введите отображаемое имя </target>
+        <target state="translated"> 請輸入顯示名稱 </target>
       </trans-unit>
       <trans-unit id="300615299523179346" datatype="html">
         <source> A connection with this name already exists </source>
-        <target state="translated"> Соединение с таким именем уже существует </target>
+        <target state="translated"> 該名稱的連接已存在 </target>
       </trans-unit>
       <trans-unit id="6149473508047129471" datatype="html">
         <source>Remote Address</source>
-        <target state="translated">Удаленный Адрес</target>
+        <target state="translated">遠程地址</target>
       </trans-unit>
       <trans-unit id="4288365178410286526" datatype="html">
         <source> Please enter a valid address </source>
-        <target state="translated"> Пожалуйста, введите корректный адрес </target>
+        <target state="translated"> 請輸入有效地址 </target>
       </trans-unit>
       <trans-unit id="1431967982799746382" datatype="html">
         <source> This connection is not protected by a password </source>
-        <target state="translated"> Это соединение не защищено паролем </target>
+        <target state="translated"> 該連接未受到密碼保護 </target>
       </trans-unit>
       <trans-unit id="5248717555542428023" datatype="html">
         <source>Username</source>
-        <target state="translated">Имя Пользователя</target>
+        <target state="translated">用戶名</target>
       </trans-unit>
       <trans-unit id="1431416938026210429" datatype="html">
         <source>Password</source>
-        <target state="translated">Пароль</target>
+        <target state="translated">密碼</target>
       </trans-unit>
       <trans-unit id="7055385188245520959" datatype="html">
         <source> Remember Password </source>
-        <target state="translated"> Запомнить Пароль </target>
+        <target state="translated"> 記住密碼 </target>
+      </trans-unit>
+      <trans-unit id="7640416587392187464" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ selectedCount() }}"/> selected</source>
+        <target state="translated">已選取 <x id="INTERPOLATION" equiv-text="{{ selectedCount() }}"/> 個項目</target>
       </trans-unit>
       <trans-unit id="7673863024811381818" datatype="html">
         <source> Test Connection </source>
-        <target state="translated"> Проверка Соединения </target>
+        <target state="translated"> 測試連接 </target>
+      </trans-unit>
+      <trans-unit id="7679393301604850402" datatype="html">
+        <source>List view</source>
+        <target state="translated">清單檢視</target>
       </trans-unit>
       <trans-unit id="1545005867911976778" datatype="html">
         <source> Connect </source>
-        <target state="translated"> Соединить </target>
+        <target state="translated"> 連接 </target>
       </trans-unit>
       <trans-unit id="582119650624142213" datatype="html">
         <source>Connection successful</source>
-        <target state="translated">Соединение успешно</target>
+        <target state="translated">連接成功</target>
       </trans-unit>
       <trans-unit id="4448321183127826742" datatype="html">
         <source>Connection failed</source>
-        <target state="translated">Соединение не удалось</target>
+        <target state="translated">連接失敗</target>
       </trans-unit>
       <trans-unit id="8643396715708565201" datatype="html">
         <source>Connection failed:</source>
-        <target state="translated">Соединение не удалось:</target>
+        <target state="translated">連接失敗：</target>
       </trans-unit>
       <trans-unit id="8451342921207487014" datatype="html">
         <source>No connections</source>
-        <target state="translated">Нет соединений</target>
+        <target state="translated">沒有連接</target>
       </trans-unit>
       <trans-unit id="2903873185531053389" datatype="html">
         <source> New Connection </source>
-        <target state="translated"> Новое Соединение </target>
+        <target state="translated"> 新連接 </target>
         <note>create</note>
+        <note priority="1" from="description">create</note>
+      </trans-unit>
+      <trans-unit id="2906587845957718064" datatype="html">
+        <source>Local</source>
+        <target state="translated">本機</target>
       </trans-unit>
       <trans-unit id="1536087519743707362" datatype="html">
         <source>Dismiss</source>
-        <target state="translated">Отменить</target>
+        <target state="translated">忽略</target>
       </trans-unit>
       <trans-unit id="8191371354890763172" datatype="html">
         <source>Enter Password</source>
-        <target state="translated">Введите Пароль</target>
+        <target state="translated">輸入密碼</target>
       </trans-unit>
       <trans-unit id="2159130950882492111" datatype="html">
         <source>Cancel</source>
-        <target state="translated">Отмена</target>
+        <target state="translated">取消</target>
+      </trans-unit>
+      <trans-unit id="220382639454511076" datatype="html">
+        <source>Item actions for <x id="INTERPOLATION" equiv-text="item.Name"/></source>
+        <target state="translated"><x id="INTERPOLATION" equiv-text="item.Name"/> 的操作</target>
+      </trans-unit>
+      <trans-unit id="2255875082873488097" datatype="html">
+        <source>No tabs open</source>
+        <target state="translated">沒有開啟的分頁</target>
       </trans-unit>
       <trans-unit id="1879517876731100451" datatype="html">
         <source>Rclone</source>
@@ -142,182 +176,225 @@
       </trans-unit>
       <trans-unit id="2724055831234181057" datatype="html">
         <source>Version</source>
-        <target state="translated">Версия</target>
+        <target state="translated">版本</target>
       </trans-unit>
       <trans-unit id="962765493084218985" datatype="html">
         <source>Platform</source>
-        <target state="translated">Платформа</target>
+        <target state="translated">平台</target>
       </trans-unit>
       <trans-unit id="8961799598905368955" datatype="html">
         <source>Go version</source>
-        <target state="translated">Версия Go</target>
+        <target state="translated">Go 版本</target>
+      </trans-unit>
+      <trans-unit id="103921551219467537" datatype="html">
+        <source>Clear selection</source>
+        <target state="translated">清除選取項目</target>
       </trans-unit>
       <trans-unit id="1069523139277190436" datatype="html">
         <source>Statistics</source>
-        <target state="translated">Статистика</target>
+        <target state="translated">統計</target>
+      </trans-unit>
+      <trans-unit id="1076034653602123760" datatype="html">
+        <source>Edit path</source>
+        <target state="translated">編輯路徑</target>
       </trans-unit>
       <trans-unit id="1441510615438989312" datatype="html">
         <source>Transferring</source>
-        <target state="translated">Передача</target>
+        <target state="translated">傳輸中</target>
       </trans-unit>
       <trans-unit id="1224770523323579455" datatype="html">
         <source>Transferred</source>
-        <target state="translated">Передано</target>
+        <target state="translated">已傳輸</target>
       </trans-unit>
       <trans-unit id="3128293408739574" datatype="html">
         <source>Speed</source>
-        <target state="translated">Скорость</target>
+        <target state="translated">速度</target>
       </trans-unit>
       <trans-unit id="2527698965946238336" datatype="html">
         <source>Not Measured</source>
-        <target state="translated">Не Измерено</target>
+        <target state="translated">未測量</target>
+      </trans-unit>
+      <trans-unit id="8142006518831123192" datatype="html">
+        <source>Deselect</source>
+        <target state="translated">取消選取</target>
       </trans-unit>
       <trans-unit id="81585474102700882" datatype="html">
         <source>Used</source>
-        <target state="translated">Использовано</target>
+        <target state="translated">已用</target>
         <note>Already Used Space</note>
+        <note priority="1" from="description">Already Used Space</note>
       </trans-unit>
       <trans-unit id="3200393806027771580" datatype="html">
         <source> Trash </source>
-        <target state="translated"> Мусор </target>
+        <target state="translated"> 垃圾 </target>
         <note>Space used by trash</note>
+        <note priority="1" from="description">Space used by trash</note>
       </trans-unit>
       <trans-unit id="8605967835704545279" datatype="html">
         <source> Other </source>
-        <target state="translated"> Другое </target>
+        <target state="translated"> 其他 </target>
         <note>Space used by other</note>
+        <note priority="1" from="description">Space used by other</note>
+      </trans-unit>
+      <trans-unit id="5878257740360735538" datatype="html">
+        <source>Select all items</source>
+        <target state="translated">選取所有項目</target>
       </trans-unit>
       <trans-unit id="5891064527381218201" datatype="html">
         <source>Free</source>
-        <target state="translated">Свободно</target>
+        <target state="translated">可用空間</target>
         <note>Available Space</note>
+        <note priority="1" from="description">Available Space</note>
       </trans-unit>
       <trans-unit id="7531602241051125940" datatype="html">
         <source>Objects</source>
-        <target state="translated">Объекты</target>
+        <target state="translated">對象</target>
         <note>Count of Objects</note>
+        <note priority="1" from="description">Count of Objects</note>
       </trans-unit>
       <trans-unit id="787163983066183218" datatype="html">
         <source>Browse</source>
-        <target state="translated">Просмотр</target>
+        <target state="translated">瀏覽</target>
       </trans-unit>
       <trans-unit id="6827560313738519815" datatype="html">
         <source>New Backend</source>
-        <target state="translated">Новая Подключение</target>
+        <target state="translated">新後端</target>
       </trans-unit>
       <trans-unit id="8232773653071363045" datatype="html">
         <source>Provider</source>
-        <target state="translated">Провайдер</target>
+        <target state="translated">提供者</target>
+      </trans-unit>
+      <trans-unit id="45739481977493163" datatype="html">
+        <source>Size</source>
+        <target state="translated">大小</target>
+      </trans-unit>
+      <trans-unit id="4578187535108185434" datatype="html">
+        <source>Split panel</source>
+        <target state="translated">分割面板</target>
       </trans-unit>
       <trans-unit id="4580988005648117665" datatype="html">
         <source>Search</source>
-        <target state="translated">Поиск</target>
+        <target state="translated">搜索</target>
       </trans-unit>
       <trans-unit id="3971100408152984961" datatype="html">
         <source> Next </source>
-        <target state="translated"> Далее </target>
+        <target state="translated"> 下一步 </target>
         <note>next step</note>
+        <note priority="1" from="description">next step</note>
       </trans-unit>
       <trans-unit id="8432562579042371182" datatype="html">
         <source>Options</source>
-        <target state="translated">Опции</target>
+        <target state="translated">選項</target>
       </trans-unit>
       <trans-unit id="3623640243867983281" datatype="html">
         <source> Only stared* fields are required :) </source>
-        <target state="translated"> Только обязательные поля отмечены звездочкой :) </target>
+        <target state="translated"> 僅要求標顯的字段 :) </target>
       </trans-unit>
       <trans-unit id="4258500568871377211" datatype="html">
         <source> Got it </source>
-        <target state="translated"> Понял(а) </target>
+        <target state="translated"> 明白了 </target>
         <note>understand</note>
+        <note priority="1" from="description">understand</note>
       </trans-unit>
       <trans-unit id="3044369161367328488" datatype="html">
         <source> Hide Advanced Options </source>
-        <target state="translated"> Скрыть расширенные опции </target>
+        <target state="translated"> 隱藏進階選項 </target>
       </trans-unit>
       <trans-unit id="2699313572844735542" datatype="html">
         <source> Show Advanced Options </source>
-        <target state="translated"> Показать расширенные опции </target>
+        <target state="translated"> 顯示進階選項 </target>
       </trans-unit>
       <trans-unit id="8953033926734869941" datatype="html">
         <source>Name</source>
-        <target state="translated">Имя</target>
+        <target state="translated">名稱</target>
       </trans-unit>
       <trans-unit id="3768927257183755959" datatype="html">
         <source>Save</source>
-        <target state="translated">Сохранить</target>
+        <target state="translated">保存</target>
+      </trans-unit>
+      <trans-unit id="3797570084942068182" datatype="html">
+        <source>Select</source>
+        <target state="translated">選取</target>
       </trans-unit>
       <trans-unit id="7960163200088679566" datatype="html">
         <source>You will be redirected to the provider&apos;s website to authorize, click save now</source>
-        <target state="translated">Вы будете перенаправлены на сайт провайдера для авторизации, нажмите сейчас сохранить</target>
+        <target state="translated">您將被重定向到提供者網站進行授權，現在點擊保存</target>
       </trans-unit>
       <trans-unit id="2466435579379681938" datatype="html">
         <source>Authorizing...</source>
-        <target state="translated">Авторизация...</target>
+        <target state="translated">正在授權...</target>
       </trans-unit>
       <trans-unit id="6649706328938022022" datatype="html">
         <source>You are all set, click save now</source>
-        <target state="translated">Вы все настроили, сейчас нажмите сохранить</target>
+        <target state="translated">一切就緒，現在點擊保存</target>
       </trans-unit>
       <trans-unit id="3620188369327429839" datatype="html">
         <source> Save </source>
-        <target state="translated"> Сохранить </target>
+        <target state="translated"> 保存 </target>
       </trans-unit>
       <trans-unit id="7744129393493523836" datatype="html">
         <source>Error creating backend: </source>
-        <target state="translated">Ошибка создания бэкенда: </target>
+        <target state="translated">創建後端時出錯：</target>
       </trans-unit>
       <trans-unit id="5334162996115147515" datatype="html">
         <source>Link Created</source>
-        <target state="translated">Ссылка создана</target>
+        <target state="translated">鏈接已創建</target>
       </trans-unit>
       <trans-unit id="3765886400143289586" datatype="html">
         <source> Copy </source>
-        <target state="translated"> Копировать </target>
+        <target state="translated"> 複製 </target>
       </trans-unit>
       <trans-unit id="397098723873502323" datatype="html">
         <source>Done</source>
-        <target state="translated">Готово</target>
+        <target state="translated">完成</target>
       </trans-unit>
       <trans-unit id="7022070615528435141" datatype="html">
         <source>Delete</source>
-        <target state="translated">Удалить</target>
+        <target state="translated">刪除</target>
       </trans-unit>
       <trans-unit id="3542042671420335679" datatype="html">
         <source>No</source>
-        <target state="translated">Нет</target>
+        <target state="translated">沒有</target>
       </trans-unit>
       <trans-unit id="8720977247725652816" datatype="html">
         <source>Ok</source>
-        <target state="translated">Ок</target>
+        <target state="translated">好的</target>
+      </trans-unit>
+      <trans-unit id="8752128394257426597" datatype="html">
+        <source>Sort by name, descending</source>
+        <target state="translated">依名稱遞減排序</target>
       </trans-unit>
       <trans-unit id="4165850386196559100" datatype="html">
         <source>Empty</source>
-        <target state="translated">Пусто</target>
+        <target state="translated">空</target>
+      </trans-unit>
+      <trans-unit id="4311303465889471086" datatype="html">
+        <source>Grid view</source>
+        <target state="translated">格狀檢視</target>
       </trans-unit>
       <trans-unit id="4323470180912194028" datatype="html">
         <source>Copy</source>
-        <target state="translated">Копировать</target>
+        <target state="translated">複製</target>
       </trans-unit>
       <trans-unit id="2354817630223808522" datatype="html">
         <source>Move</source>
-        <target state="translated">Переместить</target>
+        <target state="translated">移動</target>
       </trans-unit>
       <trans-unit id="6041115344061899387" datatype="html">
         <source>Rename</source>
-        <target state="translated">Переименовать</target>
+        <target state="translated">重命名</target>
       </trans-unit>
       <trans-unit id="3476827161214058075" datatype="html">
         <source>Generate Link</source>
-        <target state="translated">Создать Ссылку</target>
+        <target state="translated">生成鏈接</target>
       </trans-unit>
       <trans-unit id="3099741642167775297" datatype="html">
         <source>Download</source>
-        <target state="translated">Скачать</target>
+        <target state="translated">下載</target>
       </trans-unit>
       <trans-unit id="7187000848329495899" datatype="html">
         <source>Opening File is not implemented yet.</source>
-        <target state="translated">Открытие файла еще не реализовано.</target>
+        <target state="translated">尚未實現開啟文件功能。</target>
       </trans-unit>
       <trans-unit id="8998179362936748717" datatype="html">
         <source>OK</source>
@@ -325,496 +402,469 @@
       </trans-unit>
       <trans-unit id="5488667333459350160" datatype="html">
         <source>Renamed</source>
-        <target state="translated">Переименовано</target>
+        <target state="translated">已重命名</target>
+      </trans-unit>
+      <trans-unit id="6357451566812902581" datatype="html">
+        <source>Copy path</source>
+        <target state="translated">複製路徑</target>
       </trans-unit>
       <trans-unit id="6381490568322624964" datatype="html">
         <source>Deleted</source>
-        <target state="translated">Удалено</target>
+        <target state="translated">已刪除</target>
       </trans-unit>
       <trans-unit id="1674202514578558795" datatype="html">
         <source>New name</source>
-        <target state="translated">Новое имя</target>
+        <target state="translated">新名稱</target>
       </trans-unit>
       <trans-unit id="7958523096095518919" datatype="html">
         <source> Name already exists </source>
-        <target state="translated"> Имя уже существует </target>
+        <target state="translated"> 名稱已存在 </target>
       </trans-unit>
       <trans-unit id="3394880135309962358" datatype="html">
         <source> Ok </source>
-        <target state="translated"> Ок </target>
+        <target state="translated"> 好的 </target>
+      </trans-unit>
+      <trans-unit id="5449281378832055106" datatype="html">
+        <source>Close panel</source>
+        <target state="translated">關閉面板</target>
       </trans-unit>
       <trans-unit id="5460217556068689396" datatype="html">
         <source>Go Up</source>
-        <target state="translated">Вверх</target>
+        <target state="translated">上移</target>
       </trans-unit>
       <trans-unit id="1102717806459547726" datatype="html">
         <source>Refresh</source>
-        <target state="translated">Обновить</target>
-      </trans-unit>
-      <trans-unit id="3591781971294396421" datatype="html">
-        <source>Clipboard</source>
-        <target state="translated">Буфер Обмена</target>
+        <target state="translated">刷新</target>
       </trans-unit>
       <trans-unit id="7478877538855480857" datatype="html">
         <source>Paste Here</source>
-        <target state="translated">Вставить Здесь</target>
+        <target state="translated">粘貼到這裡</target>
       </trans-unit>
       <trans-unit id="3823219296477075982" datatype="html">
         <source>Discard</source>
-        <target state="translated">Отбросить</target>
+        <target state="translated">放棄</target>
       </trans-unit>
       <trans-unit id="672413176610067158" datatype="html">
         <source>New Tab</source>
-        <target state="translated">Новая Вкладка</target>
+        <target state="translated">新標籤</target>
       </trans-unit>
       <trans-unit id="2812353444192922702" datatype="html">
         <source> Local Filesystem </source>
-        <target state="translated"> Локальная Файловая Система </target>
-      </trans-unit>
-      <trans-unit id="1084063406279979182" datatype="html">
-        <source>Close All</source>
-        <target state="translated">Закрыть Все</target>
-      </trans-unit>
-      <trans-unit id="1693401925844219649" datatype="html">
-        <source>Split Window</source>
-        <target state="translated">Разделить Экран</target>
-      </trans-unit>
-      <trans-unit id="2109484463693647579" datatype="html">
-        <source> click <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;library_add&quot; class=&quot;material-icons-outlined&quot; &gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="t"/> to open a backend </source>
-        <target state="translated"> нажмите <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;library_add&quot; class=&quot;material-icons-outlined&quot; &gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="т"/> чтобы открыть бэкенд </target>
+        <target state="translated"> 本地文件系統 </target>
       </trans-unit>
       <trans-unit id="7819314041543176992" datatype="html">
         <source>Close</source>
-        <target state="translated">Закрыть</target>
+        <target state="translated">關閉</target>
       </trans-unit>
       <trans-unit id="5674970056730934974" datatype="html">
         <source>Task Created Successfully</source>
-        <target state="translated">Задача успешно создана</target>
+        <target state="translated">任務創建成功</target>
       </trans-unit>
       <trans-unit id="7501365879745121673" datatype="html">
         <source>Manage Drives</source>
-        <target state="translated">Управление Дисками</target>
+        <target state="translated">管理驅動器</target>
       </trans-unit>
       <trans-unit id="3685794532791241025" datatype="html">
         <source>Explore Drives</source>
-        <target state="translated">Исследовать Диски</target>
+        <target state="translated">瀏覽驅動器</target>
       </trans-unit>
       <trans-unit id="1971865492332905755" datatype="html">
         <source>New MountPoint</source>
-        <target state="translated">Точка Нового Монтирования</target>
+        <target state="translated">新掛載點</target>
       </trans-unit>
       <trans-unit id="6599356923898400319" datatype="html">
         <source>Unmount All</source>
-        <target state="translated">Отключить Все</target>
+        <target state="translated">卸載所有</target>
       </trans-unit>
       <trans-unit id="7585826646011739428" datatype="html">
         <source>Edit</source>
-        <target state="translated">Редактировать</target>
+        <target state="translated">編輯</target>
       </trans-unit>
       <trans-unit id="560443334489296785" datatype="html">
         <source>Rclone does not have access to this path, please check the permission of this path</source>
-        <target state="translated">Rclone не имеет доступа к этому пути, пожалуйста, проверьте права доступа к этому пути</target>
+        <target state="translated">Rclone 無權訪問此路徑，請檢查該路徑的權限</target>
       </trans-unit>
       <trans-unit id="989049066299437124" datatype="html">
         <source>Mount created and mounted</source>
-        <target state="translated">Монтаж создан и подключен</target>
+        <target state="translated">掛載已創建並掛載</target>
       </trans-unit>
       <trans-unit id="2364550710330521794" datatype="html">
         <source>Mount created</source>
-        <target state="translated">Монтаж создан</target>
+        <target state="translated">掛載已創建</target>
+      </trans-unit>
+      <trans-unit id="2369742814572661392" datatype="html">
+        <source>Loading…</source>
+        <target state="translated">載入中…</target>
       </trans-unit>
       <trans-unit id="984117971499949443" datatype="html">
         <source>Mounted</source>
-        <target state="translated">Подключено</target>
+        <target state="translated">已掛載</target>
       </trans-unit>
       <trans-unit id="3297029408193612840" datatype="html">
         <source>Unmounted</source>
-        <target state="translated">Отключено</target>
+        <target state="translated">已卸載</target>
       </trans-unit>
       <trans-unit id="4174953868691227020" datatype="html">
         <source>Create MountPoint</source>
-        <target state="translated">Создать Точку Монтирования</target>
+        <target state="translated">創建掛載點</target>
       </trans-unit>
       <trans-unit id="4736210244914788712" datatype="html">
         <source>Drive</source>
-        <target state="translated">Диск</target>
+        <target state="translated">驅動器</target>
+      </trans-unit>
+      <trans-unit id="1701074134171029122" datatype="html">
+        <source>Could not copy path</source>
+        <target state="translated">無法複製路徑</target>
       </trans-unit>
       <trans-unit id="174792567272132410" datatype="html">
         <source> Automatic MountPoint </source>
-        <target state="translated"> Автоматическая Точка Монтирования </target>
+        <target state="translated">自動安裝點</target>
       </trans-unit>
       <trans-unit id="8643692971848848902" datatype="html">
         <source>MountPoint</source>
-        <target state="translated">Точка Монтирования</target>
+        <target state="translated">安裝點</target>
       </trans-unit>
       <trans-unit id="655049383752216892" datatype="html">
         <source>Mount Now</source>
-        <target state="translated">Подключить Сейчас</target>
+        <target state="translated">立即安裝</target>
+      </trans-unit>
+      <trans-unit id="6556444319421068034" datatype="html">
+        <source>Select <x id="INTERPOLATION" equiv-text="item.Name"/></source>
+        <target state="translated">選取 <x id="INTERPOLATION" equiv-text="item.Name"/></target>
       </trans-unit>
       <trans-unit id="8188665053347707351" datatype="html">
         <source> Mount as Readonly Drive </source>
-        <target state="translated"> Подключить как Только-Чтение Диск </target>
+        <target state="translated">以只讀驅動器安裝</target>
+      </trans-unit>
+      <trans-unit id="117068237894470695" datatype="html">
+        <source>More actions</source>
+        <target state="translated">更多操作</target>
       </trans-unit>
       <trans-unit id="1174398173025044116" datatype="html">
         <source> Mount as Windows Network Drive </source>
-        <target state="translated"> Подключить как Сетевой Диск Windows </target>
+        <target state="translated">以 Windows 網絡驅動器安裝</target>
       </trans-unit>
       <trans-unit id="991790413700941336" datatype="html">
         <source>Cache Mode</source>
-        <target state="translated">Режим Кэша</target>
+        <target state="translated">緩存模式</target>
       </trans-unit>
       <trans-unit id="3599005616661192177" datatype="html">
         <source> Off </source>
-        <target state="translated"> Выключено </target>
+        <target state="translated">關閉</target>
       </trans-unit>
       <trans-unit id="533769579714104079" datatype="html">
         <source> Minimal (Only opened files are cached) </source>
-        <target state="translated"> Минимальный (Кэширование только открытых файлов) </target>
+        <target state="translated">最小（僅緩存已打開的文件）</target>
       </trans-unit>
       <trans-unit id="616337869273310985" datatype="html">
         <source> Write (All non-readonly files are cached) </source>
-        <target state="translated"> Запись (Кэширование всех файлов, кроме только-читальных) </target>
+        <target state="translated">寫入（緩存所有非只讀文件）</target>
       </trans-unit>
       <trans-unit id="3302458363931158751" datatype="html">
         <source> Full </source>
-        <target state="translated"> Полный </target>
+        <target state="translated">完整</target>
+      </trans-unit>
+      <trans-unit id="276577335650445066" datatype="html">
+        <source>New folder</source>
+        <target state="translated">新增資料夾</target>
+      </trans-unit>
+      <trans-unit id="2772954171132983554" datatype="html">
+        <source>Sort by name, ascending</source>
+        <target state="translated">依名稱遞增排序</target>
       </trans-unit>
       <trans-unit id="2787011255743936179" datatype="html">
         <source>File Permissions</source>
-        <target state="translated">Права на Файлы</target>
+        <target state="translated">文件權限</target>
       </trans-unit>
       <trans-unit id="6880846271161386525" datatype="html">
         <source>Directory Permissions</source>
-        <target state="translated">Права на Каталоги</target>
+        <target state="translated">目錄權限</target>
       </trans-unit>
       <trans-unit id="4021701907132072675" datatype="html">
         <source> Skip modification time (can speed things up) </source>
-        <target state="translated"> Пропустить время модификации (может ускорить работу) </target>
+        <target state="translated">跳過修改時間（可以加快速度）</target>
       </trans-unit>
       <trans-unit id="7941428823403788384" datatype="html">
         <source> Create </source>
-        <target state="translated"> Создать </target>
+        <target state="translated">創建</target>
       </trans-unit>
       <trans-unit id="1518435952515160235" datatype="html">
         <source> Mounting </source>
-        <target state="translated"> Монтаж </target>
+        <target state="translated">安裝中</target>
         <note>noun</note>
+        <note priority="1" from="description">noun</note>
       </trans-unit>
       <trans-unit id="2812208926273686149" datatype="html">
         <source>Create Folder</source>
-        <target state="translated">Создать Папку</target>
+        <target state="translated">創建資料夾</target>
       </trans-unit>
       <trans-unit id="5559087577598810992" datatype="html">
         <source>This provider requires authentication. Because you are using a remote backend, automatic authentication (OAuth) is not possible for you. You may need to authorize on local rclone instance and copy the token to the backend.</source>
-        <target state="translated">Этому провайдеру требуется аутентификация. Так как вы используете удаленный бэкенд, автоматическая аутентификация (OAuth) для вас невозможна. Вам может понадобиться авторизоваться на локальной копии rclone и скопировать токен на бэкенд.</target>
+        <target state="translated">這個提供者需要認證。因為使用的是遠程後端，無法自動認證（OAuth）。您可能需要在本地 rclone instance 上授權並將令牌複製到後端。</target>
       </trans-unit>
       <trans-unit id="6660925946511264619" datatype="html">
         <source> Delete </source>
-        <target state="translated"> Удалить </target>
+        <target state="translated">刪除</target>
+      </trans-unit>
+      <trans-unit id="6683788186159535830" datatype="html">
+        <source>Clipboard actions</source>
+        <target state="translated">剪貼簿操作</target>
       </trans-unit>
       <trans-unit id="6759205696902713848" datatype="html">
         <source>Warning</source>
-        <target state="translated">Предупреждение</target>
+        <target state="translated">警告</target>
       </trans-unit>
       <trans-unit id="7168628217068609895" datatype="html">
         <source>Folder Created Successfully</source>
-        <target state="translated">Папка успешно создана</target>
-      </trans-unit>
-      <trans-unit id="7806473130802584518" datatype="html">
-        <source>view is not ready</source>
-        <target state="translated">просмотр еще не готов</target>
-      </trans-unit>
-      <trans-unit id="1297075260734626852" datatype="html">
-        <source>Tasks Created Successfully</source>
-        <target state="translated">Задачи успешно созданы</target>
+        <target state="translated">資料夾創建成功</target>
       </trans-unit>
       <trans-unit id="3981693023798866214" datatype="html">
         <source>Item Added to Clipboard, now go to destination and paste</source>
-        <target state="translated">Элемент добавлен в буфер обмена, теперь перейдите к месту назначения и вставьте</target>
+        <target state="translated">項目已添加到剪貼板，現在前往目標地並粘貼</target>
       </trans-unit>
       <trans-unit id="7488670430901851630" datatype="html">
         <source>Remote address is not set</source>
-        <target state="translated">Удаленный адрес не установлен</target>
+        <target state="translated">未設置遠程地址</target>
       </trans-unit>
       <trans-unit id="4366763205960752449" datatype="html">
         <source>move</source>
-        <target state="translated">переместить</target>
+        <target state="translated">移動</target>
       </trans-unit>
       <trans-unit id="4814285799071780083" datatype="html">
         <source>Remove</source>
-        <target state="translated">Удалить</target>
+        <target state="translated">刪除</target>
       </trans-unit>
       <trans-unit id="5479686051458408124" datatype="html">
-        <source><x id="PH" equiv-text="actionName"/> &quot;<x id="PH_1" equiv-text="name"/>&quot; to &quot;<x id="PH_2" equiv-text="destination"/>:&quot;</source>
-        <target state="translated"><x id="PH" equiv-text="actionName"/> "<x id="PH_1" equiv-text="name"/>" в "<x id="PH_2" equiv-text="destination"/>:"</target>
+        <source><x id="PH" equiv-text="action"/> &quot;<x id="PH_1" equiv-text="item.Path"/>&quot; to &quot;<x id="PH_2" equiv-text="destination.backend"/>:&quot;</source>
+        <target state="translated"><x id="PH" equiv-text="action"/>「<x id="PH_1" equiv-text="item.Path"/>」至「<x id="PH_2" equiv-text="destination.backend"/>:」</target>
       </trans-unit>
       <trans-unit id="5937251202465808296" datatype="html">
         <source>More</source>
-        <target state="translated">Больше</target>
+        <target state="translated">更多</target>
       </trans-unit>
       <trans-unit id="6862265996781523030" datatype="html">
         <source>copy</source>
-        <target state="translated">копировать</target>
+        <target state="translated">複製</target>
       </trans-unit>
-      <trans-unit id="7557275684476197518" datatype="html">
-        <source>sync</source>
-        <target state="translated">синхронизировать</target>
+      <trans-unit id="8008460670531865661" datatype="html">
+        <source>Explorer tabs</source>
+        <target state="translated">檔案總管分頁</target>
       </trans-unit>
-      <trans-unit id="7962907777822307509" datatype="html">
-        <source>bi-directional sync</source>
-        <target state="translated">двусторонняя синхронизация</target>
+      <trans-unit id="8011875427159295688" datatype="html">
+        <source>Could not load this folder.</source>
+        <target state="translated">無法載入此資料夾。</target>
       </trans-unit>
       <trans-unit id="8111222032681450869" datatype="html">
         <source>No jobs</source>
-        <target state="translated">Нет задач</target>
-      </trans-unit>
-      <trans-unit id="2870013675900498785" datatype="html">
-        <source>Multi-select</source>
-        <target state="translated">Множественный Выбор</target>
+        <target state="translated">無作業</target>
       </trans-unit>
       <trans-unit id="4323657569264880384" datatype="html">
         <source>{VAR_PLURAL, plural, one {<x id="INTERPOLATION"/> item} other {<x id="INTERPOLATION"/> items}}</source>
-        <target state="translated">{VAR_PLURAL, plural, one {<x id="INTERPOLATION"/> элемент} few {<x id="INTERPOLATION"/> элемента} many {<x id="INTERPOLATION"/> элементов} other {<x id="INTERPOLATION"/> элементов}}</target>
+        <target state="translated">{VAR_PLURAL, plural, other {<x id="INTERPOLATION"/> 項目}}</target>
       </trans-unit>
       <trans-unit id="6448818549106664206" datatype="html">
         <source> these <x id="ICU" equiv-text="{data.length, plural, one {{{data.length}} item} other {{{data.length}} items} }" xid="2555483321350592323"/> </source>
-        <target state="translated"> эти <x id="ICU" equiv-text="{data.length, plural, one {{{data.length}} элемент} few {{{data.length}} элемента} many {{{data.length}} элементов} other {{{data.length}} элементов} }" xid="2555483321350592323"/> </target>
+        <target state="translated">這些 <x id="ICU" equiv-text="{data.length, plural, other {{{data.length}} 項目} }" xid="2555483321350592323"/></target>
       </trans-unit>
       <trans-unit id="9066298133798990764" datatype="html">
         <source>Would you like to delete</source>
-        <target state="translated">Хотите удалить</target>
+        <target state="translated">你想刪除嗎</target>
       </trans-unit>
       <trans-unit id="1987414866514451380" datatype="html">
         <source> This address is not secure, please set up an HTTPS connection on that host </source>
-        <target state="translated"> Этот адрес не защищен, пожалуйста, установите подключение по HTTPS на этом хосте </target>
+        <target state="translated">此位址不安全，請在該主機上建立 HTTPS 連線</target>
       </trans-unit>
       <trans-unit id="5020688442735484718" datatype="html">
         <source>Job Manager</source>
-        <target state="translated">Управление Задачами</target>
+        <target state="translated">作業管理器</target>
       </trans-unit>
       <trans-unit id="8247504084319724481" datatype="html">
         <source>Mount Manager</source>
-        <target state="translated">Управление Монтированием</target>
+        <target state="translated">安裝管理器</target>
       </trans-unit>
       <trans-unit id="9147492985231433943" datatype="html">
         <source> Auto Mount on Startup </source>
-        <target state="translated"> Авто Монтирование при Запуске </target>
-      </trans-unit>
-      <trans-unit id="1283895920974679461" datatype="html">
-        <source>Operation</source>
-        <target state="translated">Операция</target>
+        <target state="translated">啟動時自動安裝</target>
       </trans-unit>
       <trans-unit id="1558461139634843126" datatype="html">
         <source>Scheduled Jobs</source>
-        <target state="translated">Запланированные задачи</target>
-      </trans-unit>
-      <trans-unit id="1859677652107567652" datatype="html">
-        <source> Copy (Keep items that is not present at source) </source>
-        <target state="translated"> Копировать (Сохранить элементы, которых нет на источнике) </target>
-      </trans-unit>
-      <trans-unit id="1950868348901927527" datatype="html">
-        <source> Please enter a valid CRON expression </source>
-        <target state="translated"> Пожалуйста, введите действительное выражение CRON </target>
-      </trans-unit>
-      <trans-unit id="23518581647153834" datatype="html">
-        <source>from</source>
-        <target state="translated">от</target>
-      </trans-unit>
-      <trans-unit id="3207050836358092212" datatype="html">
-        <source>to</source>
-        <target state="translated">до</target>
-      </trans-unit>
-      <trans-unit id="5338673541028692262" datatype="html">
-        <source>at</source>
-        <target state="translated">в</target>
-      </trans-unit>
-      <trans-unit id="5689442636734876664" datatype="html">
-        <source>hour</source>
-        <target state="translated">час</target>
+        <target state="translated">計劃作業</target>
       </trans-unit>
       <trans-unit id="607811176731198522" datatype="html">
         <source> Scheduled Jobs </source>
-        <target state="translated"> Запланированные Задачи </target>
-      </trans-unit>
-      <trans-unit id="617331019136138957" datatype="html">
-        <source> Bi-direction Sync </source>
-        <target state="translated"> Двусторонняя Синхронизация </target>
-      </trans-unit>
-      <trans-unit id="6320319413541466015" datatype="html">
-        <source>day</source>
-        <target state="translated">день</target>
+        <target state="translated">計劃作業</target>
       </trans-unit>
       <trans-unit id="7693034132286462542" datatype="html">
         <source> New Cron Job </source>
-        <target state="translated"> Новая Задача Cron </target>
-      </trans-unit>
-      <trans-unit id="8233354833414258314" datatype="html">
-        <source> Sync (Delete items that is not present at source) </source>
-        <target state="translated"> Синхронизировать (Удалить элементы, которые отсутствуют на источнике) </target>
-      </trans-unit>
-      <trans-unit id="8293670171001042991" datatype="html">
-        <source>every</source>
-        <target state="translated">каждый</target>
-      </trans-unit>
-      <trans-unit id="8797571140213982792" datatype="html">
-        <source>CRON Expression</source>
-        <target state="translated">Выражение CRON</target>
-      </trans-unit>
-      <trans-unit id="9153452608611372640" datatype="html">
-        <source> Advanced Cron Expression </source>
-        <target state="translated"> Расширенное Выражение Cron </target>
+        <target state="translated">新 CRON 作業</target>
       </trans-unit>
       <trans-unit id="1648472582356305138" datatype="html">
         <source>Light Theme</source>
-        <target state="translated">Светлая Тема</target>
+        <target state="translated">亮色主題</target>
       </trans-unit>
       <trans-unit id="5311528402610524112" datatype="html">
         <source>Select Theme</source>
-        <target state="translated">Выбор Темы</target>
+        <target state="translated">選擇主題</target>
       </trans-unit>
       <trans-unit id="5824507108095419704" datatype="html">
         <source>Dark Theme</source>
-        <target state="translated">Темная Тема</target>
+        <target state="translated">暗色主題</target>
       </trans-unit>
       <trans-unit id="6788447504106132986" datatype="html">
         <source>Follow System</source>
-        <target state="translated">Следовать Системе</target>
+        <target state="translated">跟隨系統</target>
+      </trans-unit>
+      <trans-unit id="6932865105766151309" datatype="html">
+        <source>Upload</source>
+        <target state="translated">上傳</target>
       </trans-unit>
       <trans-unit id="6972700858752369337" datatype="html">
         <source>File Uploaded Successfully</source>
-        <target state="translated">Файл успешно загружен</target>
+        <target state="translated">文件上傳成功</target>
       </trans-unit>
       <trans-unit id="7037889682600256786" datatype="html">
         <source>Upload File</source>
-        <target state="translated">Загрузить Файл</target>
+        <target state="translated">上傳文件</target>
       </trans-unit>
       <trans-unit id="8219369467592425398" datatype="html">
         <source>File size too large (max 4MB)</source>
-        <target state="translated">Размер файла слишком большой (макс 4МБ)</target>
+        <target state="translated">文件大小過大（最大 4MB）</target>
       </trans-unit>
       <trans-unit id="2430852418842843890" datatype="html">
         <source>Custom Vfs Option (Json)</source>
-        <target state="translated">Пользовательская Vfs Опция (Json)</target>
+        <target state="translated">自定義 Vfs 選項（Json）</target>
+      </trans-unit>
+      <trans-unit id="3553216189604488439" datatype="html">
+        <source>Modified</source>
+        <target state="translated">修改時間</target>
       </trans-unit>
       <trans-unit id="3560038511903081528" datatype="html">
         <source>Custom Mount Option (Json)</source>
-        <target state="translated">Пользовательская Опция Монтирования (Json)</target>
+        <target state="translated">自定義安裝選項（Json）</target>
       </trans-unit>
       <trans-unit id="4655465506698701275" datatype="html">
         <source>This is options for advanced user only! Please input options in JSON format, keys are in PascalCase. Available options: please refer to https://github.com/rclone/rclone/blob/master/vfs/vfscommon/options.go find &quot;type Options struct&quot; part</source>
-        <target state="translated">Это опции только для продвинутых пользователей! Пожалуйста, вводите опции в формате JSON, ключи в PascalCase. Доступные опции: пожалуйста, смотрите по адресу https://github.com/rclone/rclone/blob/master/vfs/vfscommon/options.go найдите "type Options struct" часть</target>
+        <target state="translated">這是僅供進階用戶使用的選項！請以 JSON 格式輸入選項，鍵名為 PascalCase。可用選項請參考 https://github.com/rclone/rclone/blob/master/vfs/vfscommon/options.go 中的 &quot;type Options struct&quot; 部分</target>
       </trans-unit>
       <trans-unit id="5037437391296624618" datatype="html">
         <source>Information</source>
-        <target state="translated">Информация</target>
+        <target state="translated">信息</target>
       </trans-unit>
       <trans-unit id="625410621869219990" datatype="html">
         <source>Cache Max Age</source>
-        <target state="translated">Максимальный Возраст Кэша</target>
+        <target state="translated">緩存最大年齡</target>
       </trans-unit>
       <trans-unit id="734934965373819800" datatype="html">
         <source>Go back</source>
-        <target state="translated">Назад</target>
+        <target state="translated">返回</target>
       </trans-unit>
       <trans-unit id="7911416166208830577" datatype="html">
         <source>Help</source>
-        <target state="translated">Помощь</target>
+        <target state="translated">幫助</target>
       </trans-unit>
       <trans-unit id="8211789557515826583" datatype="html">
         <source>This is options for advanced user only! Please input options in JSON format, keys are in PascalCase. Available options: please refer to https://github.com/rclone/rclone/blob/master/cmd/mountlib/mount.go find &quot;type Options struct&quot; part</source>
-        <target state="translated">Это опции только для продвинутых пользователей! Пожалуйста, вводите опции в формате JSON, ключи в PascalCase. Доступные опции: пожалуйста, смотрите по адресу https://github.com/rclone/rclone/blob/master/cmd/mountlib/mount.go найдите "type Options struct" часть</target>
+        <target state="translated">這是僅供進階用戶使用的選項！請以 JSON 格式輸入選項，鍵名為 PascalCase。可用選項請參考 https://github.com/rclone/rclone/blob/master/cmd/mountlib/mount.go 中的 &quot;type Options struct&quot; 部分</target>
       </trans-unit>
       <trans-unit id="8917490374035866138" datatype="html">
         <source>Continue Anyway</source>
-        <target state="translated">Продолжить Влюбом Случае</target>
+        <target state="translated">仍然繼續</target>
       </trans-unit>
       <trans-unit id="1261272419600256892" datatype="html">
         <source>WebUI</source>
         <target state="translated">WebUI</target>
       </trans-unit>
+      <trans-unit id="4901790529703340453" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 item} other {<x id="INTERPOLATION"/> items}}</source>
+        <target state="translated">{VAR_PLURAL, plural, other {<x id="INTERPOLATION"/> 個項目}}</target>
+      </trans-unit>
       <trans-unit id="4997332608178159092" datatype="html">
         <source> (Git)</source>
-        <target state="translated"> (Git)</target>
+        <target state="translated">(Git)</target>
       </trans-unit>
       <trans-unit id="6329815074444777622" datatype="html">
         <source> (Beta) </source>
-        <target state="translated"> (Бета) </target>
+        <target state="translated">(Beta)</target>
       </trans-unit>
       <trans-unit id="9180110319941008393" datatype="html">
         <source>Environment</source>
-        <target state="translated">Окружение</target>
+        <target state="translated">環境</target>
       </trans-unit>
       <trans-unit id="1398596596566435779" datatype="html">
         <source>Backend Name</source>
-        <target state="translated">Имя Бэкенда</target>
+        <target state="translated">後端名稱</target>
       </trans-unit>
       <trans-unit id="3040348421210381432" datatype="html">
         <source>Backends</source>
-        <target state="translated">Бэкенды</target>
+        <target state="translated">後端</target>
       </trans-unit>
       <trans-unit id="3280828454015635549" datatype="html">
         <source> This name has been used </source>
-        <target state="translated"> Это имя уже было использовано </target>
+        <target state="translated">此名稱已被使用</target>
       </trans-unit>
       <trans-unit id="3332040951581277030" datatype="html">
         <source>Make a copy</source>
-        <target state="translated">Сделать копию</target>
+        <target state="translated">製作副本</target>
       </trans-unit>
       <trans-unit id="5285214346081691861" datatype="html">
         <source> Actions <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;expand_more&quot;&gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;"/></source>
-        <target state="translated"> Действия <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;мат-иконка fontIcon=&quot;expand_more&quot;&gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/мат-иконка&gt;"/></target>
+        <target state="translated">動作<x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;expand_more&quot;&gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;"/></target>
       </trans-unit>
       <trans-unit id="6169466287448966850" datatype="html">
         <source>Choose a new name</source>
-        <target state="translated">Выберите новое имя</target>
+        <target state="translated">選擇新名稱</target>
       </trans-unit>
       <trans-unit id="6237521298112481926" datatype="html">
         <source> Connect your first backend </source>
-        <target state="translated"> Подключите свой первый бэкенд </target>
+        <target state="translated">連接您的第一個後端</target>
       </trans-unit>
       <trans-unit id="7113597974464283349" datatype="html">
         <source>Mountpoints</source>
-        <target state="translated">Точки Монтирования</target>
+        <target state="translated">安裝點</target>
       </trans-unit>
       <trans-unit id="8839122668244053110" datatype="html">
         <source>Path copied to clipboard</source>
-        <target state="translated">Путь скопирован в буфер обмена</target>
+        <target state="translated">路徑已複製到剪貼板</target>
       </trans-unit>
       <trans-unit id="8911059720204770105" datatype="html">
         <source>Path</source>
-        <target state="translated">Путь</target>
+        <target state="translated">路徑</target>
       </trans-unit>
       <trans-unit id="2707993167295093467" datatype="html">
-        <source><x id="INTERPOLATION" equiv-text="{{ backends?.length }}"/> Backends are connected </source>
-        <target state="translated"> <x id="INTERPOLATION" equiv-text="{{ backends?.length }}"/> Бэкендов подключено </target>
+        <source> <x id="INTERPOLATION" equiv-text="{{ backends?.length }}"/> Backends are connected </source>
+        <target state="translated"> <x id="INTERPOLATION" equiv-text="{{ backends?.length }}"/> 個後端已連接 </target>
+      </trans-unit>
+      <trans-unit id="4127571452382238225" datatype="html">
+        <source>Explorer</source>
+        <target state="translated">檔案總管</target>
       </trans-unit>
       <trans-unit id="4165055535933161167" datatype="html">
         <source> Go </source>
-        <target state="translated"> Пойти </target>
+        <target state="translated">前往</target>
       </trans-unit>
       <trans-unit id="4442926641425549164" datatype="html">
         <source>Go to</source>
-        <target state="translated">Перейти к</target>
+        <target state="translated">前往</target>
       </trans-unit>
       <trans-unit id="4702769273710495234" datatype="html">
         <source> New Backend </source>
-        <target state="translated"> Новый Backend </target>
+        <target state="translated"> 新後端 </target>
       </trans-unit>
       <trans-unit id="5093913984358284289" datatype="html">
         <source> Browse </source>
-        <target state="translated"> Просмотр </target>
+        <target state="translated"> 瀏覽 </target>
       </trans-unit>
       <trans-unit id="5399405837204211439" datatype="html">
         <source> Backend <x id="INTERPOLATION" equiv-text="{{ backends?.[0] }}"/> is connected </source>
-        <target state="translated"> Подключен Backend <x id="INTERPOLATION" equiv-text="{{ backends?.[0] }}"/> </target>
+        <target state="translated"> 後端 <x id="INTERPOLATION" equiv-text="{{ backends?.[0] }}"/> 已連線 </target>
       </trans-unit>
       <trans-unit id="7204138652942116672" datatype="html">
         <source> Manage </source>
-        <target state="translated"> Управление </target>
+        <target state="translated"> 管理 </target>
       </trans-unit>
       <trans-unit id="9154702142818483869" datatype="html">
         <source> Save your mountpoints here. </source>
-        <target state="translated"> Сохраните ваши точки монтирования здесь. </target>
+        <target state="translated"> 在此保存您的掛載點。 </target>
       </trans-unit>
     </body>
   </file>

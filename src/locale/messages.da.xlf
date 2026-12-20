@@ -1,140 +1,174 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
-  <file source-language="en" datatype="plaintext" original="ng2.template" target-language="he">
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en-US" target-language="da" datatype="plaintext" original="ng2.template">
     <body>
       <trans-unit id="2102825898069375693" datatype="html">
         <source>Menu</source>
-        <target state="translated">תפריט</target>
+        <target state="translated">Menu</target>
       </trans-unit>
       <trans-unit id="6570363013146073520" datatype="html">
         <source>Dashboard</source>
-        <target state="translated">לוח מחוונים</target>
+        <target state="translated">Oversigt</target>
       </trans-unit>
       <trans-unit id="3152486099939084158" datatype="html">
         <source>Drives</source>
-        <target state="translated">כוננים</target>
+        <target state="translated">Drev</target>
+      </trans-unit>
+      <trans-unit id="3193976279273491157" datatype="html">
+        <source>Actions</source>
+        <target state="translated">Handlinger</target>
       </trans-unit>
       <trans-unit id="2849267946273310379" datatype="html">
         <source>Mounting</source>
-        <target state="translated">התקנה</target>
+        <target state="translated">Montering</target>
         <note>noun</note>
+        <note priority="1" from="description">noun</note>
       </trans-unit>
       <trans-unit id="7730992219911127538" datatype="html">
         <source>Rclone WebUI</source>
-        <target state="translated">ממשק אינטרנטי Rclone</target>
+        <target state="translated">Rclone WebUI</target>
       </trans-unit>
       <trans-unit id="487077452159084336" datatype="html">
         <source>Select Language</source>
-        <target state="translated">בחר שפה</target>
+        <target state="translated">Vælg sprog</target>
       </trans-unit>
       <trans-unit id="2557623954339695776" datatype="html">
         <source>Connections</source>
-        <target state="translated">חיבורים</target>
+        <target state="translated">Forbindelser</target>
       </trans-unit>
       <trans-unit id="4352526755847379280" datatype="html">
         <source>Source Code</source>
-        <target state="translated">קוד מקור</target>
+        <target state="translated">Kildekode</target>
       </trans-unit>
       <trans-unit id="2649252321173430744" datatype="html">
         <source>Not Found</source>
-        <target state="translated">לא נמצא</target>
+        <target state="translated">Ikke fundet</target>
+      </trans-unit>
+      <trans-unit id="5413372320913453629" datatype="html">
+        <source>Save path</source>
+        <target state="translated">Gem sti</target>
       </trans-unit>
       <trans-unit id="542838625985791371" datatype="html">
         <source>return home</source>
-        <target state="translated">חזור הביתה</target>
+        <target state="translated">gå hjem</target>
       </trans-unit>
       <trans-unit id="6488103466338737410" datatype="html">
         <source>Name already exists</source>
-        <target state="translated">השם כבר קיים</target>
+        <target state="translated">Navn findes allerede</target>
       </trans-unit>
       <trans-unit id="12491435104517248" datatype="html">
         <source>Connection ID not found</source>
-        <target state="translated">מזהה חיבור לא נמצא</target>
+        <target state="translated">Forbindelses-ID ikke fundet</target>
+      </trans-unit>
+      <trans-unit id="7268512804642532973" datatype="html">
+        <source>Close <x id="tabName" equiv-text="label"/></source>
+        <target state="translated">Luk <x id="tabName" equiv-text="label"/></target>
       </trans-unit>
       <trans-unit id="7285459956951862232" datatype="html">
         <source>Connection not found</source>
-        <target state="translated">החיבור לא נמצא</target>
+        <target state="translated">Forbindelse ikke fundet</target>
       </trans-unit>
       <trans-unit id="2659934568888177208" datatype="html">
         <source>Connection has no authentication</source>
-        <target state="translated">לחיבור אין אימות</target>
+        <target state="translated">Forbindelsen har ingen godkendelse</target>
       </trans-unit>
       <trans-unit id="3013055597615607317" datatype="html">
         <source>Display Name</source>
-        <target state="translated">שם תצוגה</target>
+        <target state="translated">Visningsnavn</target>
       </trans-unit>
       <trans-unit id="8505935423745518392" datatype="html">
         <source> Please enter a display name </source>
-        <target state="translated">בבקשה הזן שם תצוגה</target>
+        <target state="translated"> Indtast et visningsnavn </target>
       </trans-unit>
       <trans-unit id="300615299523179346" datatype="html">
         <source> A connection with this name already exists </source>
-        <target state="translated">כבר קיים חיבור בשם הזה</target>
+        <target state="translated"> En forbindelse med dette navn findes allerede </target>
       </trans-unit>
       <trans-unit id="6149473508047129471" datatype="html">
         <source>Remote Address</source>
-        <target state="translated">כתובת מרחוק</target>
+        <target state="translated">Fjernadresse</target>
       </trans-unit>
       <trans-unit id="4288365178410286526" datatype="html">
         <source> Please enter a valid address </source>
-        <target state="translated">בבקשה הזן כתובת תקפה</target>
+        <target state="translated"> Indtast en gyldig adresse </target>
       </trans-unit>
       <trans-unit id="1431967982799746382" datatype="html">
         <source> This connection is not protected by a password </source>
-        <target state="translated">החיבור הזה אינו מוגן בסיסמה</target>
+        <target state="translated"> Denne forbindelse er ikke beskyttet af en adgangskode </target>
       </trans-unit>
       <trans-unit id="5248717555542428023" datatype="html">
         <source>Username</source>
-        <target state="translated">שם משתמש</target>
+        <target state="translated">Brugernavn</target>
       </trans-unit>
       <trans-unit id="1431416938026210429" datatype="html">
         <source>Password</source>
-        <target state="translated">סיסמה</target>
+        <target state="translated">Adgangskode</target>
       </trans-unit>
       <trans-unit id="7055385188245520959" datatype="html">
         <source> Remember Password </source>
-        <target state="translated">זכור סיסמה</target>
+        <target state="translated"> Husk adgangskode </target>
+      </trans-unit>
+      <trans-unit id="7640416587392187464" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ selectedCount() }}"/> selected</source>
+        <target state="translated"><x id="INTERPOLATION" equiv-text="{{ selectedCount() }}"/> valgt</target>
       </trans-unit>
       <trans-unit id="7673863024811381818" datatype="html">
         <source> Test Connection </source>
-        <target state="translated">בדוק חיבור</target>
+        <target state="translated"> Testforbindelse </target>
+      </trans-unit>
+      <trans-unit id="7679393301604850402" datatype="html">
+        <source>List view</source>
+        <target state="translated">Listevisning</target>
       </trans-unit>
       <trans-unit id="1545005867911976778" datatype="html">
         <source> Connect </source>
-        <target state="translated">התחבר</target>
+        <target state="translated"> Forbind </target>
       </trans-unit>
       <trans-unit id="582119650624142213" datatype="html">
         <source>Connection successful</source>
-        <target state="translated">החיבור הצליח</target>
+        <target state="translated">Forbindelsen lykkedes</target>
       </trans-unit>
       <trans-unit id="4448321183127826742" datatype="html">
         <source>Connection failed</source>
-        <target state="translated">החיבור נכשל</target>
+        <target state="translated">Forbindelsen mislykkedes</target>
       </trans-unit>
       <trans-unit id="8643396715708565201" datatype="html">
         <source>Connection failed:</source>
-        <target state="translated">החיבור נכשל:</target>
+        <target state="translated">Forbindelsen mislykkedes:</target>
       </trans-unit>
       <trans-unit id="8451342921207487014" datatype="html">
         <source>No connections</source>
-        <target state="translated">אין חיבורים</target>
+        <target state="translated">Ingen forbindelser</target>
       </trans-unit>
       <trans-unit id="2903873185531053389" datatype="html">
         <source> New Connection </source>
-        <target state="translated">חיבור חדש</target>
+        <target state="translated"> Ny forbindelse </target>
         <note>create</note>
+        <note priority="1" from="description">create</note>
+      </trans-unit>
+      <trans-unit id="2906587845957718064" datatype="html">
+        <source>Local</source>
+        <target state="translated">Lokal</target>
       </trans-unit>
       <trans-unit id="1536087519743707362" datatype="html">
         <source>Dismiss</source>
-        <target state="translated">התעלם</target>
+        <target state="translated">Afvis</target>
       </trans-unit>
       <trans-unit id="8191371354890763172" datatype="html">
         <source>Enter Password</source>
-        <target state="translated">הזן סיסמה</target>
+        <target state="translated">Indtast adgangskode</target>
       </trans-unit>
       <trans-unit id="2159130950882492111" datatype="html">
         <source>Cancel</source>
-        <target state="translated">בטל</target>
+        <target state="translated">Annuller</target>
+      </trans-unit>
+      <trans-unit id="220382639454511076" datatype="html">
+        <source>Item actions for <x id="INTERPOLATION" equiv-text="item.Name"/></source>
+        <target state="translated">Handlinger for <x id="INTERPOLATION" equiv-text="item.Name"/></target>
+      </trans-unit>
+      <trans-unit id="2255875082873488097" datatype="html">
+        <source>No tabs open</source>
+        <target state="translated">Ingen åbne faner</target>
       </trans-unit>
       <trans-unit id="1879517876731100451" datatype="html">
         <source>Rclone</source>
@@ -142,611 +176,623 @@
       </trans-unit>
       <trans-unit id="2724055831234181057" datatype="html">
         <source>Version</source>
-        <target state="translated">גרסה</target>
+        <target state="translated">Version</target>
       </trans-unit>
       <trans-unit id="962765493084218985" datatype="html">
         <source>Platform</source>
-        <target state="translated">פלטפורמה</target>
+        <target state="translated">Platform</target>
       </trans-unit>
       <trans-unit id="8961799598905368955" datatype="html">
         <source>Go version</source>
-        <target state="translated">גרסת Go</target>
+        <target state="translated">Go-version</target>
+      </trans-unit>
+      <trans-unit id="103921551219467537" datatype="html">
+        <source>Clear selection</source>
+        <target state="translated">Ryd markering</target>
       </trans-unit>
       <trans-unit id="1069523139277190436" datatype="html">
         <source>Statistics</source>
-        <target state="translated">סטטיסטיקה</target>
+        <target state="translated">Statistikker</target>
+      </trans-unit>
+      <trans-unit id="1076034653602123760" datatype="html">
+        <source>Edit path</source>
+        <target state="translated">Rediger sti</target>
       </trans-unit>
       <trans-unit id="1441510615438989312" datatype="html">
         <source>Transferring</source>
-        <target state="translated">מעביר</target>
+        <target state="translated">Overfør</target>
       </trans-unit>
       <trans-unit id="1224770523323579455" datatype="html">
         <source>Transferred</source>
-        <target state="translated">הועבר</target>
+        <target state="translated">Overført</target>
       </trans-unit>
       <trans-unit id="3128293408739574" datatype="html">
         <source>Speed</source>
-        <target state="translated">מהירות</target>
+        <target state="translated">Hastighed</target>
       </trans-unit>
       <trans-unit id="2527698965946238336" datatype="html">
         <source>Not Measured</source>
-        <target state="translated">לא נמדד</target>
+        <target state="translated">Ikke målt</target>
+      </trans-unit>
+      <trans-unit id="8142006518831123192" datatype="html">
+        <source>Deselect</source>
+        <target state="translated">Fravælg</target>
       </trans-unit>
       <trans-unit id="81585474102700882" datatype="html">
         <source>Used</source>
-        <target state="translated">בשימוש</target>
+        <target state="translated">Brugt</target>
         <note>Already Used Space</note>
+        <note priority="1" from="description">Already Used Space</note>
       </trans-unit>
       <trans-unit id="3200393806027771580" datatype="html">
         <source> Trash </source>
-        <target state="translated">אשפה</target>
+        <target state="translated"> Papirkurv </target>
         <note>Space used by trash</note>
+        <note priority="1" from="description">Space used by trash</note>
       </trans-unit>
       <trans-unit id="8605967835704545279" datatype="html">
         <source> Other </source>
-        <target state="translated">אחר</target>
+        <target state="translated"> Andre </target>
         <note>Space used by other</note>
+        <note priority="1" from="description">Space used by other</note>
+      </trans-unit>
+      <trans-unit id="5878257740360735538" datatype="html">
+        <source>Select all items</source>
+        <target state="translated">Vælg alle elementer</target>
       </trans-unit>
       <trans-unit id="5891064527381218201" datatype="html">
         <source>Free</source>
-        <target state="translated">פנוי</target>
+        <target state="translated">Fri</target>
         <note>Available Space</note>
+        <note priority="1" from="description">Available Space</note>
       </trans-unit>
       <trans-unit id="7531602241051125940" datatype="html">
         <source>Objects</source>
-        <target state="translated">אובייקטים</target>
+        <target state="translated">Objekter</target>
         <note>Count of Objects</note>
+        <note priority="1" from="description">Count of Objects</note>
       </trans-unit>
       <trans-unit id="787163983066183218" datatype="html">
         <source>Browse</source>
-        <target state="translated">עיון</target>
+        <target state="translated">Gennemse</target>
       </trans-unit>
       <trans-unit id="6827560313738519815" datatype="html">
         <source>New Backend</source>
-        <target state="translated">Backend חדש</target>
+        <target state="translated">Ny Backend</target>
       </trans-unit>
       <trans-unit id="8232773653071363045" datatype="html">
         <source>Provider</source>
-        <target state="translated">ספק</target>
+        <target state="translated">Udbyder</target>
+      </trans-unit>
+      <trans-unit id="45739481977493163" datatype="html">
+        <source>Size</source>
+        <target state="translated">Størrelse</target>
+      </trans-unit>
+      <trans-unit id="4578187535108185434" datatype="html">
+        <source>Split panel</source>
+        <target state="translated">Opdel panel</target>
       </trans-unit>
       <trans-unit id="4580988005648117665" datatype="html">
         <source>Search</source>
-        <target state="translated">חפש</target>
+        <target state="translated">Søg</target>
       </trans-unit>
       <trans-unit id="3971100408152984961" datatype="html">
         <source> Next </source>
-        <target state="translated">הבא</target>
+        <target state="translated"> Næste </target>
         <note>next step</note>
+        <note priority="1" from="description">next step</note>
       </trans-unit>
       <trans-unit id="8432562579042371182" datatype="html">
         <source>Options</source>
-        <target state="translated">אפשרויות</target>
+        <target state="translated">Indstillinger</target>
       </trans-unit>
       <trans-unit id="3623640243867983281" datatype="html">
         <source> Only stared* fields are required :) </source>
-        <target state="translated">רק שדות מסומנים חיוניים :)</target>
+        <target state="translated"> Kun felter med stjerne* er påkrævet :) </target>
       </trans-unit>
       <trans-unit id="4258500568871377211" datatype="html">
         <source> Got it </source>
-        <target state="translated">הבנתי</target>
+        <target state="translated"> Forstået </target>
         <note>understand</note>
+        <note priority="1" from="description">understand</note>
       </trans-unit>
       <trans-unit id="3044369161367328488" datatype="html">
         <source> Hide Advanced Options </source>
-        <target state="translated">הסתר אפשרויות מתקדמות</target>
+        <target state="translated"> Skjul avancerede indstillinger </target>
       </trans-unit>
       <trans-unit id="2699313572844735542" datatype="html">
         <source> Show Advanced Options </source>
-        <target state="translated">הצג אפשרויות מתקדמות</target>
+        <target state="translated"> Vis avancerede indstillinger </target>
       </trans-unit>
       <trans-unit id="8953033926734869941" datatype="html">
         <source>Name</source>
-        <target state="translated">שם</target>
+        <target state="translated">Navn</target>
       </trans-unit>
       <trans-unit id="3768927257183755959" datatype="html">
         <source>Save</source>
-        <target state="translated">שמור</target>
+        <target state="translated">Gem</target>
+      </trans-unit>
+      <trans-unit id="3797570084942068182" datatype="html">
+        <source>Select</source>
+        <target state="translated">Vælg</target>
       </trans-unit>
       <trans-unit id="7960163200088679566" datatype="html">
         <source>You will be redirected to the provider&apos;s website to authorize, click save now</source>
-        <target state="translated">תתבצע הפנייה לאתר הספק לאימות, לחץ שמירה עכשיו</target>
+        <target state="translated">Du vil blive omdirigeret til udbyderens hjemmeside for at godkende, klik gem nu</target>
       </trans-unit>
       <trans-unit id="2466435579379681938" datatype="html">
         <source>Authorizing...</source>
-        <target state="translated">בהרשאה...</target>
+        <target state="translated">Autoriserer...</target>
       </trans-unit>
       <trans-unit id="6649706328938022022" datatype="html">
         <source>You are all set, click save now</source>
-        <target state="translated">הכל מוכן, לחץ שמירה עכשיו</target>
+        <target state="translated">Du er klar, klik gem nu</target>
       </trans-unit>
       <trans-unit id="3620188369327429839" datatype="html">
         <source> Save </source>
-        <target state="translated">שמור</target>
+        <target state="translated"> Gem </target>
       </trans-unit>
       <trans-unit id="7744129393493523836" datatype="html">
         <source>Error creating backend: </source>
-        <target state="translated">שגיאה ביצירת Backend:</target>
+        <target state="translated">Fejl ved oprettelse af backend: </target>
       </trans-unit>
       <trans-unit id="5334162996115147515" datatype="html">
         <source>Link Created</source>
-        <target state="translated">הקישור נוצר</target>
+        <target state="translated">Link oprettet</target>
       </trans-unit>
       <trans-unit id="3765886400143289586" datatype="html">
         <source> Copy </source>
-        <target state="translated">העתק</target>
+        <target state="translated"> Kopier </target>
       </trans-unit>
       <trans-unit id="397098723873502323" datatype="html">
         <source>Done</source>
-        <target state="translated">בוצע</target>
+        <target state="translated">Udført</target>
       </trans-unit>
       <trans-unit id="7022070615528435141" datatype="html">
         <source>Delete</source>
-        <target state="translated">מחק</target>
+        <target state="translated">Slet</target>
       </trans-unit>
       <trans-unit id="3542042671420335679" datatype="html">
         <source>No</source>
-        <target state="translated">לא</target>
+        <target state="translated">Nej</target>
       </trans-unit>
       <trans-unit id="8720977247725652816" datatype="html">
         <source>Ok</source>
-        <target state="translated">בסדר</target>
+        <target state="translated">Ok</target>
+      </trans-unit>
+      <trans-unit id="8752128394257426597" datatype="html">
+        <source>Sort by name, descending</source>
+        <target state="translated">Sortér efter navn, faldende</target>
       </trans-unit>
       <trans-unit id="4165850386196559100" datatype="html">
         <source>Empty</source>
-        <target state="translated">ריק</target>
+        <target state="translated">Tom</target>
+      </trans-unit>
+      <trans-unit id="4311303465889471086" datatype="html">
+        <source>Grid view</source>
+        <target state="translated">Gittervisning</target>
       </trans-unit>
       <trans-unit id="4323470180912194028" datatype="html">
         <source>Copy</source>
-        <target state="translated">העתק</target>
+        <target state="translated">Kopier</target>
       </trans-unit>
       <trans-unit id="2354817630223808522" datatype="html">
         <source>Move</source>
-        <target state="translated">העבר</target>
+        <target state="translated">Flyt</target>
       </trans-unit>
       <trans-unit id="6041115344061899387" datatype="html">
         <source>Rename</source>
-        <target state="translated">שנה שם</target>
+        <target state="translated">Omdøb</target>
       </trans-unit>
       <trans-unit id="3476827161214058075" datatype="html">
         <source>Generate Link</source>
-        <target state="translated">צור קישור</target>
+        <target state="translated">Generer link</target>
       </trans-unit>
       <trans-unit id="3099741642167775297" datatype="html">
         <source>Download</source>
-        <target state="translated">הורדה</target>
+        <target state="translated">Hent</target>
       </trans-unit>
       <trans-unit id="7187000848329495899" datatype="html">
         <source>Opening File is not implemented yet.</source>
-        <target state="translated">פתיחת קובץ טרם יושמה.</target>
+        <target state="translated">Åbning af fil er ikke implementeret endnu.</target>
       </trans-unit>
       <trans-unit id="8998179362936748717" datatype="html">
         <source>OK</source>
-        <target state="translated">בסדר</target>
+        <target state="translated">OK</target>
       </trans-unit>
       <trans-unit id="5488667333459350160" datatype="html">
         <source>Renamed</source>
-        <target state="translated">שם שנוצר</target>
+        <target state="translated">Omdøbt</target>
+      </trans-unit>
+      <trans-unit id="6357451566812902581" datatype="html">
+        <source>Copy path</source>
+        <target state="translated">Kopiér sti</target>
       </trans-unit>
       <trans-unit id="6381490568322624964" datatype="html">
         <source>Deleted</source>
-        <target state="translated">נמחק</target>
+        <target state="translated">Slettet</target>
       </trans-unit>
       <trans-unit id="1674202514578558795" datatype="html">
         <source>New name</source>
-        <target state="translated">שם חדש</target>
+        <target state="translated">Nyt navn</target>
       </trans-unit>
       <trans-unit id="7958523096095518919" datatype="html">
         <source> Name already exists </source>
-        <target state="translated">השם כבר קיים</target>
+        <target state="translated"> Navn findes allerede </target>
       </trans-unit>
       <trans-unit id="3394880135309962358" datatype="html">
         <source> Ok </source>
-        <target state="translated">בסדר</target>
+        <target state="translated"> Ok </target>
+      </trans-unit>
+      <trans-unit id="5449281378832055106" datatype="html">
+        <source>Close panel</source>
+        <target state="translated">Luk panel</target>
       </trans-unit>
       <trans-unit id="5460217556068689396" datatype="html">
         <source>Go Up</source>
-        <target state="translated">עלייה</target>
+        <target state="translated">Gå op</target>
       </trans-unit>
       <trans-unit id="1102717806459547726" datatype="html">
         <source>Refresh</source>
-        <target state="translated">רענון</target>
-      </trans-unit>
-      <trans-unit id="3591781971294396421" datatype="html">
-        <source>Clipboard</source>
-        <target state="translated">לוח</target>
+        <target state="translated">Opdater</target>
       </trans-unit>
       <trans-unit id="7478877538855480857" datatype="html">
         <source>Paste Here</source>
-        <target state="translated">הדבק כאן</target>
+        <target state="translated">Indsæt her</target>
       </trans-unit>
       <trans-unit id="3823219296477075982" datatype="html">
         <source>Discard</source>
-        <target state="translated">זרוק</target>
+        <target state="translated">Kassér</target>
       </trans-unit>
       <trans-unit id="672413176610067158" datatype="html">
         <source>New Tab</source>
-        <target state="translated">טאב חדש</target>
+        <target state="translated">Ny fane</target>
       </trans-unit>
       <trans-unit id="2812353444192922702" datatype="html">
         <source> Local Filesystem </source>
-        <target state="translated">מערכת קבצים מקומית</target>
-      </trans-unit>
-      <trans-unit id="1084063406279979182" datatype="html">
-        <source>Close All</source>
-        <target state="translated">סגור את כל</target>
-      </trans-unit>
-      <trans-unit id="1693401925844219649" datatype="html">
-        <source>Split Window</source>
-        <target state="translated">חלק חלון</target>
-      </trans-unit>
-      <trans-unit id="2109484463693647579" datatype="html">
-        <source> click <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;library_add&quot; class=&quot;material-icons-outlined&quot; &gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="t"/> to open a backend </source>
-        <target state="translated">לחץ <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;library_add&quot; class=&quot;material-icons-outlined&quot; &gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="t"/> כדי לפתוח backend</target>
+        <target state="translated"> Lokalt filsystem </target>
       </trans-unit>
       <trans-unit id="7819314041543176992" datatype="html">
         <source>Close</source>
-        <target state="translated">סגור</target>
+        <target state="translated">Luk</target>
       </trans-unit>
       <trans-unit id="5674970056730934974" datatype="html">
         <source>Task Created Successfully</source>
-        <target state="translated">משימה נוצרה בהצלחה</target>
+        <target state="translated">Opgave oprettet</target>
       </trans-unit>
       <trans-unit id="7501365879745121673" datatype="html">
         <source>Manage Drives</source>
-        <target state="translated">נהל כוננים</target>
+        <target state="translated">Administrer drev</target>
       </trans-unit>
       <trans-unit id="3685794532791241025" datatype="html">
         <source>Explore Drives</source>
-        <target state="translated">חקור כוננים</target>
+        <target state="translated">Udforsk drev</target>
       </trans-unit>
       <trans-unit id="1971865492332905755" datatype="html">
         <source>New MountPoint</source>
-        <target state="translated">נקודת הרכבה חדשה</target>
+        <target state="translated">Ny Montering</target>
       </trans-unit>
       <trans-unit id="6599356923898400319" datatype="html">
         <source>Unmount All</source>
-        <target state="translated">בטל הרכבה הכל</target>
+        <target state="translated">Afmonter alle</target>
       </trans-unit>
       <trans-unit id="7585826646011739428" datatype="html">
         <source>Edit</source>
-        <target state="translated">ערוך</target>
+        <target state="translated">Rediger</target>
       </trans-unit>
       <trans-unit id="560443334489296785" datatype="html">
         <source>Rclone does not have access to this path, please check the permission of this path</source>
-        <target state="translated">Rclone אינו מצליח לגשת לנתיב זה, נא לבדוק את הרשאות הנתיב</target>
+        <target state="translated">Rclone har ikke adgang til denne sti, tjek venligst tilladelsen til denne sti</target>
       </trans-unit>
       <trans-unit id="989049066299437124" datatype="html">
         <source>Mount created and mounted</source>
-        <target state="translated">הרכבה נוצרה והורכבה</target>
+        <target state="translated">Mount oprettet og monteret</target>
       </trans-unit>
       <trans-unit id="2364550710330521794" datatype="html">
         <source>Mount created</source>
-        <target state="translated">הרכבה נוצרה</target>
+        <target state="translated">Mount oprettet</target>
+      </trans-unit>
+      <trans-unit id="2369742814572661392" datatype="html">
+        <source>Loading…</source>
+        <target state="translated">Indlæser…</target>
       </trans-unit>
       <trans-unit id="984117971499949443" datatype="html">
         <source>Mounted</source>
-        <target state="translated">מורכב</target>
+        <target state="translated">Monteret</target>
       </trans-unit>
       <trans-unit id="3297029408193612840" datatype="html">
         <source>Unmounted</source>
-        <target state="translated">פורק</target>
+        <target state="translated">Afmonteret</target>
       </trans-unit>
       <trans-unit id="4174953868691227020" datatype="html">
         <source>Create MountPoint</source>
-        <target state="translated">צור נקודת הרכבה</target>
+        <target state="translated">Opret mountpoint</target>
       </trans-unit>
       <trans-unit id="4736210244914788712" datatype="html">
         <source>Drive</source>
-        <target state="translated">כונן</target>
+        <target state="translated">Drev</target>
+      </trans-unit>
+      <trans-unit id="1701074134171029122" datatype="html">
+        <source>Could not copy path</source>
+        <target state="translated">Kunne ikke kopiere sti</target>
       </trans-unit>
       <trans-unit id="174792567272132410" datatype="html">
         <source> Automatic MountPoint </source>
-        <target state="translated">נקודת הרכבה אוטומטית</target>
+        <target state="translated"> Automatisk montering </target>
       </trans-unit>
       <trans-unit id="8643692971848848902" datatype="html">
         <source>MountPoint</source>
-        <target state="translated">נקודת הרכבה</target>
+        <target state="translated">Monteringspunkt</target>
       </trans-unit>
       <trans-unit id="655049383752216892" datatype="html">
         <source>Mount Now</source>
-        <target state="translated">הרכב עכשיו</target>
+        <target state="translated">Monter nu</target>
+      </trans-unit>
+      <trans-unit id="6556444319421068034" datatype="html">
+        <source>Select <x id="INTERPOLATION" equiv-text="item.Name"/></source>
+        <target state="translated">Vælg <x id="INTERPOLATION" equiv-text="item.Name"/></target>
       </trans-unit>
       <trans-unit id="8188665053347707351" datatype="html">
         <source> Mount as Readonly Drive </source>
-        <target state="translated">הרכב ככונן לקריאה בלבד</target>
+        <target state="translated"> Monter som skrivebeskyttet drev </target>
+      </trans-unit>
+      <trans-unit id="117068237894470695" datatype="html">
+        <source>More actions</source>
+        <target state="translated">Flere handlinger</target>
       </trans-unit>
       <trans-unit id="1174398173025044116" datatype="html">
         <source> Mount as Windows Network Drive </source>
-        <target state="translated">הרכב ככונן רשת של Windows</target>
+        <target state="translated"> Monter som Windows-netværksdrev </target>
       </trans-unit>
       <trans-unit id="991790413700941336" datatype="html">
         <source>Cache Mode</source>
-        <target state="translated">מצב מטמון</target>
+        <target state="translated">Cache-tilstand</target>
       </trans-unit>
       <trans-unit id="3599005616661192177" datatype="html">
         <source> Off </source>
-        <target state="translated">כבוי</target>
+        <target state="translated"> Fra </target>
       </trans-unit>
       <trans-unit id="533769579714104079" datatype="html">
         <source> Minimal (Only opened files are cached) </source>
-        <target state="translated">מינימלי (רק קבצים שנפתחו במטמון)</target>
+        <target state="translated"> Minimal (Kun åbnede filer caches) </target>
       </trans-unit>
       <trans-unit id="616337869273310985" datatype="html">
         <source> Write (All non-readonly files are cached) </source>
-        <target state="translated">כתיבה (כל הקבצים שאינם לקריאה בלבד הם במטמון)</target>
+        <target state="translated"> Skrive (Alle ikke-skrivebeskyttede filer caches) </target>
       </trans-unit>
       <trans-unit id="3302458363931158751" datatype="html">
         <source> Full </source>
-        <target state="translated">מלא</target>
+        <target state="translated"> Fuld </target>
+      </trans-unit>
+      <trans-unit id="276577335650445066" datatype="html">
+        <source>New folder</source>
+        <target state="translated">Ny mappe</target>
+      </trans-unit>
+      <trans-unit id="2772954171132983554" datatype="html">
+        <source>Sort by name, ascending</source>
+        <target state="translated">Sortér efter navn, stigende</target>
       </trans-unit>
       <trans-unit id="2787011255743936179" datatype="html">
         <source>File Permissions</source>
-        <target state="translated">הרשאות קובץ</target>
+        <target state="translated">Filrettigheder</target>
       </trans-unit>
       <trans-unit id="6880846271161386525" datatype="html">
         <source>Directory Permissions</source>
-        <target state="translated">הרשאות ספריה</target>
+        <target state="translated">Mappe rettigheder</target>
       </trans-unit>
       <trans-unit id="4021701907132072675" datatype="html">
         <source> Skip modification time (can speed things up) </source>
-        <target state="translated">דלג על זמן שינוי (יכול להאיץ תהליכים)</target>
+        <target state="translated"> Spring ændringstid over (kan gøre tingene hurtigere) </target>
       </trans-unit>
       <trans-unit id="7941428823403788384" datatype="html">
         <source> Create </source>
-        <target state="translated">צור</target>
+        <target state="translated"> Opret </target>
       </trans-unit>
       <trans-unit id="1518435952515160235" datatype="html">
         <source> Mounting </source>
-        <target state="translated">התקנה</target>
+        <target state="translated"> Montering </target>
         <note>noun</note>
+        <note priority="1" from="description">noun</note>
       </trans-unit>
       <trans-unit id="2812208926273686149" datatype="html">
         <source>Create Folder</source>
-        <target state="translated">צור תיקייה</target>
+        <target state="translated">Opret mappe</target>
       </trans-unit>
       <trans-unit id="5559087577598810992" datatype="html">
         <source>This provider requires authentication. Because you are using a remote backend, automatic authentication (OAuth) is not possible for you. You may need to authorize on local rclone instance and copy the token to the backend.</source>
-        <target state="translated">ספק זה דורש אימות. מכיוון שאתה משתמש בגיבוי מרוחק, אימות אוטומטי (OAuth) אינו אפשרי עבורך. ייתכן שתצטרך לאשר מופע Rclone מקומי ולהעתיק את האסימון לגיבוי.</target>
+        <target state="translated">Denne udbyder kræver godkendelse. Fordi du bruger en fjernbackend, er automatisk godkendelse (OAuth) ikke mulig for dig. Du skal muligvis godkende på lokal rclone-instans og kopiere token til backend.</target>
       </trans-unit>
       <trans-unit id="6660925946511264619" datatype="html">
         <source> Delete </source>
-        <target state="translated">מחק</target>
+        <target state="translated"> Slet </target>
+      </trans-unit>
+      <trans-unit id="6683788186159535830" datatype="html">
+        <source>Clipboard actions</source>
+        <target state="translated">Udklipsholderhandlinger</target>
       </trans-unit>
       <trans-unit id="6759205696902713848" datatype="html">
         <source>Warning</source>
-        <target state="translated">אזהרה</target>
+        <target state="translated">Advarsel</target>
       </trans-unit>
       <trans-unit id="7168628217068609895" datatype="html">
         <source>Folder Created Successfully</source>
-        <target state="translated">התיקייה נוצרה בהצלחה</target>
-      </trans-unit>
-      <trans-unit id="7806473130802584518" datatype="html">
-        <source>view is not ready</source>
-        <target state="translated">התצוגה אינה מוכנה</target>
-      </trans-unit>
-      <trans-unit id="1297075260734626852" datatype="html">
-        <source>Tasks Created Successfully</source>
-        <target state="translated">משימות נוצרו בהצלחה</target>
+        <target state="translated">Mappe oprettet med succes</target>
       </trans-unit>
       <trans-unit id="3981693023798866214" datatype="html">
         <source>Item Added to Clipboard, now go to destination and paste</source>
-        <target state="translated">פריט נוסף ללוח הצילום, עכשיו תלך ליעד והדבק</target>
+        <target state="translated">Element tilføjet til udklipsholderen, gå nu til destinationen og indsæt</target>
       </trans-unit>
       <trans-unit id="7488670430901851630" datatype="html">
         <source>Remote address is not set</source>
-        <target state="translated">כתובת מרחוק לא מוגדרת</target>
+        <target state="translated">Fjernadresse er ikke sat</target>
       </trans-unit>
       <trans-unit id="4366763205960752449" datatype="html">
         <source>move</source>
-        <target state="translated">העבר</target>
+        <target state="translated">flyt</target>
       </trans-unit>
       <trans-unit id="4814285799071780083" datatype="html">
         <source>Remove</source>
-        <target state="translated">הסר</target>
+        <target state="translated">Fjern</target>
       </trans-unit>
       <trans-unit id="5479686051458408124" datatype="html">
-        <source><x id="PH" equiv-text="actionName"/> &quot;<x id="PH_1" equiv-text="name"/>&quot; to &quot;<x id="PH_2" equiv-text="destination"/>:&quot;</source>
-        <target state="translated"><x id="PH" equiv-text="actionName"/> "<x id="PH_1" equiv-text="name"/>" ל-"<x id="PH_2" equiv-text="destination"/>:"</target>
+        <source><x id="PH" equiv-text="action"/> &quot;<x id="PH_1" equiv-text="item.Path"/>&quot; to &quot;<x id="PH_2" equiv-text="destination.backend"/>:&quot;</source>
+        <target state="translated"><x id="PH" equiv-text="action"/> &quot;<x id="PH_1" equiv-text="item.Path"/>&quot; til &quot;<x id="PH_2" equiv-text="destination.backend"/>:&quot;</target>
       </trans-unit>
       <trans-unit id="5937251202465808296" datatype="html">
         <source>More</source>
-        <target state="translated">עוד</target>
+        <target state="translated">Mere</target>
       </trans-unit>
       <trans-unit id="6862265996781523030" datatype="html">
         <source>copy</source>
-        <target state="translated">העתק</target>
+        <target state="translated">kopiér</target>
       </trans-unit>
-      <trans-unit id="7557275684476197518" datatype="html">
-        <source>sync</source>
-        <target state="translated">סנכרן</target>
+      <trans-unit id="8008460670531865661" datatype="html">
+        <source>Explorer tabs</source>
+        <target state="translated">Stifinderfaner</target>
       </trans-unit>
-      <trans-unit id="7962907777822307509" datatype="html">
-        <source>bi-directional sync</source>
-        <target state="translated">סנכרון דו-כיווני</target>
+      <trans-unit id="8011875427159295688" datatype="html">
+        <source>Could not load this folder.</source>
+        <target state="translated">Kunne ikke indlæse denne mappe.</target>
       </trans-unit>
       <trans-unit id="8111222032681450869" datatype="html">
         <source>No jobs</source>
-        <target state="translated">אין עבודות</target>
-      </trans-unit>
-      <trans-unit id="2870013675900498785" datatype="html">
-        <source>Multi-select</source>
-        <target state="translated">בחירה מרובה</target>
+        <target state="translated">Ingen job</target>
       </trans-unit>
       <trans-unit id="4323657569264880384" datatype="html">
         <source>{VAR_PLURAL, plural, one {<x id="INTERPOLATION"/> item} other {<x id="INTERPOLATION"/> items}}</source>
-        <target state="translated">{VAR_PLURAL, plural, one {<x id="INTERPOLATION"/> פריט} two {<x id="INTERPOLATION"/> פריטים} many {<x id="INTERPOLATION"/> פריטים} other {<x id="INTERPOLATION"/> פריטים}}</target>
+        <target state="translated">{VAR_PLURAL, plural, one {<x id="INTERPOLATION"/> element} other {<x id="INTERPOLATION"/> elementer}}</target>
       </trans-unit>
       <trans-unit id="6448818549106664206" datatype="html">
         <source> these <x id="ICU" equiv-text="{data.length, plural, one {{{data.length}} item} other {{{data.length}} items} }" xid="2555483321350592323"/> </source>
-        <target state="translated">אלה <x id="ICU" equiv-text="{data.length, plural, one {{{data.length}} item} other {{{data.length}} items} }" xid="2555483321350592323"/></target>
+        <target state="translated"> disse <x id="ICU" equiv-text="{data.length, plural, one {{{data.length}} element} other {{{data.length}} elementer} }" xid="2555483321350592323"/> </target>
       </trans-unit>
       <trans-unit id="9066298133798990764" datatype="html">
         <source>Would you like to delete</source>
-        <target state="translated">האם תרצה למחוק</target>
+        <target state="translated">Vil du slette</target>
       </trans-unit>
       <trans-unit id="1987414866514451380" datatype="html">
         <source> This address is not secure, please set up an HTTPS connection on that host </source>
-        <target state="translated">כתובת זו אינה מאובטחת, אנא הגדר חיבור HTTPS באותו מארח</target>
+        <target state="translated"> Denne adresse er ikke sikker, opsæt venligst en HTTPS-forbindelse på denne vært </target>
       </trans-unit>
       <trans-unit id="5020688442735484718" datatype="html">
         <source>Job Manager</source>
-        <target state="translated">מנהל עבודה</target>
+        <target state="translated">Jobstyring</target>
       </trans-unit>
       <trans-unit id="8247504084319724481" datatype="html">
         <source>Mount Manager</source>
-        <target state="translated">מנהל הרכבה</target>
+        <target state="translated">Monteringsadministrator</target>
       </trans-unit>
       <trans-unit id="9147492985231433943" datatype="html">
         <source> Auto Mount on Startup </source>
-        <target state="translated">הרכבה אוטומטית בעת ההפעלה</target>
-      </trans-unit>
-      <trans-unit id="1283895920974679461" datatype="html">
-        <source>Operation</source>
-        <target state="translated">תפעול</target>
+        <target state="translated"> Automatisk montering ved opstart </target>
       </trans-unit>
       <trans-unit id="1558461139634843126" datatype="html">
         <source>Scheduled Jobs</source>
-        <target state="translated">עבודות מתוזמנות</target>
-      </trans-unit>
-      <trans-unit id="1859677652107567652" datatype="html">
-        <source> Copy (Keep items that is not present at source) </source>
-        <target state="translated">העתק (השאר פריטים שלא קיימים במקור)</target>
-      </trans-unit>
-      <trans-unit id="1950868348901927527" datatype="html">
-        <source> Please enter a valid CRON expression </source>
-        <target state="translated">אנא הזן ביטוי CRON תקף</target>
-      </trans-unit>
-      <trans-unit id="23518581647153834" datatype="html">
-        <source>from</source>
-        <target state="translated">מ</target>
-      </trans-unit>
-      <trans-unit id="3207050836358092212" datatype="html">
-        <source>to</source>
-        <target state="translated">ל</target>
-      </trans-unit>
-      <trans-unit id="5338673541028692262" datatype="html">
-        <source>at</source>
-        <target state="translated">ב</target>
-      </trans-unit>
-      <trans-unit id="5689442636734876664" datatype="html">
-        <source>hour</source>
-        <target state="translated">שעה</target>
+        <target state="translated">Planlagte job</target>
       </trans-unit>
       <trans-unit id="607811176731198522" datatype="html">
         <source> Scheduled Jobs </source>
-        <target state="translated">עבודות מתוזמנות</target>
-      </trans-unit>
-      <trans-unit id="617331019136138957" datatype="html">
-        <source> Bi-direction Sync </source>
-        <target state="translated">סנכרון דו-כיווני</target>
-      </trans-unit>
-      <trans-unit id="6320319413541466015" datatype="html">
-        <source>day</source>
-        <target state="translated">יום</target>
+        <target state="translated"> Planlagte job </target>
       </trans-unit>
       <trans-unit id="7693034132286462542" datatype="html">
         <source> New Cron Job </source>
-        <target state="translated">עבודת Cron חדשה</target>
-      </trans-unit>
-      <trans-unit id="8233354833414258314" datatype="html">
-        <source> Sync (Delete items that is not present at source) </source>
-        <target state="translated">סנכרן (מחק פריטים שלא קיימים במקור)</target>
-      </trans-unit>
-      <trans-unit id="8293670171001042991" datatype="html">
-        <source>every</source>
-        <target state="translated">כל</target>
-      </trans-unit>
-      <trans-unit id="8797571140213982792" datatype="html">
-        <source>CRON Expression</source>
-        <target state="translated">ביטוי CRON</target>
-      </trans-unit>
-      <trans-unit id="9153452608611372640" datatype="html">
-        <source> Advanced Cron Expression </source>
-        <target state="translated">ביטוי Cron מתקדם</target>
+        <target state="translated"> Nyt Cron-job </target>
       </trans-unit>
       <trans-unit id="1648472582356305138" datatype="html">
         <source>Light Theme</source>
-        <target state="translated">ערכת נושא בהירה</target>
+        <target state="translated">Lys tema</target>
       </trans-unit>
       <trans-unit id="5311528402610524112" datatype="html">
         <source>Select Theme</source>
-        <target state="translated">בחר ערכת נושא</target>
+        <target state="translated">Vælg tema</target>
       </trans-unit>
       <trans-unit id="5824507108095419704" datatype="html">
         <source>Dark Theme</source>
-        <target state="translated">ערכת נושא כהה</target>
+        <target state="translated">Mørkt tema</target>
       </trans-unit>
       <trans-unit id="6788447504106132986" datatype="html">
         <source>Follow System</source>
-        <target state="translated">עקוב אחרי המערכת</target>
+        <target state="translated">Følg systemet</target>
+      </trans-unit>
+      <trans-unit id="6932865105766151309" datatype="html">
+        <source>Upload</source>
+        <target state="translated">Upload</target>
       </trans-unit>
       <trans-unit id="6972700858752369337" datatype="html">
         <source>File Uploaded Successfully</source>
-        <target state="translated">הקובץ הועלה בהצלחה</target>
+        <target state="translated">Fil uploadet med succes</target>
       </trans-unit>
       <trans-unit id="7037889682600256786" datatype="html">
         <source>Upload File</source>
-        <target state="translated">העלה קובץ</target>
+        <target state="translated">Upload fil</target>
       </trans-unit>
       <trans-unit id="8219369467592425398" datatype="html">
         <source>File size too large (max 4MB)</source>
-        <target state="translated">גודל הקובץ גדול מדי (מקסימום 4MB)</target>
+        <target state="translated">Filstørrelse for stor (max 4MB)</target>
       </trans-unit>
       <trans-unit id="2430852418842843890" datatype="html">
         <source>Custom Vfs Option (Json)</source>
-        <target state="translated">בחירה מותאמת אישית ל- Vfs (Json)</target>
+        <target state="translated">Brugerdefineret Vfs-indstilling (Json)</target>
+      </trans-unit>
+      <trans-unit id="3553216189604488439" datatype="html">
+        <source>Modified</source>
+        <target state="translated">Ændret</target>
       </trans-unit>
       <trans-unit id="3560038511903081528" datatype="html">
         <source>Custom Mount Option (Json)</source>
-        <target state="translated">אופציית הרכבה מותאמת אישית (Json)</target>
+        <target state="translated">Brugerdefineret mountindstilling (Json)</target>
       </trans-unit>
       <trans-unit id="4655465506698701275" datatype="html">
         <source>This is options for advanced user only! Please input options in JSON format, keys are in PascalCase. Available options: please refer to https://github.com/rclone/rclone/blob/master/vfs/vfscommon/options.go find &quot;type Options struct&quot; part</source>
-        <target state="translated">זו אופציה למשתמש מתקדם בלבד! נא הזן אפשרויות בפורמט JSON, המפתחות הם ב- PascalCase. אפשרויות זמינות: עיין ב-https://github.com/rclone/rclone/blob/master/vfs/vfscommon/options.go חפש את הקטע "type Options struct"</target>
+        <target state="translated">Dette er kun for avancerede brugere! Indtast indstillinger i JSON-format, nøgler er i PascalCase. Tilgængelige indstillinger: se venligst https://github.com/rclone/rclone/blob/master/vfs/vfscommon/options.go find &quot;type Options struct&quot; del</target>
       </trans-unit>
       <trans-unit id="5037437391296624618" datatype="html">
         <source>Information</source>
-        <target state="translated">מידע</target>
+        <target state="translated">Information</target>
       </trans-unit>
       <trans-unit id="625410621869219990" datatype="html">
         <source>Cache Max Age</source>
-        <target state="translated">משך זמן מקסימלי של מטמון</target>
+        <target state="translated">Cache Max Aldertype</target>
       </trans-unit>
       <trans-unit id="734934965373819800" datatype="html">
         <source>Go back</source>
-        <target state="translated">חזור</target>
+        <target state="translated">Gå tilbage</target>
       </trans-unit>
       <trans-unit id="7911416166208830577" datatype="html">
         <source>Help</source>
-        <target state="translated">עזרה</target>
+        <target state="translated">Hjælp</target>
       </trans-unit>
       <trans-unit id="8211789557515826583" datatype="html">
         <source>This is options for advanced user only! Please input options in JSON format, keys are in PascalCase. Available options: please refer to https://github.com/rclone/rclone/blob/master/cmd/mountlib/mount.go find &quot;type Options struct&quot; part</source>
-        <target state="translated">זו אופציה למשתמש מתקדם בלבד! נא הזן אפשרויות בפורמט JSON, המפתחות הם ב- PascalCase. אפשרויות זמינות: עיין ב-https://github.com/rclone/rclone/blob/master/cmd/mountlib/mount.go חפש את הקטע "type Options struct"</target>
+        <target state="translated">Dette er kun for avancerede brugere! Indtast indstillinger i JSON-format, nøgler er i PascalCase. Tilgængelige indstillinger: se venligst https://github.com/rclone/rclone/blob/master/cmd/mountlib/mount.go find &quot;type Options struct&quot; del</target>
       </trans-unit>
       <trans-unit id="8917490374035866138" datatype="html">
         <source>Continue Anyway</source>
-        <target state="translated">המשך בכל מקרה</target>
+        <target state="translated">Fortsæt alligevel</target>
       </trans-unit>
       <trans-unit id="1261272419600256892" datatype="html">
         <source>WebUI</source>
-        <target state="translated">ממשק אינטרנטי</target>
+        <target state="translated">WebUI</target>
+      </trans-unit>
+      <trans-unit id="4901790529703340453" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 item} other {<x id="INTERPOLATION"/> items}}</source>
+        <target state="translated">{VAR_PLURAL, plural, =1 {1 element} other {<x id="INTERPOLATION"/> elementer}}</target>
       </trans-unit>
       <trans-unit id="4997332608178159092" datatype="html">
         <source> (Git)</source>
-        <target state="translated">(Git)</target>
+        <target state="translated"> (Git)</target>
       </trans-unit>
       <trans-unit id="6329815074444777622" datatype="html">
         <source> (Beta) </source>
-        <target state="translated">(בטא)</target>
+        <target state="translated"> (Beta) </target>
       </trans-unit>
       <trans-unit id="9180110319941008393" datatype="html">
         <source>Environment</source>
-        <target state="translated">סביבה</target>
+        <target state="translated">Miljø</target>
       </trans-unit>
       <trans-unit id="1398596596566435779" datatype="html">
         <source>Backend Name</source>
-        <target state="translated">שם Backend</target>
+        <target state="translated">Backend-navn</target>
       </trans-unit>
       <trans-unit id="3040348421210381432" datatype="html">
         <source>Backends</source>
@@ -754,67 +800,71 @@
       </trans-unit>
       <trans-unit id="3280828454015635549" datatype="html">
         <source> This name has been used </source>
-        <target state="translated">השם הזה כבר בשימוש</target>
+        <target state="translated"> Dette navn er allerede brugt </target>
       </trans-unit>
       <trans-unit id="3332040951581277030" datatype="html">
         <source>Make a copy</source>
-        <target state="translated">בצע עותק</target>
+        <target state="translated">Lav en kopi</target>
       </trans-unit>
       <trans-unit id="5285214346081691861" datatype="html">
         <source> Actions <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;expand_more&quot;&gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;"/></source>
-        <target state="translated">פעולות <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;expand_more&quot;&gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;"/></target>
+        <target state="translated"> Handlinger <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;expand_more&quot;&gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;"/></target>
       </trans-unit>
       <trans-unit id="6169466287448966850" datatype="html">
         <source>Choose a new name</source>
-        <target state="translated">בחר שם חדש</target>
+        <target state="translated">Vælg et nyt navn</target>
       </trans-unit>
       <trans-unit id="6237521298112481926" datatype="html">
         <source> Connect your first backend </source>
-        <target state="translated">חבר יישום backend ראשון</target>
+        <target state="translated"> Forbind din første backend </target>
       </trans-unit>
       <trans-unit id="7113597974464283349" datatype="html">
         <source>Mountpoints</source>
-        <target state="translated">נקודות הרכבה</target>
+        <target state="translated">Monteringspunkter</target>
       </trans-unit>
       <trans-unit id="8839122668244053110" datatype="html">
         <source>Path copied to clipboard</source>
-        <target state="translated">הנתיב הועתק ללוח הצילום</target>
+        <target state="translated">Sti kopieret til udklipsholder</target>
       </trans-unit>
       <trans-unit id="8911059720204770105" datatype="html">
         <source>Path</source>
-        <target state="translated">נתיב</target>
+        <target state="translated">Sti</target>
       </trans-unit>
       <trans-unit id="2707993167295093467" datatype="html">
-        <source><x id="INTERPOLATION" equiv-text="{{ backends?.length }}"/> Backends are connected </source>
-        <target state="translated"><x id="INTERPOLATION" equiv-text="{{ backends?.length }}"/> Backends מחוברים</target>
+        <source> <x id="INTERPOLATION" equiv-text="{{ backends?.length }}"/> Backends are connected </source>
+        <target state="translated"> <x id="INTERPOLATION" equiv-text="{{ backends?.length }}"/> Backends er tilsluttet </target>
+      </trans-unit>
+      <trans-unit id="4127571452382238225" datatype="html">
+        <source>Explorer</source>
+        <target state="translated">Stifinder</target>
       </trans-unit>
       <trans-unit id="4165055535933161167" datatype="html">
         <source> Go </source>
-        <target state="translated">לך</target>
+        <target state="translated"> Gå </target>
       </trans-unit>
       <trans-unit id="4442926641425549164" datatype="html">
         <source>Go to</source>
-        <target state="translated">לך ל-</target>
+        <target state="translated">Gå til</target>
       </trans-unit>
       <trans-unit id="4702769273710495234" datatype="html">
         <source> New Backend </source>
-        <target state="translated">Backend חדש</target>
+        <target state="translated">Ny Backend</target>
       </trans-unit>
       <trans-unit id="5093913984358284289" datatype="html">
         <source> Browse </source>
-        <target state="translated">לדפדף</target>
+        <target state="translated">Gennemse</target>
       </trans-unit>
       <trans-unit id="5399405837204211439" datatype="html">
         <source> Backend <x id="INTERPOLATION" equiv-text="{{ backends?.[0] }}"/> is connected </source>
-        <target state="translated">Backend <x id="INTERPOLATION" equiv-text="{{ backends?.[0] }}"/> מחובר</target>
+        <target state="translated">Backend <x id="INTERPOLATION" equiv-text="{{ backends?.[0] }}"/> er tilsluttet</target>
       </trans-unit>
       <trans-unit id="7204138652942116672" datatype="html">
         <source> Manage </source>
-        <target state="translated">נהל</target>
+        <target state="translated">Administrer</target>
       </trans-unit>
       <trans-unit id="9154702142818483869" datatype="html">
         <source> Save your mountpoints here. </source>
-        <target state="translated">שמור את נקודות ההרכבה שלך כאן.</target>
+        <target state="translated">Gem dine mountpoints her.</target>
       </trans-unit>
     </body>
   </file>

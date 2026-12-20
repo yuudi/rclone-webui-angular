@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
-  <file source-language="en-US" datatype="plaintext" original="ng2.template">
+  <file source-language="en-US" target-language="tr-TR" datatype="plaintext" original="ng2.template">
     <body>
       <trans-unit id="2102825898069375693" datatype="html">
         <source>Menu</source>
-        <target state="translated">Menu</target>
+        <target state="translated">Menü</target>
       </trans-unit>
       <trans-unit id="6570363013146073520" datatype="html">
         <source>Dashboard</source>
@@ -150,7 +150,7 @@
       </trans-unit>
       <trans-unit id="8961799598905368955" datatype="html">
         <source>Go version</source>
-        <target state="translated">Go version</target>
+        <target state="translated">Go sürümü</target>
       </trans-unit>
       <trans-unit id="1069523139277190436" datatype="html">
         <source>Statistics</source>
@@ -351,10 +351,6 @@
         <source>Refresh</source>
         <target state="translated">Yenile</target>
       </trans-unit>
-      <trans-unit id="3591781971294396421" datatype="html">
-        <source>Clipboard</source>
-        <target state="translated">Pano</target>
-      </trans-unit>
       <trans-unit id="7478877538855480857" datatype="html">
         <source>Paste Here</source>
         <target state="translated">Buraya yapıştıır</target>
@@ -370,10 +366,6 @@
       <trans-unit id="2812353444192922702" datatype="html">
         <source> Local Filesystem </source>
         <target state="translated">Yerel Dosya Sistemi</target>
-      </trans-unit>
-      <trans-unit id="2109484463693647579" datatype="html">
-        <source> click <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;library_add&quot; class=&quot;material-icons-outlined&quot; &gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="t"/> to open a backend </source>
-        <target state="translated">bir arka uç açmak için <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;library_add&quot; class=&quot;material-icons-outlined&quot; &gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="t"/> öğesini tıklayın</target>
       </trans-unit>
       <trans-unit id="7819314041543176992" datatype="html">
         <source>Close</source>
@@ -429,7 +421,7 @@
       </trans-unit>
       <trans-unit id="4736210244914788712" datatype="html">
         <source>Drive</source>
-        <target state="translated">Drive</target>
+        <target state="translated">Sürücü</target>
       </trans-unit>
       <trans-unit id="174792567272132410" datatype="html">
         <source> Automatic MountPoint </source>
@@ -469,7 +461,7 @@
       </trans-unit>
       <trans-unit id="3302458363931158751" datatype="html">
         <source> Full </source>
-        <target state="translated">Ful</target>
+        <target state="translated"> Tam </target>
       </trans-unit>
       <trans-unit id="2787011255743936179" datatype="html">
         <source>File Permissions</source>
@@ -512,10 +504,6 @@
         <source>Folder Created Successfully</source>
         <target state="translated">Klasör Başarıyla Oluşturuldu</target>
       </trans-unit>
-      <trans-unit id="7806473130802584518" datatype="html">
-        <source>view is not ready</source>
-        <target state="translated">Görünüm hazır değil</target>
-      </trans-unit>
       <trans-unit id="3981693023798866214" datatype="html">
         <source>Item Added to Clipboard, now go to destination and paste</source>
         <target state="translated">Öğe panoya eklendi, şimdi hedefe gidin ve yapıştırın</target>
@@ -533,8 +521,8 @@
         <target state="translated">Sil</target>
       </trans-unit>
       <trans-unit id="5479686051458408124" datatype="html">
-        <source><x id="PH" equiv-text="actionName"/> &quot;<x id="PH_1" equiv-text="name"/>&quot; to &quot;<x id="PH_2" equiv-text="destination"/>:&quot;</source>
-        <target state="translated"><x id="PH" equiv-text="actionName"/> &quot;<x id="PH_1" equiv-text="name"/>&quot; - &quot;<x id="PH_2" equiv-text="destination"/>:&quot;</target>
+        <source><x id="PH" equiv-text="action"/> &quot;<x id="PH_1" equiv-text="item.Path"/>&quot; to &quot;<x id="PH_2" equiv-text="destination.backend"/>:&quot;</source>
+        <target state="translated">“<x id="PH_1" equiv-text="item.Path"/>” → “<x id="PH_2" equiv-text="destination.backend"/>:” <x id="PH" equiv-text="action"/></target>
       </trans-unit>
       <trans-unit id="5937251202465808296" datatype="html">
         <source>More</source>
@@ -542,31 +530,19 @@
       </trans-unit>
       <trans-unit id="6862265996781523030" datatype="html">
         <source>copy</source>
-        <target state="translated">Koypala</target>
-      </trans-unit>
-      <trans-unit id="7557275684476197518" datatype="html">
-        <source>sync</source>
-        <target state="translated">Eşitle</target>
-      </trans-unit>
-      <trans-unit id="7962907777822307509" datatype="html">
-        <source>bi-directional sync</source>
-        <target state="translated">Çift yönlü eşitle</target>
+        <target state="translated">Kopyala</target>
       </trans-unit>
       <trans-unit id="8111222032681450869" datatype="html">
         <source>No jobs</source>
         <target state="translated">Görev Yok</target>
       </trans-unit>
-      <trans-unit id="2870013675900498785" datatype="html">
-        <source>Multi-select</source>
-        <target state="translated">Çoklu-Seç</target>
-      </trans-unit>
       <trans-unit id="4323657569264880384" datatype="html">
         <source>{VAR_PLURAL, plural, one {<x id="INTERPOLATION"/> item} other {<x id="INTERPOLATION"/> items}}</source>
-        <target state="translated">{VAR_PLURAL, çoğul, bir {<x id="INTERPOLATION"/> öğe} diğer {<x id="INTERPOLATION"/> öğe}}</target>
+        <target state="translated">{VAR_PLURAL, plural, other {<x id="INTERPOLATION"/> öğe}}</target>
       </trans-unit>
       <trans-unit id="6448818549106664206" datatype="html">
         <source> these <x id="ICU" equiv-text="{data.length, plural, one {{{data.length}} item} other {{{data.length}} items} }" xid="2555483321350592323"/> </source>
-        <target state="translated">bu {data.length, çoğul, bir {{{data.length}} öğe} diğer {{{data.length}} öğe}}</target>
+        <target state="translated"> bu <x id="ICU" equiv-text="{data.length, plural, one {{{data.length}} item} other {{{data.length}} items} }" xid="2555483321350592323"/> </target>
       </trans-unit>
       <trans-unit id="9066298133798990764" datatype="html">
         <source>Would you like to delete</source>
@@ -590,227 +566,175 @@
       </trans-unit>
       <trans-unit id="607811176731198522" datatype="html">
         <source> Scheduled Jobs </source>
-        <target state="new"> Planlanmış Görevler </target>
+        <target state="translated"> Zamanlanmış görevler </target>
       </trans-unit>
       <trans-unit id="1558461139634843126" datatype="html">
         <source>Scheduled Jobs</source>
-        <target state="new">Planlanmış Görevler</target>
-      </trans-unit>
-      <trans-unit id="9153452608611372640" datatype="html">
-        <source> Advanced Cron Expression </source>
-        <target state="new"> Gelişmiş GÖREV Eklentileri </target>
-      </trans-unit>
-      <trans-unit id="8797571140213982792" datatype="html">
-        <source>CRON Expression</source>
-        <target state="new">GÖREV İfadeleri</target>
-      </trans-unit>
-      <trans-unit id="1950868348901927527" datatype="html">
-        <source> Please enter a valid CRON expression </source>
-        <target state="new"> Lütfen geçerli bir GÖREV ifadesi girin </target>
-      </trans-unit>
-      <trans-unit id="1283895920974679461" datatype="html">
-        <source>Operation</source>
-        <target state="new">Operasyon</target>
-      </trans-unit>
-      <trans-unit id="8233354833414258314" datatype="html">
-        <source> Sync (Delete items that is not present at source) </source>
-        <target state="new"> Senkronizasyon (Kaynakta bulunmayan öğeleri silin) </target>
-      </trans-unit>
-      <trans-unit id="1859677652107567652" datatype="html">
-        <source> Copy (Keep items that is not present at source) </source>
-        <target state="new"> Kopyala (Kaynağında olmayan öğeleri sakla) </target>
-      </trans-unit>
-      <trans-unit id="617331019136138957" datatype="html">
-        <source> Bi-direction Sync </source>
-        <target state="new"> Çift Yönlü Senkronizasyon </target>
-      </trans-unit>
-      <trans-unit id="23518581647153834" datatype="html">
-        <source>from</source>
-        <target state="new">itibaren</target>
-      </trans-unit>
-      <trans-unit id="3207050836358092212" datatype="html">
-        <source>to</source>
-        <target state="new">ile</target>
-      </trans-unit>
-      <trans-unit id="8293670171001042991" datatype="html">
-        <source>every</source>
-        <target state="new">Her</target>
-      </trans-unit>
-      <trans-unit id="5689442636734876664" datatype="html">
-        <source>hour</source>
-        <target state="new">Saat</target>
-      </trans-unit>
-      <trans-unit id="6320319413541466015" datatype="html">
-        <source>day</source>
-        <target state="new">Gün</target>
-      </trans-unit>
-      <trans-unit id="5338673541028692262" datatype="html">
-        <source>at</source>
-        <target state="new">de</target>
+        <target state="translated">Zamanlanmış görevler</target>
       </trans-unit>
       <trans-unit id="7693034132286462542" datatype="html">
         <source> New Cron Job </source>
-        <target state="new"> Yeni Görev Başlat </target>
+        <target state="translated"> Yeni cron görevi </target>
       </trans-unit>
       <trans-unit id="5311528402610524112" datatype="html">
         <source>Select Theme</source>
-        <target state="new">Tema Seç</target>
+        <target state="translated">Tema seç</target>
       </trans-unit>
       <trans-unit id="1648472582356305138" datatype="html">
         <source>Light Theme</source>
-        <target state="new">Beyaz</target>
+        <target state="translated">Açık tema</target>
       </trans-unit>
       <trans-unit id="5824507108095419704" datatype="html">
         <source>Dark Theme</source>
-        <target state="new">Siyah</target>
+        <target state="translated">Koyu tema</target>
       </trans-unit>
       <trans-unit id="6788447504106132986" datatype="html">
         <source>Follow System</source>
-        <target state="new">Varsayılan</target>
+        <target state="translated">Sistem ayarını kullan</target>
       </trans-unit>
       <trans-unit id="7037889682600256786" datatype="html">
         <source>Upload File</source>
-        <target state="new">Upload File</target>
+        <target state="translated">Dosya yükle</target>
       </trans-unit>
       <trans-unit id="8219369467592425398" datatype="html">
         <source>File size too large (max 4MB)</source>
-        <target state="new">File size too large (max 4MB)</target>
+        <target state="translated">Dosya çok büyük (en fazla 4 MB)</target>
       </trans-unit>
       <trans-unit id="6972700858752369337" datatype="html">
         <source>File Uploaded Successfully</source>
-        <target state="new">File Uploaded Successfully</target>
+        <target state="translated">Dosya başarıyla yüklendi</target>
       </trans-unit>
       <trans-unit id="734934965373819800" datatype="html">
         <source>Go back</source>
-        <target state="new">Go back</target>
+        <target state="translated">Geri dön</target>
       </trans-unit>
       <trans-unit id="8917490374035866138" datatype="html">
         <source>Continue Anyway</source>
-        <target state="new">Continue Anyway</target>
+        <target state="translated">Yine de devam et</target>
       </trans-unit>
       <trans-unit id="625410621869219990" datatype="html">
         <source>Cache Max Age</source>
-        <target state="new">Cache Max Age</target>
+        <target state="translated">Önbelleğin en uzun saklama süresi</target>
       </trans-unit>
       <trans-unit id="3560038511903081528" datatype="html">
         <source>Custom Mount Option (Json)</source>
-        <target state="new">Custom Mount Option (Json)</target>
+        <target state="translated">Özel bağlama seçeneği (JSON)</target>
       </trans-unit>
       <trans-unit id="7911416166208830577" datatype="html">
         <source>Help</source>
-        <target state="new">Help</target>
+        <target state="translated">Yardım</target>
       </trans-unit>
       <trans-unit id="2430852418842843890" datatype="html">
         <source>Custom Vfs Option (Json)</source>
-        <target state="new">Custom Vfs Option (Json)</target>
+        <target state="translated">Özel VFS seçeneği (JSON)</target>
       </trans-unit>
       <trans-unit id="5037437391296624618" datatype="html">
         <source>Information</source>
-        <target state="new">Information</target>
+        <target state="translated">Bilgi</target>
       </trans-unit>
       <trans-unit id="8211789557515826583" datatype="html">
         <source>This is options for advanced user only! Please input options in JSON format, keys are in PascalCase. Available options: please refer to https://github.com/rclone/rclone/blob/master/cmd/mountlib/mount.go find &quot;type Options struct&quot; part</source>
-        <target state="new">This is options for advanced user only! Please input options in JSON format, keys are in PascalCase. Available options: please refer to https://github.com/rclone/rclone/blob/master/cmd/mountlib/mount.go find &quot;type Options struct&quot; part</target>
+        <target state="translated">Bu seçenekler yalnızca ileri düzey kullanıcılar içindir. Seçenekleri JSON biçiminde girin ve anahtarları PascalCase biçiminde yazın. Kullanılabilir seçenekler için https://github.com/rclone/rclone/blob/master/cmd/mountlib/mount.go adresindeki “type Options struct” bölümüne bakın.</target>
       </trans-unit>
       <trans-unit id="4655465506698701275" datatype="html">
         <source>This is options for advanced user only! Please input options in JSON format, keys are in PascalCase. Available options: please refer to https://github.com/rclone/rclone/blob/master/vfs/vfscommon/options.go find &quot;type Options struct&quot; part</source>
-        <target state="new">This is options for advanced user only! Please input options in JSON format, keys are in PascalCase. Available options: please refer to https://github.com/rclone/rclone/blob/master/vfs/vfscommon/options.go find &quot;type Options struct&quot; part</target>
+        <target state="translated">Bu seçenekler yalnızca ileri düzey kullanıcılar içindir. Seçenekleri JSON biçiminde girin ve anahtarları PascalCase biçiminde yazın. Kullanılabilir seçenekler için https://github.com/rclone/rclone/blob/master/vfs/vfscommon/options.go adresindeki “type Options struct” bölümüne bakın.</target>
       </trans-unit>
       <trans-unit id="6329815074444777622" datatype="html">
         <source> (Beta) </source>
-        <target state="new"> (Beta) </target>
+        <target state="translated"> (Beta) </target>
       </trans-unit>
       <trans-unit id="4997332608178159092" datatype="html">
         <source> (Git)</source>
-        <target state="new"> (Git)</target>
+        <target state="translated"> (Git)</target>
       </trans-unit>
       <trans-unit id="1261272419600256892" datatype="html">
         <source>WebUI</source>
-        <target state="new">WebUI</target>
+        <target state="translated">Web arayüzü</target>
       </trans-unit>
       <trans-unit id="9180110319941008393" datatype="html">
         <source>Environment</source>
-        <target state="new">Environment</target>
+        <target state="translated">Ortam</target>
       </trans-unit>
       <trans-unit id="3040348421210381432" datatype="html">
         <source>Backends</source>
-        <target state="new">Backends</target>
+        <target state="translated">Depolama bağlantıları</target>
       </trans-unit>
       <trans-unit id="6237521298112481926" datatype="html">
         <source> Connect your first backend </source>
-        <target state="new"> Connect your first backend </target>
+        <target state="translated"> İlk depolama bağlantınızı oluşturun </target>
       </trans-unit>
       <trans-unit id="7113597974464283349" datatype="html">
         <source>Mountpoints</source>
-        <target state="new">Mountpoints</target>
+        <target state="translated">Bağlama noktaları</target>
       </trans-unit>
       <trans-unit id="5285214346081691861" datatype="html">
         <source> Actions <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;expand_more&quot;&gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;"/></source>
-        <target state="new"> Actions <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;expand_more&quot;&gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;"/></target>
+        <target state="translated"> İşlemler <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;expand_more&quot;&gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;"/></target>
       </trans-unit>
       <trans-unit id="3332040951581277030" datatype="html">
         <source>Make a copy</source>
-        <target state="new">Make a copy</target>
+        <target state="translated">Kopya oluştur</target>
       </trans-unit>
       <trans-unit id="6169466287448966850" datatype="html">
         <source>Choose a new name</source>
-        <target state="new">Choose a new name</target>
+        <target state="translated">Yeni bir ad seçin</target>
       </trans-unit>
       <trans-unit id="1398596596566435779" datatype="html">
         <source>Backend Name</source>
-        <target state="new">Backend Name</target>
+        <target state="translated">Depolama bağlantısının adı</target>
       </trans-unit>
       <trans-unit id="3280828454015635549" datatype="html">
         <source> This name has been used </source>
-        <target state="new"> This name has been used </target>
+        <target state="translated"> Bu ad zaten kullanılıyor </target>
       </trans-unit>
       <trans-unit id="8911059720204770105" datatype="html">
         <source>Path</source>
-        <target state="new">Path</target>
+        <target state="translated">Yol</target>
       </trans-unit>
       <trans-unit id="8839122668244053110" datatype="html">
         <source>Path copied to clipboard</source>
-        <target state="new">Path copied to clipboard</target>
+        <target state="translated">Yol panoya kopyalandı</target>
       </trans-unit>
       <trans-unit id="4702769273710495234" datatype="html">
         <source> New Backend </source>
-        <target state="new"> New Backend </target>
+        <target state="translated"> Yeni depolama bağlantısı </target>
       </trans-unit>
       <trans-unit id="5399405837204211439" datatype="html">
         <source> Backend <x id="INTERPOLATION" equiv-text="{{ backends?.[0] }}"/> is connected </source>
-        <target state="new"> Backend <x id="INTERPOLATION" equiv-text="{{ backends?.[0] }}"/> is connected </target>
+        <target state="translated"> <x id="INTERPOLATION" equiv-text="{{ backends?.[0] }}"/> bağlantısı etkin </target>
       </trans-unit>
       <trans-unit id="5093913984358284289" datatype="html">
         <source> Browse </source>
-        <target state="new"> Browse </target>
+        <target state="translated"> Göz at </target>
       </trans-unit>
       <trans-unit id="2707993167295093467" datatype="html">
         <source> <x id="INTERPOLATION" equiv-text="{{ backends?.length }}"/> Backends are connected </source>
-        <target state="new"> <x id="INTERPOLATION" equiv-text="{{ backends?.length }}"/> Backends are connected </target>
+        <target state="translated"> <x id="INTERPOLATION" equiv-text="{{ backends?.length }}"/> depolama bağlantısı etkin </target>
       </trans-unit>
       <trans-unit id="4442926641425549164" datatype="html">
         <source>Go to</source>
-        <target state="new">Go to</target>
+        <target state="translated">Konuma git</target>
       </trans-unit>
       <trans-unit id="4165055535933161167" datatype="html">
         <source> Go </source>
-        <target state="new"> Go </target>
+        <target state="translated"> Git </target>
       </trans-unit>
       <trans-unit id="9154702142818483869" datatype="html">
         <source> Save your mountpoints here. </source>
-        <target state="new"> Save your mountpoints here. </target>
+        <target state="translated"> Bağlama noktalarınızı buraya kaydedin. </target>
       </trans-unit>
       <trans-unit id="7204138652942116672" datatype="html">
         <source> Manage </source>
-        <target state="new"> Manage </target>
+        <target state="translated"> Yönet </target>
       </trans-unit>
       <trans-unit id="5449281378832055106" datatype="html">
         <source>Close panel</source>
-        <target state="new">Close panel</target>
+        <target state="translated">Paneli kapat</target>
       </trans-unit>
       <trans-unit id="4578187535108185434" datatype="html">
         <source>Split panel</source>
-        <target state="new">Split panel</target>
+        <target state="translated">Paneli böl</target>
       </trans-unit>
       <trans-unit id="3193976279273491157" datatype="html">
         <source>Actions</source>
@@ -837,8 +761,8 @@
         <target state="translated">Yerel</target>
       </trans-unit>
       <trans-unit id="220382639454511076" datatype="html">
-        <source>Item actions for <x id="INTERPOLATION" equiv-text="{{ item.Name }}"/></source>
-        <target state="translated"><x id="INTERPOLATION" equiv-text="{{ item.Name }}"/> için işlemler</target>
+        <source>Item actions for <x id="INTERPOLATION" equiv-text="item.Name"/></source>
+        <target state="translated"><x id="INTERPOLATION" equiv-text="item.Name"/> için işlemler</target>
       </trans-unit>
       <trans-unit id="2255875082873488097" datatype="html">
         <source>No tabs open</source>
@@ -885,8 +809,8 @@
         <target state="translated">Yol kopyalanamadı</target>
       </trans-unit>
       <trans-unit id="6556444319421068034" datatype="html">
-        <source>Select <x id="INTERPOLATION" equiv-text="{{ item.Name }}"/></source>
-        <target state="translated"><x id="INTERPOLATION" equiv-text="{{ item.Name }}"/> öğesini seç</target>
+        <source>Select <x id="INTERPOLATION" equiv-text="item.Name"/></source>
+        <target state="translated"><x id="INTERPOLATION" equiv-text="item.Name"/> öğesini seç</target>
       </trans-unit>
       <trans-unit id="117068237894470695" datatype="html">
         <source>More actions</source>

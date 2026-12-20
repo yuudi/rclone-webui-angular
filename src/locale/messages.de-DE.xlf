@@ -150,7 +150,7 @@
       </trans-unit>
       <trans-unit id="8961799598905368955" datatype="html">
         <source>Go version</source>
-        <target state="translated">Go version</target>
+        <target state="translated">Go-Version</target>
       </trans-unit>
       <trans-unit id="1069523139277190436" datatype="html">
         <source>Statistics</source>
@@ -297,11 +297,11 @@
       </trans-unit>
       <trans-unit id="4323470180912194028" datatype="html">
         <source>Copy</source>
-        <target state="translated">Kopie</target>
+        <target state="translated">Kopieren</target>
       </trans-unit>
       <trans-unit id="2354817630223808522" datatype="html">
         <source>Move</source>
-        <target state="translated">Bewegen</target>
+        <target state="translated">Verschieben</target>
       </trans-unit>
       <trans-unit id="6041115344061899387" datatype="html">
         <source>Rename</source>
@@ -351,10 +351,6 @@
         <source>Refresh</source>
         <target state="translated">Aktualisieren</target>
       </trans-unit>
-      <trans-unit id="3591781971294396421" datatype="html">
-        <source>Clipboard</source>
-        <target state="translated">Zwischenablage</target>
-      </trans-unit>
       <trans-unit id="7478877538855480857" datatype="html">
         <source>Paste Here</source>
         <target state="translated">Hier einfügen</target>
@@ -370,10 +366,6 @@
       <trans-unit id="2812353444192922702" datatype="html">
         <source> Local Filesystem </source>
         <target state="translated">Lokales Dateisystem</target>
-      </trans-unit>
-      <trans-unit id="2109484463693647579" datatype="html">
-        <source> click <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;library_add&quot; class=&quot;material-icons-outlined&quot; &gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="t"/> to open a backend </source>
-        <target state="translated">um ein Backend zu öffnen <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;library_add&quot; class=&quot;material-icons-outlined&quot; &gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="t"/> Klicken</target>
       </trans-unit>
       <trans-unit id="7819314041543176992" datatype="html">
         <source>Close</source>
@@ -512,10 +504,6 @@
         <source>Folder Created Successfully</source>
         <target state="translated">Ordner erfolgreich erstellt</target>
       </trans-unit>
-      <trans-unit id="7806473130802584518" datatype="html">
-        <source>view is not ready</source>
-        <target state="translated">Ansicht ist nicht bereit</target>
-      </trans-unit>
       <trans-unit id="3981693023798866214" datatype="html">
         <source>Item Added to Clipboard, now go to destination and paste</source>
         <target state="translated">Element zur Zwischenablage hinzugefügt. Gehen Sie nun zum Ziel und fügen Sie es ein</target>
@@ -526,15 +514,15 @@
       </trans-unit>
       <trans-unit id="4366763205960752449" datatype="html">
         <source>move</source>
-        <target state="translated">bewegen</target>
+        <target state="translated">verschieben</target>
       </trans-unit>
       <trans-unit id="4814285799071780083" datatype="html">
         <source>Remove</source>
         <target state="translated">Entfernen</target>
       </trans-unit>
       <trans-unit id="5479686051458408124" datatype="html">
-        <source><x id="PH" equiv-text="actionName"/> &quot;<x id="PH_1" equiv-text="name"/>&quot; to &quot;<x id="PH_2" equiv-text="destination"/>:&quot;</source>
-        <target state="translated"><x id="PH" equiv-text="actionName"/> &quot;<x id="PH_1" equiv-text="name"/>&quot; - &quot;<x id="PH_2" equiv-text="destination"/>:&quot;</target>
+        <source><x id="PH" equiv-text="action"/> &quot;<x id="PH_1" equiv-text="item.Path"/>&quot; to &quot;<x id="PH_2" equiv-text="destination.backend"/>:&quot;</source>
+        <target state="translated">„<x id="PH_1" equiv-text="item.Path"/>“ nach „<x id="PH_2" equiv-text="destination.backend"/>:“ <x id="PH" equiv-text="action"/></target>
       </trans-unit>
       <trans-unit id="5937251202465808296" datatype="html">
         <source>More</source>
@@ -542,31 +530,19 @@
       </trans-unit>
       <trans-unit id="6862265996781523030" datatype="html">
         <source>copy</source>
-        <target state="translated">Kopieren</target>
-      </trans-unit>
-      <trans-unit id="7557275684476197518" datatype="html">
-        <source>sync</source>
-        <target state="translated">synchronisieren</target>
-      </trans-unit>
-      <trans-unit id="7962907777822307509" datatype="html">
-        <source>bi-directional sync</source>
-        <target state="translated">bidirektionale Synchronisierung</target>
+        <target state="translated">kopieren</target>
       </trans-unit>
       <trans-unit id="8111222032681450869" datatype="html">
         <source>No jobs</source>
         <target state="translated">keine Aufgabe</target>
       </trans-unit>
-      <trans-unit id="2870013675900498785" datatype="html">
-        <source>Multi-select</source>
-        <target state="translated">Mehrfachauswahl</target>
-      </trans-unit>
       <trans-unit id="4323657569264880384" datatype="html">
         <source>{VAR_PLURAL, plural, one {<x id="INTERPOLATION"/> item} other {<x id="INTERPOLATION"/> items}}</source>
-        <target state="translated">{VAR_PLURAL, Plural, eins {<x id="INTERPOLATION"/> Element} andere {<x id="INTERPOLATION"/> Element}}</target>
+        <target state="translated">{VAR_PLURAL, plural, one {<x id="INTERPOLATION"/> Element} other {<x id="INTERPOLATION"/> Elemente}}</target>
       </trans-unit>
       <trans-unit id="6448818549106664206" datatype="html">
         <source> these <x id="ICU" equiv-text="{data.length, plural, one {{{data.length}} item} other {{{data.length}} items} }" xid="2555483321350592323"/> </source>
-        <target state="translated">bu {data.length, Plural, eins {{{data.length}} Element} andere {{{data.length}} Element}}</target>
+        <target state="translated"> diese <x id="ICU" equiv-text="{data.length, plural, one {{{data.length}} item} other {{{data.length}} items} }" xid="2555483321350592323"/> </target>
       </trans-unit>
       <trans-unit id="9066298133798990764" datatype="html">
         <source>Would you like to delete</source>
@@ -595,58 +571,6 @@
       <trans-unit id="1558461139634843126" datatype="html">
         <source>Scheduled Jobs</source>
         <target state="translated">Geplante Aufträge</target>
-      </trans-unit>
-      <trans-unit id="9153452608611372640" datatype="html">
-        <source> Advanced Cron Expression </source>
-        <target state="translated"> Erweiterter Cron-Ausdruck </target>
-      </trans-unit>
-      <trans-unit id="8797571140213982792" datatype="html">
-        <source>CRON Expression</source>
-        <target state="translated">CRON-Ausdruck</target>
-      </trans-unit>
-      <trans-unit id="1950868348901927527" datatype="html">
-        <source> Please enter a valid CRON expression </source>
-        <target state="translated"> Bitte geben Sie einen gültigen CRON-Ausdruck ein </target>
-      </trans-unit>
-      <trans-unit id="1283895920974679461" datatype="html">
-        <source>Operation</source>
-        <target state="translated">Operation</target>
-      </trans-unit>
-      <trans-unit id="8233354833414258314" datatype="html">
-        <source> Sync (Delete items that is not present at source) </source>
-        <target state="translated"> Synchronisieren (Elemente löschen, die an der Quelle nicht vorhanden sind) </target>
-      </trans-unit>
-      <trans-unit id="1859677652107567652" datatype="html">
-        <source> Copy (Keep items that is not present at source) </source>
-        <target state="translated"> Kopieren (Elemente behalten, die an der Quelle nicht vorhanden sind) </target>
-      </trans-unit>
-      <trans-unit id="617331019136138957" datatype="html">
-        <source> Bi-direction Sync </source>
-        <target state="translated"> Bidirektionale Synchronisierung </target>
-      </trans-unit>
-      <trans-unit id="23518581647153834" datatype="html">
-        <source>from</source>
-        <target state="translated">von</target>
-      </trans-unit>
-      <trans-unit id="3207050836358092212" datatype="html">
-        <source>to</source>
-        <target state="translated">nach</target>
-      </trans-unit>
-      <trans-unit id="8293670171001042991" datatype="html">
-        <source>every</source>
-        <target state="translated">alle</target>
-      </trans-unit>
-      <trans-unit id="5689442636734876664" datatype="html">
-        <source>hour</source>
-        <target state="translated">Stunde</target>
-      </trans-unit>
-      <trans-unit id="6320319413541466015" datatype="html">
-        <source>day</source>
-        <target state="translated">Tag</target>
-      </trans-unit>
-      <trans-unit id="5338673541028692262" datatype="html">
-        <source>at</source>
-        <target state="translated">bei</target>
       </trans-unit>
       <trans-unit id="7693034132286462542" datatype="html">
         <source> New Cron Job </source>
@@ -710,11 +634,11 @@
       </trans-unit>
       <trans-unit id="8211789557515826583" datatype="html">
         <source>This is options for advanced user only! Please input options in JSON format, keys are in PascalCase. Available options: please refer to https://github.com/rclone/rclone/blob/master/cmd/mountlib/mount.go find &quot;type Options struct&quot; part</source>
-        <target state="translated">This is options for advanced user only! Please input options in JSON format, keys are in PascalCase. Available options: please refer to https://github.com/rclone/rclone/blob/master/cmd/mountlib/mount.go find &quot;type Options struct&quot; part</target>
+        <target state="translated">Diese Optionen sind nur für erfahrene Benutzer vorgesehen. Geben Sie die Optionen im JSON-Format mit Schlüsseln in PascalCase ein. Die verfügbaren Optionen finden Sie unter https://github.com/rclone/rclone/blob/master/cmd/mountlib/mount.go im Abschnitt „type Options struct“.</target>
       </trans-unit>
       <trans-unit id="4655465506698701275" datatype="html">
         <source>This is options for advanced user only! Please input options in JSON format, keys are in PascalCase. Available options: please refer to https://github.com/rclone/rclone/blob/master/vfs/vfscommon/options.go find &quot;type Options struct&quot; part</source>
-        <target state="translated">This is options for advanced user only! Please input options in JSON format, keys are in PascalCase. Available options: please refer to https://github.com/rclone/rclone/blob/master/vfs/vfscommon/options.go find &quot;type Options struct&quot; part</target>
+        <target state="translated">Diese Optionen sind nur für erfahrene Benutzer vorgesehen. Geben Sie die Optionen im JSON-Format mit Schlüsseln in PascalCase ein. Die verfügbaren Optionen finden Sie unter https://github.com/rclone/rclone/blob/master/vfs/vfscommon/options.go im Abschnitt „type Options struct“.</target>
       </trans-unit>
       <trans-unit id="6329815074444777622" datatype="html">
         <source> (Beta) </source>
@@ -730,7 +654,7 @@
       </trans-unit>
       <trans-unit id="9180110319941008393" datatype="html">
         <source>Environment</source>
-        <target state="translated">Environment</target>
+        <target state="translated">Umgebung</target>
       </trans-unit>
       <trans-unit id="3040348421210381432" datatype="html">
         <source>Backends</source>
@@ -738,15 +662,15 @@
       </trans-unit>
       <trans-unit id="6237521298112481926" datatype="html">
         <source> Connect your first backend </source>
-        <target state="translated"> Connect your first backend </target>
+        <target state="translated"> Verbinden Sie Ihr erstes Backend </target>
       </trans-unit>
       <trans-unit id="7113597974464283349" datatype="html">
         <source>Mountpoints</source>
-        <target state="translated">Mountpoints</target>
+        <target state="translated">Einhängepunkte</target>
       </trans-unit>
       <trans-unit id="5285214346081691861" datatype="html">
         <source> Actions <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;expand_more&quot;&gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;"/></source>
-        <target state="translated"> Actions <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;expand_more&quot;&gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;"/></target>
+        <target state="translated"> Aktionen <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;expand_more&quot;&gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;/mat-icon&gt;"/></target>
       </trans-unit>
       <trans-unit id="3332040951581277030" datatype="html">
         <source>Make a copy</source>
@@ -766,51 +690,51 @@
       </trans-unit>
       <trans-unit id="8911059720204770105" datatype="html">
         <source>Path</source>
-        <target state="new">Path</target>
+        <target state="translated">Pfad</target>
       </trans-unit>
       <trans-unit id="8839122668244053110" datatype="html">
         <source>Path copied to clipboard</source>
-        <target state="new">Path copied to clipboard</target>
+        <target state="translated">Pfad in die Zwischenablage kopiert</target>
       </trans-unit>
       <trans-unit id="4702769273710495234" datatype="html">
         <source> New Backend </source>
-        <target state="new"> New Backend </target>
+        <target state="translated"> Neues Backend </target>
       </trans-unit>
       <trans-unit id="5399405837204211439" datatype="html">
         <source> Backend <x id="INTERPOLATION" equiv-text="{{ backends?.[0] }}"/> is connected </source>
-        <target state="new"> Backend <x id="INTERPOLATION" equiv-text="{{ backends?.[0] }}"/> is connected </target>
+        <target state="translated"> Backend <x id="INTERPOLATION" equiv-text="{{ backends?.[0] }}"/> ist verbunden </target>
       </trans-unit>
       <trans-unit id="5093913984358284289" datatype="html">
         <source> Browse </source>
-        <target state="new"> Browse </target>
+        <target state="translated"> Durchsuchen </target>
       </trans-unit>
       <trans-unit id="2707993167295093467" datatype="html">
         <source> <x id="INTERPOLATION" equiv-text="{{ backends?.length }}"/> Backends are connected </source>
-        <target state="new"> <x id="INTERPOLATION" equiv-text="{{ backends?.length }}"/> Backends are connected </target>
+        <target state="translated"> <x id="INTERPOLATION" equiv-text="{{ backends?.length }}"/> Backends sind verbunden </target>
       </trans-unit>
       <trans-unit id="4442926641425549164" datatype="html">
         <source>Go to</source>
-        <target state="new">Go to</target>
+        <target state="translated">Gehe zu</target>
       </trans-unit>
       <trans-unit id="4165055535933161167" datatype="html">
         <source> Go </source>
-        <target state="new"> Go </target>
+        <target state="translated"> Los </target>
       </trans-unit>
       <trans-unit id="9154702142818483869" datatype="html">
         <source> Save your mountpoints here. </source>
-        <target state="new"> Save your mountpoints here. </target>
+        <target state="translated"> Speichern Sie hier Ihre Einhängepunkte. </target>
       </trans-unit>
       <trans-unit id="7204138652942116672" datatype="html">
         <source> Manage </source>
-        <target state="new"> Manage </target>
+        <target state="translated"> Verwalten </target>
       </trans-unit>
       <trans-unit id="5449281378832055106" datatype="html">
         <source>Close panel</source>
-        <target state="new">Close panel</target>
+        <target state="translated">Bereich schließen</target>
       </trans-unit>
       <trans-unit id="4578187535108185434" datatype="html">
         <source>Split panel</source>
-        <target state="new">Split panel</target>
+        <target state="translated">Bereich teilen</target>
       </trans-unit>
       <trans-unit id="3193976279273491157" datatype="html">
         <source>Actions</source>
@@ -837,8 +761,8 @@
         <target state="translated">Lokal</target>
       </trans-unit>
       <trans-unit id="220382639454511076" datatype="html">
-        <source>Item actions for <x id="INTERPOLATION" equiv-text="{{ item.Name }}"/></source>
-        <target state="translated">Aktionen für <x id="INTERPOLATION" equiv-text="{{ item.Name }}"/></target>
+        <source>Item actions for <x id="INTERPOLATION" equiv-text="item.Name"/></source>
+        <target state="translated">Aktionen für <x id="INTERPOLATION" equiv-text="item.Name"/></target>
       </trans-unit>
       <trans-unit id="2255875082873488097" datatype="html">
         <source>No tabs open</source>
@@ -885,8 +809,8 @@
         <target state="translated">Pfad konnte nicht kopiert werden</target>
       </trans-unit>
       <trans-unit id="6556444319421068034" datatype="html">
-        <source>Select <x id="INTERPOLATION" equiv-text="{{ item.Name }}"/></source>
-        <target state="translated"><x id="INTERPOLATION" equiv-text="{{ item.Name }}"/> auswählen</target>
+        <source>Select <x id="INTERPOLATION" equiv-text="item.Name"/></source>
+        <target state="translated"><x id="INTERPOLATION" equiv-text="item.Name"/> auswählen</target>
       </trans-unit>
       <trans-unit id="117068237894470695" datatype="html">
         <source>More actions</source>

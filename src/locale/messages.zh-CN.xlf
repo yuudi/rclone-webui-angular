@@ -318,10 +318,6 @@
         <source>Refresh</source>
         <target>刷新</target>
       </trans-unit>
-      <trans-unit id="3591781971294396421" datatype="html">
-        <source>Clipboard</source>
-        <target>剪贴板</target>
-      </trans-unit>
       <trans-unit id="7478877538855480857" datatype="html">
         <source>Paste Here</source>
         <target>在此处粘贴</target>
@@ -337,10 +333,6 @@
       <trans-unit id="2812353444192922702" datatype="html">
         <source> Local Filesystem </source>
         <target state="translated"> 本地文件 </target>
-      </trans-unit>
-      <trans-unit id="2109484463693647579" datatype="html">
-        <source> click <x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;library_add&quot; class=&quot;material-icons-outlined&quot; &gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="t"/> to open a backend </source>
-        <target state="translated"> 点击<x id="START_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="&lt;mat-icon fontIcon=&quot;library_add&quot; class=&quot;material-icons-outlined&quot; &gt;"/><x id="CLOSE_TAG_MAT_ICON" ctype="x-mat_icon" equiv-text="t"/> ，打开一个储存池 </target>
       </trans-unit>
       <trans-unit id="7819314041543176992" datatype="html">
         <source>Close</source>
@@ -508,10 +500,6 @@
         <source>Create Folder</source>
         <target state="translated">创建文件夹</target>
       </trans-unit>
-      <trans-unit id="7806473130802584518" datatype="html">
-        <source>view is not ready</source>
-        <target state="translated">视图还没有准备好</target>
-      </trans-unit>
       <trans-unit id="7168628217068609895" datatype="html">
         <source>Folder Created Successfully</source>
         <target state="translated">创建文件夹成功</target>
@@ -532,17 +520,9 @@
         <source>copy</source>
         <target state="translated">复制</target>
       </trans-unit>
-      <trans-unit id="7557275684476197518" datatype="html">
-        <source>sync</source>
-        <target state="translated">同步</target>
-      </trans-unit>
-      <trans-unit id="7962907777822307509" datatype="html">
-        <source>bi-directional sync</source>
-        <target state="translated">双向同步</target>
-      </trans-unit>
       <trans-unit id="5479686051458408124" datatype="html">
-        <source><x id="PH" equiv-text="actionName"/> &quot;<x id="PH_1" equiv-text="name"/>&quot; to &quot;<x id="PH_2" equiv-text="destination"/>:&quot;</source>
-        <target state="translated"><x id="PH" equiv-text="actionName"/> &quot;<x id="PH_1" equiv-text="name"/>&quot; 至 &quot;<x id="PH_2" equiv-text="destination"/>:&quot;</target>
+        <source><x id="PH" equiv-text="action"/> &quot;<x id="PH_1" equiv-text="item.Path"/>&quot; to &quot;<x id="PH_2" equiv-text="destination.backend"/>:&quot;</source>
+        <target state="translated"><x id="PH" equiv-text="action"/> &quot;<x id="PH_1" equiv-text="item.Path"/>&quot; 至 &quot;<x id="PH_2" equiv-text="destination.backend"/>:&quot;</target>
       </trans-unit>
       <trans-unit id="5937251202465808296" datatype="html">
         <source>More</source>
@@ -568,10 +548,6 @@
         <source>{VAR_PLURAL, plural, one {<x id="INTERPOLATION"/> item} other {<x id="INTERPOLATION"/> items}}</source>
         <target state="translated">{VAR_PLURAL, plural, other {<x id="INTERPOLATION"/> 个项目}}</target>
       </trans-unit>
-      <trans-unit id="2870013675900498785" datatype="html">
-        <source>Multi-select</source>
-        <target state="translated">多选</target>
-      </trans-unit>
       <trans-unit id="1987414866514451380" datatype="html">
         <source> This address is not secure, please set up an HTTPS connection on that host </source>
         <target state="translated"> 此地址不安全，请在该主机上设置HTTPS连接 </target>
@@ -595,58 +571,6 @@
       <trans-unit id="1558461139634843126" datatype="html">
         <source>Scheduled Jobs</source>
         <target state="translated">计划任务</target>
-      </trans-unit>
-      <trans-unit id="9153452608611372640" datatype="html">
-        <source> Advanced Cron Expression </source>
-        <target state="translated"> 高级 Cron 表达式 </target>
-      </trans-unit>
-      <trans-unit id="8797571140213982792" datatype="html">
-        <source>CRON Expression</source>
-        <target state="translated">CRON 表达式</target>
-      </trans-unit>
-      <trans-unit id="1950868348901927527" datatype="html">
-        <source> Please enter a valid CRON expression </source>
-        <target state="translated">请输入有效的 CRON 表达式</target>
-      </trans-unit>
-      <trans-unit id="1283895920974679461" datatype="html">
-        <source>Operation</source>
-        <target state="translated">操作</target>
-      </trans-unit>
-      <trans-unit id="8233354833414258314" datatype="html">
-        <source> Sync (Delete items that is not present at source) </source>
-        <target state="translated"> 同步（删除源中不存在的项目） </target>
-      </trans-unit>
-      <trans-unit id="1859677652107567652" datatype="html">
-        <source> Copy (Keep items that is not present at source) </source>
-        <target state="translated"> 复制（保留源中不存在的项目） </target>
-      </trans-unit>
-      <trans-unit id="617331019136138957" datatype="html">
-        <source> Bi-direction Sync </source>
-        <target state="translated"> 双向同步 </target>
-      </trans-unit>
-      <trans-unit id="23518581647153834" datatype="html">
-        <source>from</source>
-        <target state="translated">从</target>
-      </trans-unit>
-      <trans-unit id="3207050836358092212" datatype="html">
-        <source>to</source>
-        <target state="translated">到</target>
-      </trans-unit>
-      <trans-unit id="8293670171001042991" datatype="html">
-        <source>every</source>
-        <target state="translated">每</target>
-      </trans-unit>
-      <trans-unit id="5689442636734876664" datatype="html">
-        <source>hour</source>
-        <target state="translated">小时</target>
-      </trans-unit>
-      <trans-unit id="6320319413541466015" datatype="html">
-        <source>day</source>
-        <target state="translated">天</target>
-      </trans-unit>
-      <trans-unit id="5338673541028692262" datatype="html">
-        <source>at</source>
-        <target state="translated">于</target>
       </trans-unit>
       <trans-unit id="7693034132286462542" datatype="html">
         <source> New Cron Job </source>
@@ -837,8 +761,8 @@
         <target state="translated">本地</target>
       </trans-unit>
       <trans-unit id="220382639454511076" datatype="html">
-        <source>Item actions for <x id="INTERPOLATION" equiv-text="{{ item.Name }}"/></source>
-        <target state="translated"><x id="INTERPOLATION" equiv-text="{{ item.Name }}"/> 的操作</target>
+        <source>Item actions for <x id="INTERPOLATION" equiv-text="item.Name"/></source>
+        <target state="translated"><x id="INTERPOLATION" equiv-text="item.Name"/> 的操作</target>
       </trans-unit>
       <trans-unit id="2255875082873488097" datatype="html">
         <source>No tabs open</source>
@@ -885,8 +809,8 @@
         <target state="translated">无法复制路径</target>
       </trans-unit>
       <trans-unit id="6556444319421068034" datatype="html">
-        <source>Select <x id="INTERPOLATION" equiv-text="{{ item.Name }}"/></source>
-        <target state="translated">选择 <x id="INTERPOLATION" equiv-text="{{ item.Name }}"/></target>
+        <source>Select <x id="INTERPOLATION" equiv-text="item.Name"/></source>
+        <target state="translated">选择 <x id="INTERPOLATION" equiv-text="item.Name"/></target>
       </trans-unit>
       <trans-unit id="117068237894470695" datatype="html">
         <source>More actions</source>

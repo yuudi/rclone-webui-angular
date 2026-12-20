@@ -20,23 +20,23 @@
         },
         "locales": {
           "af": {
-            "translation": "src/locale/AI-translations/messages.af.xlf",
+            "translation": "src/locale/messages.af.xlf",
             "baseHref": "af/"
           },
           "ar": {
-            "translation": "src/locale/AI-translations/messages.ar.xlf",
+            "translation": "src/locale/messages.ar.xlf",
             "baseHref": "ar/"
           },
           "ca": {
-            "translation": "src/locale/AI-translations/messages.ca.xlf",
+            "translation": "src/locale/messages.ca.xlf",
             "baseHref": "ca/"
           },
           "cs": {
-            "translation": "src/locale/AI-translations/messages.cs.xlf",
+            "translation": "src/locale/messages.cs.xlf",
             "baseHref": "cs/"
           },
           "da": {
-            "translation": "src/locale/AI-translations/messages.da.xlf",
+            "translation": "src/locale/messages.da.xlf",
             "baseHref": "da/"
           },
           "de-DE": {
@@ -44,75 +44,75 @@
             "baseHref": "de-DE/"
           },
           "el": {
-            "translation": "src/locale/AI-translations/messages.el.xlf",
+            "translation": "src/locale/messages.el.xlf",
             "baseHref": "el/"
           },
           "es-ES": {
-            "translation": "src/locale/AI-translations/messages.es-ES.xlf",
+            "translation": "src/locale/messages.es-ES.xlf",
             "baseHref": "es-ES/"
           },
           "fi": {
-            "translation": "src/locale/AI-translations/messages.fi.xlf",
+            "translation": "src/locale/messages.fi.xlf",
             "baseHref": "fi/"
           },
           "fr": {
-            "translation": "src/locale/AI-translations/messages.fr.xlf",
+            "translation": "src/locale/messages.fr.xlf",
             "baseHref": "fr/"
           },
           "he": {
-            "translation": "src/locale/AI-translations/messages.he.xlf",
+            "translation": "src/locale/messages.he.xlf",
             "baseHref": "he/"
           },
           "hu": {
-            "translation": "src/locale/AI-translations/messages.hu.xlf",
+            "translation": "src/locale/messages.hu.xlf",
             "baseHref": "hu/"
           },
           "it": {
-            "translation": "src/locale/AI-translations/messages.it.xlf",
+            "translation": "src/locale/messages.it.xlf",
             "baseHref": "it/"
           },
           "ja": {
-            "translation": "src/locale/AI-translations/messages.ja.xlf",
+            "translation": "src/locale/messages.ja.xlf",
             "baseHref": "ja/"
           },
           "ko": {
-            "translation": "src/locale/AI-translations/messages.ko.xlf",
+            "translation": "src/locale/messages.ko.xlf",
             "baseHref": "ko/"
           },
           "nl": {
-            "translation": "src/locale/AI-translations/messages.nl.xlf",
+            "translation": "src/locale/messages.nl.xlf",
             "baseHref": "nl/"
           },
           "no": {
-            "translation": "src/locale/AI-translations/messages.no.xlf",
+            "translation": "src/locale/messages.no.xlf",
             "baseHref": "no/"
           },
           "pl": {
-            "translation": "src/locale/AI-translations/messages.pl.xlf",
+            "translation": "src/locale/messages.pl.xlf",
             "baseHref": "pl/"
           },
           "pt-BR": {
-            "translation": "src/locale/AI-translations/messages.pt-BR.xlf",
+            "translation": "src/locale/messages.pt-BR.xlf",
             "baseHref": "pt-BR/"
           },
           "pt-PT": {
-            "translation": "src/locale/AI-translations/messages.pt-PT.xlf",
+            "translation": "src/locale/messages.pt-PT.xlf",
             "baseHref": "pt-PT/"
           },
           "ro": {
-            "translation": "src/locale/AI-translations/messages.ro.xlf",
+            "translation": "src/locale/messages.ro.xlf",
             "baseHref": "ro/"
           },
           "ru": {
-            "translation": "src/locale/AI-translations/messages.ru.xlf",
+            "translation": "src/locale/messages.ru.xlf",
             "baseHref": "ru/"
           },
           "sr": {
-            "translation": "src/locale/AI-translations/messages.sr.xlf",
+            "translation": "src/locale/messages.sr.xlf",
             "baseHref": "sr/"
           },
           "sv-SE": {
-            "translation": "src/locale/AI-translations/messages.sv-SE.xlf",
+            "translation": "src/locale/messages.sv-SE.xlf",
             "baseHref": "sv-SE/"
           },
           "tr-TR": {
@@ -120,11 +120,11 @@
             "baseHref": "tr-TR/"
           },
           "uk": {
-            "translation": "src/locale/AI-translations/messages.uk.xlf",
+            "translation": "src/locale/messages.uk.xlf",
             "baseHref": "uk/"
           },
           "vi": {
-            "translation": "src/locale/AI-translations/messages.vi.xlf",
+            "translation": "src/locale/messages.vi.xlf",
             "baseHref": "vi/"
           },
           "zh-CN": {
@@ -132,7 +132,7 @@
             "baseHref": "zh-CN/"
           },
           "zh-TW": {
-            "translation": "src/locale/AI-translations/messages.zh-TW.xlf",
+            "translation": "src/locale/messages.zh-TW.xlf",
             "baseHref": "zh-TW/"
           }
         }
@@ -238,9 +238,35 @@
             "format": "xlf",
             "outputPath": "src/locale",
             "targetFiles": [
+              "messages.af.xlf",
+              "messages.ar.xlf",
+              "messages.ca.xlf",
+              "messages.cs.xlf",
+              "messages.da.xlf",
               "messages.de-DE.xlf",
+              "messages.el.xlf",
+              "messages.es-ES.xlf",
+              "messages.fi.xlf",
+              "messages.fr.xlf",
+              "messages.he.xlf",
+              "messages.hu.xlf",
+              "messages.it.xlf",
+              "messages.ja.xlf",
+              "messages.ko.xlf",
+              "messages.nl.xlf",
+              "messages.no.xlf",
+              "messages.pl.xlf",
+              "messages.pt-BR.xlf",
+              "messages.pt-PT.xlf",
+              "messages.ro.xlf",
+              "messages.ru.xlf",
+              "messages.sr.xlf",
+              "messages.sv-SE.xlf",
               "messages.tr-TR.xlf",
-              "messages.zh-CN.xlf"
+              "messages.uk.xlf",
+              "messages.vi.xlf",
+              "messages.zh-CN.xlf",
+              "messages.zh-TW.xlf"
             ]
           }
         },
