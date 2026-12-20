@@ -2,39 +2,30 @@
   <mat-form-field class="connection__field">
     <mat-label i18n>Display Name</mat-label>
     <input matInput formControlName="displayName" />
-    <mat-error
-      i18n
-      *ngIf="connectionForm.controls.displayName.errors?.['required']"
-    >
-      Please enter a display name
-    </mat-error>
-    <mat-error
-      i18n
-      *ngIf="connectionForm.controls.displayName.errors?.['nameExists']"
-    >
-      A connection with this name already exists
-    </mat-error>
+    @if (connectionForm.controls.displayName.errors?.["required"]) {
+      <mat-error i18n> Please enter a display name </mat-error>
+    }
+    @if (connectionForm.controls.displayName.errors?.["nameExists"]) {
+      <mat-error i18n> A connection with this name already exists </mat-error>
+    }
   </mat-form-field>
   <mat-form-field class="connection__field">
     <mat-label i18n>Remote Address</mat-label>
     <input matInput formControlName="remoteAddress" />
-    <mat-error
-      *ngIf="connectionForm.controls.remoteAddress.errors?.['pattern']"
-      i18n
-    >
-      Please enter a valid address
-    </mat-error>
-    <mat-error
-      *ngIf="connectionForm.controls.remoteAddress.errors?.['insecureContext']"
-      i18n
-    >
-      This address is not secure, please set up an HTTPS connection on that host
-    </mat-error>
+    @if (connectionForm.controls.remoteAddress.errors?.["pattern"]) {
+      <mat-error i18n> Please enter a valid address </mat-error>
+    }
+    @if (connectionForm.controls.remoteAddress.errors?.["insecureContext"]) {
+      <mat-error i18n>
+        This address is not secure, please set up an HTTPS connection on that
+        host
+      </mat-error>
+    }
   </mat-form-field>
   <mat-checkbox i18n class="connection__field" formControlName="notProtected">
     This connection is not protected by a password
   </mat-checkbox>
-  <ng-container *ngIf="!connectionForm.controls.notProtected.value">
+  @if (!connectionForm.controls.notProtected.value) {
     <mat-form-field class="connection__field">
       <mat-label i18n>Username</mat-label>
       <input matInput formControlName="username" />
@@ -46,7 +37,7 @@
     <mat-checkbox i18n class="connection__field" formControlName="remember">
       Remember Password
     </mat-checkbox>
-  </ng-container>
+  }
   <button
     mat-raised-button
     (click)="testConnectionClicked()"

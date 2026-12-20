@@ -1,21 +1,23 @@
-<ng-container *ngIf="!editMode">
+@if (!editMode) {
   <button mat-button (click)="pathClicked('')">
     {{ backend ? backend + ":" : "/" }}
   </button>
-  <ng-container *ngFor="let part of pathParts; let last = last">
+  @for (part of pathParts; track part; let last = $last) {
     <button mat-button (click)="pathClicked(part.fullPath)">
       {{ part.name }}
     </button>
-    <ng-container *ngIf="!last">/</ng-container>
-  </ng-container>
+    @if (!last) {
+      /
+    }
+  }
   <button mat-icon-button (click)="pathCopy(path)">
     <mat-icon fontIcon="content_copy"></mat-icon>
   </button>
   <button mat-icon-button (click)="pathEditClicked()">
     <mat-icon fontIcon="edit"></mat-icon>
   </button>
-</ng-container>
-<ng-container *ngIf="editMode">
+}
+@if (editMode) {
   <mat-form-field class="path-edit-field">
     <mat-label i18n>Path</mat-label>
     <input
@@ -32,4 +34,4 @@
   <button mat-icon-button (click)="pathEditCancel()">
     <mat-icon fontIcon="edit_off"></mat-icon>
   </button>
-</ng-container>
+}

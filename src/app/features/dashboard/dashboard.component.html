@@ -4,19 +4,19 @@
       <mat-card-title i18n>Backends</mat-card-title>
     </mat-card-header>
 
-    <ng-container [ngSwitch]="backends?.length">
-      <ng-container *ngSwitchCase="undefined">
+    @switch (backends?.length) {
+      @case (undefined) {
         <mat-card-content> ... </mat-card-content>
-      </ng-container>
-      <ng-container *ngSwitchCase="null">
+      }
+      @case (null) {
         <mat-card-content i18n> Connect your first backend </mat-card-content>
         <mat-card-actions>
           <a mat-button color="primary" routerLink="/rclone/drive/new" i18n>
             New Backend
           </a>
         </mat-card-actions>
-      </ng-container>
-      <ng-container *ngSwitchCase="1">
+      }
+      @case (1) {
         <mat-card-content i18n>
           Backend {{ backends?.[0] }} is connected
         </mat-card-content>
@@ -31,8 +31,8 @@
             Browse
           </a>
         </mat-card-actions>
-      </ng-container>
-      <ng-container *ngSwitchDefault>
+      }
+      @default {
         <mat-card-content i18n>
           {{ backends?.length }} Backends are connected
         </mat-card-content>
@@ -41,8 +41,8 @@
             Browse
           </a>
         </mat-card-actions>
-      </ng-container>
-    </ng-container>
+      }
+    }
   </mat-card>
 </div>
 
@@ -96,24 +96,30 @@
       <mat-card-title i18n>Rclone</mat-card-title>
     </mat-card-header>
     <mat-card-content>
-      <table *ngIf="version">
-        <tr>
-          <td i18n>Version</td>
-          <td>
-            {{ version.version }}
-            <ng-container *ngIf="version.isBeta" i18n> (Beta) </ng-container>
-            <ng-container *ngIf="version.isGit" i18n> (Git)</ng-container>
-          </td>
-        </tr>
-        <tr>
-          <td i18n>Platform</td>
-          <td>{{ version.os }}-{{ version.arch }}</td>
-        </tr>
-        <tr>
-          <td i18n>Go version</td>
-          <td>{{ version.goVersion }}</td>
-        </tr>
-      </table>
+      @if (version) {
+        <table>
+          <tr>
+            <td i18n>Version</td>
+            <td>
+              {{ version.version }}
+              @if (version.isBeta) {
+                <ng-container i18n> (Beta) </ng-container>
+              }
+              @if (version.isGit) {
+                <ng-container i18n> (Git)</ng-container>
+              }
+            </td>
+          </tr>
+          <tr>
+            <td i18n>Platform</td>
+            <td>{{ version.os }}-{{ version.arch }}</td>
+          </tr>
+          <tr>
+            <td i18n>Go version</td>
+            <td>{{ version.goVersion }}</td>
+          </tr>
+        </table>
+      }
     </mat-card-content>
   </mat-card>
 </div>
@@ -146,26 +152,28 @@
     </mat-card-header>
 
     <mat-card-content>
-      <table *ngIf="stat$ | async as stat">
-        <tr>
-          <td i18n>Transferring</td>
-          <td>
-            {{ stat.transferring?.length ?? 0 }}
-          </td>
-        </tr>
-        <tr>
-          <td i18n>Transferred</td>
-          <td>
-            {{ stat.transfers }}
-          </td>
-        </tr>
-        <tr>
-          <td i18n>Speed</td>
-          <td>
-            {{ stat.speed }}
-          </td>
-        </tr>
-      </table>
+      @if (stat$ | async; as stat) {
+        <table>
+          <tr>
+            <td i18n>Transferring</td>
+            <td>
+              {{ stat.transferring?.length ?? 0 }}
+            </td>
+          </tr>
+          <tr>
+            <td i18n>Transferred</td>
+            <td>
+              {{ stat.transfers }}
+            </td>
+          </tr>
+          <tr>
+            <td i18n>Speed</td>
+            <td>
+              {{ stat.speed }}
+            </td>
+          </tr>
+        </table>
+      }
     </mat-card-content>
   </mat-card>
 </div>

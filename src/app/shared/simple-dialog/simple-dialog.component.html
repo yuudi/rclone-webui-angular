@@ -1,11 +1,9 @@
 <h3 mat-dialog-title>{{ data.title }}</h3>
 <div mat-dialog-content class="message">{{ data.message }}</div>
 <div mat-dialog-actions>
-  <button
-    *ngFor="let action of data.actions"
-    mat-button
-    [mat-dialog-close]="action.value"
-  >
-    {{ action.label }}
-  </button>
+  @for (action of data.actions; track action) {
+    <button mat-button [mat-dialog-close]="action.value">
+      {{ action.label }}
+    </button>
+  }
 </div>

@@ -4,14 +4,14 @@
   [backend]="backend"
   (backendChange)="backendChange.emit($event)"
 ></app-path-splitter>
-<ng-container *ngIf="children === undefined">
+@if (children === undefined) {
   <mat-spinner></mat-spinner>
-</ng-container>
-<ng-container *ngIf="children?.length === 0">
+}
+@if (children?.length === 0) {
   <div i18n>Empty</div>
-</ng-container>
+}
 <mat-selection-list class="explorer-view__container" #selectionList>
-  <ng-container *ngFor="let item of children">
+  @for (item of children; track item) {
     <mat-list-option
       (click)="multiSelectMode ? selectionChanged() : itemOpened(item)"
       (contextmenu)="listOption.selected = true; itemRightClicked(item, $event)"
@@ -25,14 +25,14 @@
       <!-- TODO: icon base on MIME type -->
       <div matListItemTitle>{{ item.Name }}</div>
       <div matListItemLine>
-        <ng-container *ngIf="!item.IsDir">
+        @if (!item.IsDir) {
           {{ item.Size | bytes }} |
-        </ng-container>
+        }
         {{ item.ModTime | date }}
       </div>
     </mat-list-option>
     <mat-divider></mat-divider>
-  </ng-container>
+  }
   <div
     [matMenuTriggerFor]="contextMenu"
     [ngStyle]="{
@@ -44,10 +44,12 @@
 </mat-selection-list>
 
 <mat-menu #contextMenu="matMenu">
-  <button mat-menu-item *ngIf="!multiSelectMode" (click)="multiSelectClicked()">
-    <mat-icon fontIcon="check_box"></mat-icon>
-    <span i18n>Multi-select</span>
-  </button>
+  @if (!multiSelectMode) {
+    <button mat-menu-item (click)="multiSelectClicked()">
+      <mat-icon fontIcon="check_box"></mat-icon>
+      <span i18n>Multi-select</span>
+    </button>
+  }
   <button mat-menu-item (click)="copyClicked()">
     <mat-icon fontIcon="file_copy"></mat-icon>
     <span i18n>Copy</span>
@@ -64,20 +66,16 @@
     <mat-icon fontIcon="edit"></mat-icon>
     <span i18n>Rename</span>
   </button>
-  <button
-    *ngIf="info?.Features?.PublicLink"
-    mat-menu-item
-    (click)="generateLinkClicked()"
-  >
-    <mat-icon fontIcon="add_link"></mat-icon>
-    <span i18n>Generate Link</span>
-  </button>
-  <button
-    *ngIf="canDownload && !contextMenuItem?.IsDir"
-    mat-menu-item
-    (click)="downloadClicked()"
-  >
-    <mat-icon fontIcon="download"></mat-icon>
-    <span i18n>Download</span>
-  </button>
+  @if (info?.Features?.PublicLink) {
+    <button mat-menu-item (click)="generateLinkClicked()">
+      <mat-icon fontIcon="add_link"></mat-icon>
+      <span i18n>Generate Link</span>
+    </button>
+  }
+  @if (canDownload && !contextMenuItem?.IsDir) {
+    <button mat-menu-item (click)="downloadClicked()">
+      <mat-icon fontIcon="download"></mat-icon>
+      <span i18n>Download</span>
+    </button>
+  }
 </mat-menu>

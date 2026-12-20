@@ -2,15 +2,16 @@
   <a mat-raised-button color="primary" routerLink="./new" i18n>New Backend</a>
 </div>
 <div class="backends__container">
-  <app-backend-info
-    *ngFor="let backend of backendList"
-    class="backends__item"
-    [backendName]="backend.id"
-    [backend]="backend.config"
-    [usage]="backend.usage$ | async"
-    (browse)="backendBrowse(backend.id)"
-    (rename)="backendRename(backend)"
-    (duplicate)="backendDuplicate(backend)"
-    (delete)="backendDelete(backend.id)"
-  ></app-backend-info>
+  @for (backend of backendList; track backend) {
+    <app-backend-info
+      class="backends__item"
+      [backendName]="backend.id"
+      [backend]="backend.config"
+      [usage]="backend.usage$ | async"
+      (browse)="backendBrowse(backend.id)"
+      (rename)="backendRename(backend)"
+      (duplicate)="backendDuplicate(backend)"
+      (delete)="backendDelete(backend.id)"
+    ></app-backend-info>
+  }
 </div>

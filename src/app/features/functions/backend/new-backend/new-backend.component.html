@@ -7,40 +7,42 @@
           <mat-form-field>
             <mat-label i18n>Search</mat-label>
             <input matInput type="text" [(ngModel)]="providerSearchString" />
-            <button
-              *ngIf="providerSearchString"
-              matSuffix
-              mat-icon-button
-              aria-label="Clear"
-              (click)="providerSearchString = ''"
-            >
-              <mat-icon fontIcon="close"></mat-icon>
-            </button>
+            @if (providerSearchString) {
+              <button
+                matSuffix
+                mat-icon-button
+                aria-label="Clear"
+                (click)="providerSearchString = ''"
+              >
+                <mat-icon fontIcon="close"></mat-icon>
+              </button>
+            }
           </mat-form-field>
         </div>
         <div class="new-backend__list-card-container">
           <mat-card>
             <mat-card-content class="new-backend__list-container">
-              <mat-selection-list
-                *ngIf="providers | async as providers"
-                multiple="false"
-                (selectionChange)="
-                  providerSelectedChanged(
-                    $event.options.values().next().value.value
-                  )
-                "
-              >
-                <mat-list-option
-                  *ngFor="
-                    let provider of providers
-                      | search: providerSearchString : ['Name', 'Description']
+              @if (providers | async; as providers) {
+                <mat-selection-list
+                  multiple="false"
+                  (selectionChange)="
+                    providerSelectedChanged(
+                      $event.options.values().next().value.value
+                    )
                   "
-                  [value]="provider"
                 >
-                  <div matListItemTitle>{{ provider.Name }}</div>
-                  <div matListItemLine>{{ provider.Description }}</div>
-                </mat-list-option>
-              </mat-selection-list>
+                  @for (
+                    provider of providers
+                      | search: providerSearchString : ["Name", "Description"];
+                    track provider
+                  ) {
+                    <mat-list-option [value]="provider">
+                      <div matListItemTitle>{{ provider.Name }}</div>
+                      <div matListItemLine>{{ provider.Description }}</div>
+                    </mat-list-option>
+                  }
+                </mat-selection-list>
+              }
             </mat-card-content>
           </mat-card>
         </div>
@@ -61,33 +63,33 @@
     <mat-step>
       <ng-template matStepLabel i18n>Options</ng-template>
       <ng-template matStepContent>
-        <mat-card *ngIf="requiredFieldHint" class="new-backend__option-hint">
-          <mat-card-content i18n>
-            Only stared* fields are required :)
-          </mat-card-content>
-          <mat-card-actions>
-            <button
-              mat-stroked-button
-              (click)="hintDismissClicked()"
-              i18n="understand"
-            >
-              Got it
-            </button>
-          </mat-card-actions>
-        </mat-card>
+        @if (requiredFieldHint) {
+          <mat-card class="new-backend__option-hint">
+            <mat-card-content i18n>
+              Only stared* fields are required :)
+            </mat-card-content>
+            <mat-card-actions>
+              <button
+                mat-stroked-button
+                (click)="hintDismissClicked()"
+                i18n="understand"
+              >
+                Got it
+              </button>
+            </mat-card-actions>
+          </mat-card>
+        }
         <div class="new-backend__option-form">
-          <ng-container *ngFor="let option of providerSelected?.Options">
+          @for (option of providerSelected?.Options; track option) {
             <mat-divider></mat-divider>
-            <ng-container
-              *ngIf="
-                !(
-                  (option.Advanced && !showAdvancedOptions) ||
-                  (providerSelected?.Name === 's3' &&
-                    option.Provider &&
-                    option.Provider !== providerOptions?.['provider'])
-                )
-              "
-            >
+            @if (
+              !(
+                (option.Advanced && !showAdvancedOptions) ||
+                (providerSelected?.Name === "s3" &&
+                  option.Provider &&
+                  option.Provider !== providerOptions?.["provider"])
+              )
+            ) {
               <div class="new-backend__option-field">
                 <mat-form-field class="new-backend__option-field-input">
                   <!-- TODO: different field type base on `option.Type` -->
@@ -100,15 +102,14 @@
                     [matAutocomplete]="auto"
                   />
                   <mat-autocomplete #auto="matAutocomplete">
-                    <mat-option
-                      *ngFor="let example of option.Examples"
-                      [value]="example.Value"
-                    >
-                      <h4 class="new-backend__option-autocomplete-value">
-                        {{ example.Value }}
-                      </h4>
-                      {{ example.Help }}
-                    </mat-option>
+                    @for (example of option.Examples; track example) {
+                      <mat-option [value]="example.Value">
+                        <h4 class="new-backend__option-autocomplete-value">
+                          {{ example.Value }}
+                        </h4>
+                        {{ example.Help }}
+                      </mat-option>
+                    }
                   </mat-autocomplete>
                 </mat-form-field>
                 <div>
@@ -116,8 +117,8 @@
                 </div>
               </div>
               <mat-divider></mat-divider>
-            </ng-container>
-          </ng-container>
+            }
+          }
         </div>
         <div class="new-backend__button">
           <button
@@ -127,12 +128,11 @@
             <mat-icon
               [fontIcon]="showAdvancedOptions ? 'expand_less' : 'expand_more'"
             ></mat-icon>
-            <ng-container *ngIf="showAdvancedOptions; else showAdvanced" i18n>
-              Hide Advanced Options
-            </ng-container>
-            <ng-template #showAdvanced i18n>
-              Show Advanced Options
-            </ng-template>
+            @if (showAdvancedOptions) {
+              <ng-container i18n> Hide Advanced Options </ng-container>
+            } @else {
+              <ng-container i18n> Show Advanced Options </ng-container>
+            }
           </button>
         </div>
         <div class="new-backend__button">
@@ -172,21 +172,22 @@
     <mat-step>
       <ng-template matStepLabel i18n>Save</ng-template>
       <ng-template matStepContent>
-        <div
-          *ngIf="providerNeedAuth && !providerOptions?.['token']; else noAuth"
-        >
-          <span i18n
-            >You will be redirected to the provider's website to authorize,
-            click save now</span
-          >
-          <div *ngIf="waitingForBackend">
-            <ng-container i18n>Authorizing...</ng-container>
-            <mat-spinner></mat-spinner>
+        @if (providerNeedAuth && !providerOptions?.["token"]) {
+          <div>
+            <span i18n
+              >You will be redirected to the provider's website to authorize,
+              click save now</span
+            >
+            @if (waitingForBackend) {
+              <div>
+                <ng-container i18n>Authorizing...</ng-container>
+                <mat-spinner></mat-spinner>
+              </div>
+            }
           </div>
-        </div>
-        <ng-template #noAuth>
+        } @else {
           <div i18n>You are all set, click save now</div>
-        </ng-template>
+        }
 
         <div class="new-backend__button">
           <button

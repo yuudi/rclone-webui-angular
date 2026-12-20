@@ -15,7 +15,7 @@ export default [
       "/sync",
       "/rc",
       "/pluginsctl",
-    ],
+    ].flatMap((path) => [path, `${path}/**`]),
     target: "http://127.0.0.1:5572",
     secure: false,
   },

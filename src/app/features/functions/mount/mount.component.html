@@ -16,7 +16,7 @@
 </div>
 <mat-card class="list-container">
   <mat-list>
-    <ng-container *ngFor="let setting of settings$ | async; let last = last">
+    @for (setting of settings$ | async; track setting; let last = $last) {
       <mat-list-item>
         <div matListItemLine class="list-line">
           <span class="mount-info">
@@ -50,7 +50,9 @@
           </span>
         </div>
       </mat-list-item>
-      <mat-divider *ngIf="!last"></mat-divider>
-    </ng-container>
+      @if (!last) {
+        <mat-divider></mat-divider>
+      }
+    }
   </mat-list>
 </mat-card>

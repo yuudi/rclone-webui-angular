@@ -3,9 +3,9 @@
   <mat-form-field>
     <mat-label i18n>New name</mat-label>
     <input matInput [(ngModel)]="data.name" />
-    <mat-hint *ngIf="data.existNames.includes(data.name)" i18n>
-      Name already exists
-    </mat-hint>
+    @if (data.existNames.includes(data.name)) {
+      <mat-hint i18n> Name already exists </mat-hint>
+    }
     <!-- <mat-err> is not support on this template driven form -->
   </mat-form-field>
 </div>

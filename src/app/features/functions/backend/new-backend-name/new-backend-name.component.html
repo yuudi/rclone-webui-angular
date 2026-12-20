@@ -3,9 +3,9 @@
   <mat-form-field>
     <mat-label i18n>Backend Name</mat-label>
     <input matInput [(ngModel)]="newName" />
-    <mat-hint *ngIf="data.occupiedList.includes(newName)" i18n>
-      This name has been used
-    </mat-hint>
+    @if (data.occupiedList.includes(newName)) {
+      <mat-hint i18n> This name has been used </mat-hint>
+    }
   </mat-form-field>
 </div>
 <div mat-dialog-actions>

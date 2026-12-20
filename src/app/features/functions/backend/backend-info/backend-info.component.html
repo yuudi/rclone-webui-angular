@@ -6,44 +6,61 @@
     {{ backend.type }}
   </mat-card-subtitle>
   <mat-card-content class="backend-info__content">
-    <div *ngIf="usage === null" i18n>Not Measured</div>
-    <mat-progress-spinner
-      *ngIf="usage?.free && usage?.total"
-      color="accent"
-      mode="determinate"
-      [value]="(1 - usage!.free! / usage!.total!) * 100"
-    >
-    </mat-progress-spinner>
-    <ng-container *ngIf="usage">
+    @if (usage === null) {
+      <div i18n>Not Measured</div>
+    }
+    @if (usage?.free && usage?.total) {
+      <mat-progress-spinner
+        color="accent"
+        mode="determinate"
+        [value]="(1 - usage!.free! / usage!.total!) * 100"
+      >
+      </mat-progress-spinner>
+    }
+    @if (usage) {
       <table class="backend-info__description">
         <tbody>
-          <tr *ngIf="usage.used">
-            <td class="backend-info__field" i18n="Already Used Space">Used</td>
-            <td class="backend-info__value">{{ usage.used | bytes }}</td>
-          </tr>
-          <tr *ngIf="usage.trashed">
-            <td class="backend-info__field" i18n="Space used by trash">
-              Trash
-            </td>
-            <td class="backend-info__value">{{ usage.trashed | bytes }}</td>
-          </tr>
-          <tr *ngIf="usage.other">
-            <td class="backend-info__field" i18n="Space used by other">
-              Other
-            </td>
-            <td class="backend-info__value">{{ usage.other | bytes }}</td>
-          </tr>
-          <tr *ngIf="usage.free">
-            <td class="backend-info__field" i18n="Available Space">Free</td>
-            <td class="backend-info__value">{{ usage.free | bytes }}</td>
-          </tr>
-          <tr *ngIf="usage.objects">
-            <td class="backend-info__field" i18n="Count of Objects">Objects</td>
-            <td class="backend-info__value">{{ usage.objects }}</td>
-          </tr>
+          @if (usage.used) {
+            <tr>
+              <td class="backend-info__field" i18n="Already Used Space">
+                Used
+              </td>
+              <td class="backend-info__value">{{ usage.used | bytes }}</td>
+            </tr>
+          }
+          @if (usage.trashed) {
+            <tr>
+              <td class="backend-info__field" i18n="Space used by trash">
+                Trash
+              </td>
+              <td class="backend-info__value">{{ usage.trashed | bytes }}</td>
+            </tr>
+          }
+          @if (usage.other) {
+            <tr>
+              <td class="backend-info__field" i18n="Space used by other">
+                Other
+              </td>
+              <td class="backend-info__value">{{ usage.other | bytes }}</td>
+            </tr>
+          }
+          @if (usage.free) {
+            <tr>
+              <td class="backend-info__field" i18n="Available Space">Free</td>
+              <td class="backend-info__value">{{ usage.free | bytes }}</td>
+            </tr>
+          }
+          @if (usage.objects) {
+            <tr>
+              <td class="backend-info__field" i18n="Count of Objects">
+                Objects
+              </td>
+              <td class="backend-info__value">{{ usage.objects }}</td>
+            </tr>
+          }
         </tbody>
       </table>
-    </ng-container>
+    }
   </mat-card-content>
   <mat-card-actions>
     <button mat-flat-button (click)="browse.emit()">

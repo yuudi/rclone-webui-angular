@@ -3,48 +3,51 @@
   <mat-form-field>
     <mat-label i18n>Drive</mat-label>
     <mat-select formControlName="Fs">
-      <mat-option *ngFor="let fs of data.fsOptions" [value]="fs">
-        {{ fs }}
-      </mat-option>
+      @for (fs of data.fsOptions; track fs) {
+        <mat-option [value]="fs">
+          {{ fs }}
+        </mat-option>
+      }
     </mat-select>
   </mat-form-field>
-  <mat-slide-toggle *ngIf="hasCron" formControlName="autoMount" i18n>
-    Auto Mount on Startup
-  </mat-slide-toggle>
-  <mat-slide-toggle
-    *ngIf="data.osType === 'windows'"
-    formControlName="AutoMountPoint"
-    i18n
-  >
-    Automatic MountPoint
-  </mat-slide-toggle>
-  <mat-form-field *ngIf="mountForm.value.AutoMountPoint === false">
-    <mat-label i18n>MountPoint</mat-label>
-    <input matInput formControlName="MountPoint" />
-  </mat-form-field>
+  @if (hasCron) {
+    <mat-slide-toggle formControlName="autoMount" i18n>
+      Auto Mount on Startup
+    </mat-slide-toggle>
+  }
+  @if (data.osType === "windows") {
+    <mat-slide-toggle formControlName="AutoMountPoint" i18n>
+      Automatic MountPoint
+    </mat-slide-toggle>
+  }
+  @if (mountForm.value.AutoMountPoint === false) {
+    <mat-form-field>
+      <mat-label i18n>MountPoint</mat-label>
+      <input matInput formControlName="MountPoint" />
+    </mat-form-field>
+  }
   <mat-checkbox formControlName="enabled" i18n>Mount Now</mat-checkbox>
   <div class="button-advanced">
     <button mat-button (click)="showAdvancedOptions = !showAdvancedOptions">
       <mat-icon
         [fontIcon]="showAdvancedOptions ? 'expand_less' : 'expand_more'"
       ></mat-icon>
-      <ng-container *ngIf="showAdvancedOptions; else showAdvanced" i18n>
-        Hide Advanced Options
-      </ng-container>
-      <ng-template #showAdvanced i18n> Show Advanced Options </ng-template>
+      @if (showAdvancedOptions) {
+        <ng-container i18n> Hide Advanced Options </ng-container>
+      } @else {
+        <ng-container i18n> Show Advanced Options </ng-container>
+      }
     </button>
   </div>
-  <ng-container *ngIf="showAdvancedOptions">
+  @if (showAdvancedOptions) {
     <mat-slide-toggle formControlName="readonly" i18n>
       Mount as Readonly Drive
     </mat-slide-toggle>
-    <mat-slide-toggle
-      *ngIf="data.osType === 'windows'"
-      formControlName="windowsNetworkMode"
-      i18n
-    >
-      Mount as Windows Network Drive
-    </mat-slide-toggle>
+    @if (data.osType === "windows") {
+      <mat-slide-toggle formControlName="windowsNetworkMode" i18n>
+        Mount as Windows Network Drive
+      </mat-slide-toggle>
+    }
     <mat-form-field>
       <mat-label i18n>Cache Mode</mat-label>
       <mat-select formControlName="vfsCacheMode">
@@ -62,14 +65,18 @@
       <mat-label i18n>Cache Max Age</mat-label>
       <input matInput formControlName="vfsCacheMaxAge" />
     </mat-form-field>
-    <mat-form-field *ngIf="data.osType !== 'windows'">
-      <mat-label i18n>File Permissions</mat-label>
-      <input matInput formControlName="filePerms" />
-    </mat-form-field>
-    <mat-form-field *ngIf="data.osType !== 'windows'">
-      <mat-label i18n>Directory Permissions</mat-label>
-      <input matInput formControlName="dirPerms" />
-    </mat-form-field>
+    @if (data.osType !== "windows") {
+      <mat-form-field>
+        <mat-label i18n>File Permissions</mat-label>
+        <input matInput formControlName="filePerms" />
+      </mat-form-field>
+    }
+    @if (data.osType !== "windows") {
+      <mat-form-field>
+        <mat-label i18n>Directory Permissions</mat-label>
+        <input matInput formControlName="dirPerms" />
+      </mat-form-field>
+    }
     <mat-slide-toggle formControlName="noModTime" i18n>
       Skip modification time (can speed things up)
     </mat-slide-toggle>
@@ -99,7 +106,7 @@
         <mat-icon fontIcon="help"></mat-icon>
       </button>
     </mat-form-field>
-  </ng-container>
+  }
 </form>
 <div mat-dialog-actions>
   <button mat-button mat-dialog-close i18n>Cancel</button>

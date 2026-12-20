@@ -17,14 +17,11 @@
     <button mat-menu-item routerLink="/rclone/mount" i18n="noun">
       Mounting
     </button>
-    <button
-      *ngIf="showScheduledJobs"
-      mat-menu-item
-      routerLink="/rclone/cron"
-      i18n
-    >
-      Scheduled Jobs
-    </button>
+    @if (showScheduledJobs) {
+      <button mat-menu-item routerLink="/rclone/cron" i18n>
+        Scheduled Jobs
+      </button>
+    }
   </mat-menu>
   <span class="shortcuts">
     <a
@@ -35,10 +32,10 @@
     >
       <mat-icon fontIcon="dashboard"></mat-icon>
     </a>
-    <!-- 
-      <a mat-icon-button routerLink="/rclone/job" i18n-matTooltip matTooltip="Jobs">
-        <mat-icon fontIcon="trolley"></mat-icon>
-      </a>
+    <!--
+    <a mat-icon-button routerLink="/rclone/job" i18n-matTooltip matTooltip="Jobs">
+      <mat-icon fontIcon="trolley"></mat-icon>
+    </a>
     -->
     <a
       mat-icon-button
@@ -59,15 +56,16 @@
         class="material-symbols-outlined"
       ></mat-icon>
     </a>
-    <a
-      *ngIf="showScheduledJobs"
-      mat-icon-button
-      routerLink="/rclone/cron"
-      i18n-matTooltip
-      matTooltip="Scheduled Jobs"
-    >
-      <mat-icon fontIcon="pending_actions"></mat-icon>
-    </a>
+    @if (showScheduledJobs) {
+      <a
+        mat-icon-button
+        routerLink="/rclone/cron"
+        i18n-matTooltip
+        matTooltip="Scheduled Jobs"
+      >
+        <mat-icon fontIcon="pending_actions"></mat-icon>
+      </a>
+    }
   </span>
   <span class="spacer"></span>
   <h1 i18n>Rclone WebUI</h1>
@@ -120,25 +118,26 @@
     <mat-icon fontIcon="language"></mat-icon>
   </button>
   <mat-menu #languageMenu xPosition="before">
-    <button
-      *ngFor="let language of languages"
-      mat-menu-item
-      (click)="activateLanguage(language.code)"
-    >
-      {{ language.display }}
-      <!-- eslint-disable-next-line @angular-eslint/template/i18n -->
-      <span *ngIf="language.isAI"> (🤖AI) </span>
-    </button>
+    @for (language of languages; track language) {
+      <button mat-menu-item (click)="activateLanguage(language.code)">
+        {{ language.display }}
+        <!-- eslint-disable-next-line @angular-eslint/template/i18n -->
+        @if (language.isAI) {
+          <span> (🤖AI) </span>
+        }
+      </button>
+    }
   </mat-menu>
-  <button
-    *ngIf="showRemoteSetting"
-    mat-icon-button
-    routerLink="/connection"
-    i18n-matTooltip
-    matTooltip="Connections"
-  >
-    <mat-icon fontIcon="settings_remote"></mat-icon>
-  </button>
+  @if (showRemoteSetting) {
+    <button
+      mat-icon-button
+      routerLink="/connection"
+      i18n-matTooltip
+      matTooltip="Connections"
+    >
+      <mat-icon fontIcon="settings_remote"></mat-icon>
+    </button>
+  }
   <a
     mat-icon-button
     href="https://github.com/yuudi/rclone-webui-angular"
