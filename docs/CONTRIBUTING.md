@@ -35,6 +35,33 @@ For new feature or big changes, please open an [issue](https://github.com/yuudi/
 
     Open http://localhost:4200. The UI opens the dashboard directly when the local rclone server is reachable.
 
+### Explorer end-to-end tests
+
+Install Google Chrome and put rclone on your PATH (`rclone.exe` on Windows).
+CI uses rclone v1.75.0. Run the following commands from the repository root.
+
+```sh
+npm ci
+npm run e2e
+```
+
+Playwright builds the English embedded app once per run. Each test starts its own
+authenticated rclone server on a random loopback port. A temporary config defines
+`pseudo-backend-a` and `pseudo-backend-b` as aliases for separate temporary
+directories. Tests stop the server and remove the test data on teardown.
+You can leave your development server running. No manual backend setup is needed.
+
+- `npm run e2e -- navigation` runs one group of tests.
+- `npm run e2e:ui` opens the interactive runner. Restart it after changing the Angular app to rebuild.
+- `npm run e2e:debug` opens the Playwright inspector.
+- `npm run e2e:report` opens the HTML report, including screenshots and traces for failed tests.
+- `npm run e2e:typecheck` checks the Playwright config and test code.
+
+Local runs use installed Chrome. GitHub Actions sets `CI=true` and runs
+`npm run e2e:install` to install Chromium, Firefox, WebKit and their system
+dependencies before running the same suite. Keep browser tests in `e2e/`
+and Angular unit tests in `src/`.
+
 ## Translation
 
 ### Application

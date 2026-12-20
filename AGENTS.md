@@ -86,6 +86,7 @@ The `rclone` alias has been redefined.
   - `npm run lint:eslint`
   - `npm run lint:prettier`
 - **Testing**: `npm run test`
+- **Explorer end-to-end tests**: `npm run e2e` uses local Chrome and a fresh rclone configuration per test. See `docs/CONTRIBUTING.md` for prerequisites and CI browsers.
 
 ---
 
@@ -105,6 +106,7 @@ The `rclone` alias has been redefined.
 
 ## 6. Roadmap
 
+- **Explorer visual regression tests**. Once the design stabilizes, add Playwright screenshot comparisons for light and dark themes, list and grid views, and narrow and wide panels. Use consistent test data, fonts and viewport sizes.
 - **Signals and zoneless Angular**. Migrate features incrementally. Prefer signal inputs, computed state, immutable updates and OnPush. Verify async UI updates in zoneless tests before removing the global Zone.js provider, polyfill and dependency.
 - **Explorer tabs**. Add drag sorting within a panel, moving tabs between panels and splitting a tab into a new side-by-side panel. Keep a stable tab ID and one store per logical tab. Moving or remounting a tab must preserve its location, directory results, pending reads, selection, sort order, view mode and scroll position. Dispose its resources when the tab closes or the workspace is destroyed. Test keyboard alternatives and moves involving the last tab in a panel.
 - **File drag and drop**. Support dragging selections to folders and other panels. Reuse the copy and move job flow, make the destination and operation explicit, and refresh affected directories after jobs finish. Handle files dropped from the operating system through the upload flow and its size limits.

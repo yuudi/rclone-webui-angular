@@ -1,0 +1,42 @@
+name: Explorer E2E
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [development]
+
+permissions:
+  contents: read
+
+jobs:
+  explorer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "^22.22.3"
+          cache: npm
+      - run: npm ci
+      - run: npm run e2e:typecheck
+      - name: Install rclone
+        working-directory: ${{ runner.temp }}
+        run: |
+          archive=rclone-v1.75.0-linux-amd64.zip
+          curl -fsSL --retry 3 "https://downloads.rclone.org/v1.75.0/$archive" -o "$archive"
+          echo "aa2804e08f48250e71009c727124b6341cd0288465804a9a09d14663cabafbaa  $archive" | sha256sum --check
+          unzip -q "$archive"
+          echo "$RUNNER_TEMP/rclone-v1.75.0-linux-amd64" >> "$GITHUB_PATH"
+      - run: npm run e2e:install
+      - name: Run Explorer on Chromium, Firefox and WebKit
+        run: npm run e2e
+      - name: Upload Playwright report with failure traces and screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: explorer-playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
