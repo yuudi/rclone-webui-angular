@@ -14,7 +14,8 @@ For new feature or big changes, please open an [issue](https://github.com/yuudi/
 
 > Optional: This project ready for Dev-Container, try it out at [GitHub Codespace](https://codespaces.new/yuudi/rclone-webui-angular)
 
-1.  install rclone if you didn't
+1.  Install Node.js 22.x (22.22.3 or newer), 24.x (24.15.0 or newer), or 26.x.
+1.  Install rclone.
 1.  create some backend for test purpose
 
     ```sh

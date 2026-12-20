@@ -4,11 +4,11 @@
       <mat-card-title i18n>Backends</mat-card-title>
     </mat-card-header>
 
-    @switch (backends?.length) {
+    @switch (backends === undefined ? undefined : (backends?.length ?? 0)) {
       @case (undefined) {
         <mat-card-content> ... </mat-card-content>
       }
-      @case (null) {
+      @case (0) {
         <mat-card-content i18n> Connect your first backend </mat-card-content>
         <mat-card-actions>
           <a mat-button color="primary" routerLink="/rclone/drive/new" i18n>

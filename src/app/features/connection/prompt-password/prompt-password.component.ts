@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
 import {
   FormBuilder,
   FormsModule,
@@ -30,6 +30,7 @@ import {
 @Component({
   templateUrl: './prompt-password.component.html',
   styleUrls: ['./prompt-password.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatDialogTitle,
     FormsModule,

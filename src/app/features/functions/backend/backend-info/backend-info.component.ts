@@ -1,4 +1,10 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+} from '@angular/core';
 
 import { MatButton } from '@angular/material/button';
 import {
@@ -18,6 +24,7 @@ import { Backend, BackendUsage } from '../backend.model';
   selector: 'app-backend-info[backendName][backend]',
   templateUrl: './backend-info.component.html',
   styleUrls: ['./backend-info.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatCard,
     MatCardTitle,

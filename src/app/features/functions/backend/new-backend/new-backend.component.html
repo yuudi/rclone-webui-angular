@@ -26,7 +26,7 @@
                 <mat-selection-list
                   multiple="false"
                   (selectionChange)="
-                    providerSelectedChanged($event.options[0]?.value)
+                    providerSelectedChanged($event.options.at(0)?.value)
                   "
                 >
                   @for (

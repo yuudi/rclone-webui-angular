@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -36,6 +37,7 @@ import { EasyCronComponent } from './easy-cron/easy-cron.component';
   selector: 'app-cron-editor',
   templateUrl: './cron-editor.component.html',
   styleUrls: ['./cron-editor.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormsModule,
     ReactiveFormsModule,

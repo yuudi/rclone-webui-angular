@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   Input,
@@ -49,6 +50,7 @@ type Loading = undefined;
   selector: 'app-explorer-viewer[backend][path]',
   templateUrl: './explorer-viewer.component.html',
   styleUrls: ['./explorer-viewer.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     PathSplitterComponent,
     MatProgressSpinner,

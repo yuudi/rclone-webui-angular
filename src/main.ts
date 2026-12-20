@@ -1,9 +1,8 @@
 /// <reference types="@angular/localize" />
 
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { isDevMode, provideZoneChangeDetection } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import {
   NoPreloading,
   PreloadAllModules,
@@ -20,8 +19,7 @@ import { environment } from './environments/environment';
 bootstrapApplication(AppComponent, {
   providers: [
     provideZoneChangeDetection(),
-    provideHttpClient(),
-    provideAnimations(),
+    provideHttpClient(withXhr()),
     provideRouter(
       routes,
       withHashLocation(),

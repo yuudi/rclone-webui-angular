@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Observable } from 'rxjs';
 
@@ -20,6 +20,7 @@ import { PromptPasswordComponent } from './prompt-password/prompt-password.compo
   selector: 'app-connection',
   templateUrl: './connection.component.html',
   styleUrls: ['./connection.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatActionList,
     MatDivider,

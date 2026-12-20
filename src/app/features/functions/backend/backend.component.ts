@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Observable, lastValueFrom, of } from 'rxjs';
 
@@ -18,6 +18,7 @@ const Unmeasured = null;
   selector: 'app-backend',
   templateUrl: './backend.component.html',
   styleUrls: ['./backend.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [MatAnchor, RouterLink, BackendInfoComponent, AsyncPipe],
 })
 export class BackendComponent implements OnInit {

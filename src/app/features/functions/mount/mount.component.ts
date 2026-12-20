@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { Observable, lastValueFrom } from 'rxjs';
 
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
@@ -26,6 +26,7 @@ import { NewMountDialogComponent } from './new-mount-dialog/new-mount-dialog.com
   selector: 'app-mount',
   templateUrl: './mount.component.html',
   styleUrls: ['./mount.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatButton,
     MatIcon,

@@ -7,10 +7,10 @@ Welcome to the **rclone-webui-angular** project! This repository contains an Ang
 ## 1. Project Overview
 
 - **Name**: `rclone-webui-angular`
-- **Current Framework Version**: Angular 16.2.0 (Targeting upgrade to latest Angular)
+- **Current Framework Version**: Angular 22.3.4
 - **Primary Purpose**: Managing rclone remotes, backends, file exploration, job transfers, mounts, cron jobs, and serve instances via rclone's HTTP Remote Control API (`rclone rcd`).
 - **Core Technology Stack**:
-  - **Framework**: Angular (Modules / Components / Services / RxJS)
+  - **Framework**: Angular (Standalone Components / Services / RxJS)
   - **UI Library**: Angular Material & CDK
   - **HTTP Communication**: Angular `HttpClient` interacting with `rclone` RC API
   - **Linting & Formatting**: ESLint, Prettier
@@ -90,7 +90,7 @@ rclone-webui-angular/
    - Deprecate custom Rust-like `Result<T, E>` (`src/app/shared/result.ts`).
    - Standardize on JavaScript `Error` throwing, `async/await try-catch`, and RxJS `catchError` operator.
 2. **Framework & Dependencies Upgrade**:
-   - Upgrade Angular from v16 to the latest stable release (v19/latest).
+   - Keep Angular, Angular CLI, Material, and CDK on supported matching major versions.
    - Migrate legacy `@angular/material` components and styles.
    - Adopt modern Angular features: Standalone Components, New Control Flow (`@if`, `@for`), and Signals where appropriate.
 3. **Code Quality & Architecture Enhancements**:

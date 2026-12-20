@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
 import {
   FormBuilder,
   FormsModule,
@@ -36,6 +36,7 @@ import { environment } from 'src/environments/environment';
   selector: 'app-new-mount-dialog',
   templateUrl: './new-mount-dialog.component.html',
   styleUrls: ['./new-mount-dialog.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatDialogTitle,
     FormsModule,

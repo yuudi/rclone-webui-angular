@@ -40,13 +40,13 @@
               <mat-icon
                 fontIcon="content_paste"
                 class="material-icons-outlined"
-                [matBadge]="clipboard?.items?.length"
+                [matBadge]="clipboard?.items.length ?? null"
               ></mat-icon>
             </button>
             <mat-menu #clipboardViewMenu>
               <button
                 mat-menu-item
-                [disabled]="!clipboard?.items?.length"
+                [disabled]="!clipboard?.items.length"
                 (click)="clipboardPaste(group.tabs[group.currentTab])"
               >
                 <mat-icon fontIcon="content_paste"></mat-icon>
@@ -54,7 +54,7 @@
               </button>
               <button
                 mat-menu-item
-                [disabled]="!clipboard?.items?.length"
+                [disabled]="!clipboard?.items.length"
                 (click)="clipboardClear()"
               >
                 <mat-icon fontIcon="content_paste_off"></mat-icon>
@@ -62,8 +62,10 @@
               </button>
             </mat-menu>
             @if (
-              (group.tabs[group.currentTab]?.info | async)?.Features
-                ?.CanHaveEmptyDirectories
+              group.currentTab >= 0 &&
+              group.currentTab < group.tabs.length &&
+              (group.tabs[group.currentTab].info | async)?.Features
+                .CanHaveEmptyDirectories
             ) {
               <button
                 mat-icon-button

@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
 
 import { CdkScrollable } from '@angular/cdk/scrolling';
 import { FormsModule } from '@angular/forms';
@@ -17,6 +17,7 @@ import { MatInput } from '@angular/material/input';
   selector: 'app-new-backend-name',
   templateUrl: './new-backend-name.component.html',
   styleUrls: ['./new-backend-name.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatDialogTitle,
     CdkScrollable,

@@ -1,4 +1,10 @@
-import { Component, Input, OnChanges, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Input,
+  OnChanges,
+  OnInit,
+} from '@angular/core';
 import {
   AsyncValidatorFn,
   FormBuilder,
@@ -28,6 +34,7 @@ import { environment } from 'src/environments/environment';
   selector: 'app-connection-editor',
   templateUrl: './connection-editor.component.html',
   styleUrls: ['./connection-editor.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     FormsModule,
     ReactiveFormsModule,

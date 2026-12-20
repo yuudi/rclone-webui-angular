@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import { AsyncPipe } from '@angular/common';
 import { MatIconButton } from '@angular/material/button';
@@ -18,6 +18,7 @@ import { JobService } from './job.service';
   selector: 'app-job',
   templateUrl: './job.component.html',
   styleUrls: ['./job.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatCard,
     MatList,

@@ -3,7 +3,7 @@
 	"image": "mcr.microsoft.com/devcontainers/javascript-node:22",
 	"features": {
 		"ghcr.io/devcontainers-extra/features/angular-cli:2": {
-			"version": "16"
+			"version": "22"
 		},
 		"ghcr.io/devcontainers-extra/features/rclone:1": {}
 	},

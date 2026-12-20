@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   ElementRef,
   EventEmitter,
@@ -19,6 +20,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   selector: 'app-path-splitter[backend][path]',
   templateUrl: './path-splitter.component.html',
   styleUrls: ['./path-splitter.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatButton,
     MatIconButton,

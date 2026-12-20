@@ -1,5 +1,10 @@
 import { OverlayContainer } from '@angular/cdk/overlay';
-import { Component, OnInit, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 
 import { MatIcon, MatIconRegistry } from '@angular/material/icon';
@@ -18,6 +23,7 @@ type Theme = 'light' | 'dark' | 'auto';
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
   host: { '[class]': 'className()' },
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatToolbar,
     MatIconButton,

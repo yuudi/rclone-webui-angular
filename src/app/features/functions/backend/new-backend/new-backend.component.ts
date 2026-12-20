@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import {
   FormControl,
   FormsModule,
@@ -55,6 +55,7 @@ import { NewBackendService } from './new-backend.service';
   selector: 'app-new-backend',
   templateUrl: './new-backend.component.html',
   styleUrls: ['./new-backend.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     MatCard,
     MatStepper,
