@@ -25,6 +25,7 @@ import {
   templateUrl: './path-splitter.component.html',
   styleUrl: './path-splitter.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(click)': 'onBarClick($event)' },
   imports: [CdkCopyToClipboard, MatIcon, MatTooltip],
 })
 export class PathSplitterComponent {
@@ -32,6 +33,7 @@ export class PathSplitterComponent {
   readonly locationChange = output<ExplorerLocation>();
 
   protected readonly editingPath = signal<string | null>(null);
+  protected readonly editLabel = $localize`Edit path`;
   protected readonly fullPath = computed(() =>
     formatExplorerLocation(this.location()),
   );
@@ -71,8 +73,33 @@ export class PathSplitterComponent {
     });
   }
 
-  protected navigateToPath(path: string): void {
-    this.locationChange.emit({ backend: this.location().backend, path });
+  protected onBarClick(event: MouseEvent): void {
+    if (
+      this.editingPath() === null &&
+      event.target instanceof Element &&
+      !event.target.closest('button, form')
+    ) {
+      this.startEdit();
+    }
+  }
+
+  protected activatePart(path: string, current: boolean): void {
+    if (current) {
+      this.startEdit();
+    } else {
+      this.locationChange.emit({ backend: this.location().backend, path });
+    }
+  }
+
+  protected onFocusOut(event: FocusEvent, form: HTMLFormElement): void {
+    if (
+      !(
+        event.relatedTarget instanceof Node &&
+        form.contains(event.relatedTarget)
+      )
+    ) {
+      this.cancelEdit();
+    }
   }
 
   protected pathCopied(copied: boolean): void {

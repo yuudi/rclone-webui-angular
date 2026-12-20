@@ -24,6 +24,7 @@
       <tbody>
         @for (item of items(); track item.Path) {
           <tr
+            [class.folder]="item.IsDir"
             [class.selected]="selectedPaths().has(item.Path)"
             (contextmenu)="openContextMenu($event, menuTrigger)"
           >
@@ -71,6 +72,7 @@
     <ul class="file-grid">
       @for (item of items(); track item.Path) {
         <li
+          [class.folder]="item.IsDir"
           [class.selected]="selectedPaths().has(item.Path)"
           (contextmenu)="openContextMenu($event, menuTrigger)"
         >
@@ -157,7 +159,7 @@
   <button
     type="button"
     class="item-name"
-    (click)="itemOpen.emit(item)"
+    (click)="openItem(item, $event)"
     [title]="item.Name"
   >
     @let icon = item | fileIcon;

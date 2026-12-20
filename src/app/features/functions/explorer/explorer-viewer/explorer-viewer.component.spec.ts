@@ -1,4 +1,4 @@
-﻿import { signal } from '@angular/core';
+﻿import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { BackendService } from '../../backend/backend.service';
 import { ExplorerClipboardService } from '../explorer-clipboard.service';
@@ -27,6 +27,7 @@ describe('ExplorerViewerComponent', () => {
     TestBed.configureTestingModule({
       imports: [ExplorerViewerComponent],
       providers: [
+        provideZonelessChangeDetection(),
         ExplorerTabStore,
         { provide: ExplorerClipboardService, useValue: { count: signal(0) } },
         {
@@ -65,6 +66,38 @@ describe('ExplorerViewerComponent', () => {
     expect(store.selectedItems()).toEqual([item]);
     expect(fixture.nativeElement.textContent).toContain('1 selected');
   });
+
+  it.each([1, 2])(
+    'ignores a second pointer click on a replacement folder even with click count %i',
+    async (detail) => {
+      const folder = { ...item, IsDir: true, Path: 'reports/a', Name: 'a' };
+      listChildren
+        .mockResolvedValueOnce([folder])
+        .mockResolvedValueOnce([{ ...folder, Path: 'reports/a/b', Name: 'b' }]);
+      store.refresh();
+      await fixture.whenStable();
+      const el: HTMLElement = fixture.nativeElement;
+      const open = (count: number) =>
+        el
+          .querySelector<HTMLButtonElement>('.folder .item-name')!
+          .dispatchEvent(
+            new MouseEvent('click', {
+              bubbles: true,
+              detail: count,
+              clientX: 100,
+              clientY: 150,
+            }),
+          );
+      open(1);
+      await fixture.whenStable();
+      expect(store.path()).toBe('reports/a');
+      open(detail);
+      expect(store.path()).toBe('reports/a');
+      // Keyboard-generated clicks have detail zero and should remain immediate.
+      open(0);
+      expect(store.path()).toBe('reports/a/b');
+    },
+  );
 
   it('keeps selection when switching to grid view', () => {
     store.toggleSelection(item);

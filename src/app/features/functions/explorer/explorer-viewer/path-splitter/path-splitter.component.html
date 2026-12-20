@@ -3,7 +3,8 @@
     <button
       type="button"
       [attr.aria-current]="pathParts().length === 0 ? 'location' : null"
-      (click)="navigateToPath('')"
+      [attr.aria-description]="pathParts().length === 0 ? editLabel : null"
+      (click)="activatePart('', pathParts().length === 0)"
     >
       {{ rootName() }}
     </button>
@@ -13,7 +14,8 @@
         type="button"
         [attr.aria-current]="last ? 'location' : null"
         [title]="part.name"
-        (click)="navigateToPath(part.fullPath)"
+        [attr.aria-description]="last ? editLabel : null"
+        (click)="activatePart(part.fullPath, last)"
       >
         {{ part.name }}
       </button>
@@ -31,19 +33,13 @@
   >
     <mat-icon fontIcon="content_copy"></mat-icon>
   </button>
-  <button
-    type="button"
-    class="action"
-    aria-label="Edit path"
-    i18n-aria-label
-    matTooltip="Edit path"
-    i18n-matTooltip
-    (click)="startEdit()"
-  >
-    <mat-icon fontIcon="edit"></mat-icon>
-  </button>
 } @else {
-  <form (submit)="saveEdit($event)" (keydown.escape)="cancelEdit()">
+  <form
+    #editor
+    (submit)="saveEdit($event)"
+    (keydown.escape)="cancelEdit()"
+    (focusout)="onFocusOut($event, editor)"
+  >
     <input
       #pathInput
       type="text"
@@ -55,6 +51,7 @@
     />
     <button
       type="submit"
+      (mousedown)="$event.preventDefault()"
       class="action"
       aria-label="Save path"
       i18n-aria-label

@@ -48,6 +48,7 @@ export class ExplorerFileListComponent {
   });
   private readonly scrollArea =
     viewChild.required<ElementRef<HTMLDivElement>>('scrollArea');
+  private lastFolderClick?: { time: number; x: number; y: number };
 
   protected readonly sortAscending = $localize`Sort by name, ascending`;
   protected readonly sortDescending = $localize`Sort by name, descending`;
@@ -115,6 +116,25 @@ export class ExplorerFileListComponent {
     this.store().sortDirection.update((value) =>
       value === 'asc' ? 'desc' : 'asc',
     );
+  }
+
+  protected openItem(item: DirectoryItem, event: MouseEvent): void {
+    // The next listing can replace the button between clicks, resetting detail.
+    const previous = this.lastFolderClick;
+    const { detail, timeStamp: time, clientX: x, clientY: y } = event;
+    if (
+      detail > 0 &&
+      previous &&
+      (detail > 1 ||
+        (time - previous.time < 500 &&
+          Math.abs(x - previous.x) <= 4 &&
+          Math.abs(y - previous.y) <= 4))
+    ) {
+      return;
+    }
+    this.lastFolderClick =
+      item.IsDir && detail > 0 ? { time, x, y } : undefined;
+    this.itemOpen.emit(item);
   }
 
   protected openContextMenu(event: MouseEvent, trigger: MatMenuTrigger): void {

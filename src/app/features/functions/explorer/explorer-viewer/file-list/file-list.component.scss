@@ -113,6 +113,24 @@ button:focus-visible {
   font-size: 0.9375rem;
 }
 
+// Extend the native button across the folder, keeping other controls above it.
+.folder {
+  position: relative;
+  isolation: isolate;
+
+  .item-name::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  input,
+  .menu-button {
+    position: relative;
+    z-index: 1;
+  }
+}
+
 .item-name span {
   overflow: hidden;
   text-overflow: ellipsis;

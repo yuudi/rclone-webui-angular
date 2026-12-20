@@ -12,6 +12,7 @@ form,
   padding-inline: 0.375rem;
   border-radius: 0.5rem;
   background: var(--explorer-path, #f1f3f9);
+  cursor: text;
 }
 
 form,
@@ -48,6 +49,7 @@ button:focus-visible {
 [aria-current="location"] {
   color: var(--explorer-text, #20283d);
   font-weight: 600;
+  cursor: text;
 }
 
 .action {
