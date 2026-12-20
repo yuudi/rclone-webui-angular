@@ -12,6 +12,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { MatCheckbox } from '@angular/material/checkbox';
 import { MatIcon } from '@angular/material/icon';
 import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
@@ -29,6 +30,7 @@ import { FileIconPipe } from '../file-icon.pipe';
   imports: [
     DatePipe,
     NgTemplateOutlet,
+    MatCheckbox,
     MatIcon,
     MatMenuTrigger,
     MatProgressSpinner,

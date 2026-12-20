@@ -5,6 +5,7 @@
   inject,
   input,
 } from '@angular/core';
+import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import {
@@ -43,6 +44,8 @@ import { RenameDialogComponent } from './rename-dialog/rename-dialog.component';
   imports: [
     PathSplitterComponent,
     ExplorerFileListComponent,
+    MatButton,
+    MatIconButton,
     MatIcon,
     MatMenu,
     MatMenuContent,
@@ -61,6 +64,7 @@ export class ExplorerViewerComponent {
   private readonly rc = inject(RemoteControlService);
   private readonly explorerService = inject(ExplorerService);
 
+  protected readonly localLabel = $localize`Local`;
   protected readonly canDownload = environment.explorerCanDownload;
   protected readonly directoryReady = computed(() =>
     this.store().directory.hasValue(),
@@ -109,6 +113,7 @@ export class ExplorerViewerComponent {
     this.snackBar.open(
       $localize`Item Added to Clipboard, now go to destination and paste`,
       $localize`OK`,
+      { duration: 3500 },
     );
   }
 

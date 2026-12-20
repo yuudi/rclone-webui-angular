@@ -29,7 +29,10 @@ describe('ExplorerViewerComponent', () => {
       providers: [
         provideZonelessChangeDetection(),
         ExplorerTabStore,
-        { provide: ExplorerClipboardService, useValue: { count: signal(0) } },
+        {
+          provide: ExplorerClipboardService,
+          useValue: { clipboard: signal(null), count: signal(0) },
+        },
         {
           provide: ExplorerService,
           useValue: { listChildren, uploadSmallFile },

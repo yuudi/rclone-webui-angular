@@ -117,8 +117,8 @@
 </div>
 
 <ng-template #selectAll>
-  <input
-    type="checkbox"
+  <mat-checkbox
+    color="primary"
     aria-label="Select all items"
     i18n-aria-label
     [checked]="allSelected()"
@@ -147,9 +147,9 @@
 </ng-template>
 
 <ng-template #selectItem let-item>
-  <input
-    type="checkbox"
-    [attr.aria-label]="selectLabel(item)"
+  <mat-checkbox
+    color="primary"
+    [aria-label]="selectLabel(item)"
     [checked]="selectedPaths().has(item.Path)"
     (change)="store().toggleSelection(item)"
   />

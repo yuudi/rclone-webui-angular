@@ -11,6 +11,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTooltip } from '@angular/material/tooltip';
@@ -26,7 +27,7 @@ import {
   styleUrl: './path-splitter.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(click)': 'onBarClick($event)' },
-  imports: [CdkCopyToClipboard, MatIcon, MatTooltip],
+  imports: [CdkCopyToClipboard, MatIconButton, MatIcon, MatTooltip],
 })
 export class PathSplitterComponent {
   readonly location = input.required<ExplorerLocation>();

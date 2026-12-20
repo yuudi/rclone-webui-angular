@@ -175,14 +175,17 @@ describe('ExplorerPanelComponent', () => {
     expect(activeViewer().store().backend()).toBe('D');
   });
 
-  it('splits the workspace and only offers panel close with multiple panels', () => {
+  it('splits the workspace and only offers panel close with multiple panels', async () => {
     renderPanel();
-    expect(headerButton('Close panel')).toBeNull();
+    expect(headerButton('More actions')).toBeNull();
     headerButton('Split panel')!.click();
     renderPanel();
     const secondPanelId = workspace.panels()[1].id;
 
-    headerButton('Close panel')!.click();
+    const menu = await TestbedHarnessEnvironment.loader(fixture).getHarness(
+      MatMenuHarness.with({ selector: '.more-actions' }),
+    );
+    await menu.clickItem({ text: 'Close panel' });
     expect(workspace.panels().map(({ id }) => id)).toEqual([secondPanelId]);
   });
 });

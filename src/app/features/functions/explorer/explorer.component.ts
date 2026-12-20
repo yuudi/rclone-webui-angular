@@ -5,7 +5,6 @@ import {
   resource,
 } from '@angular/core';
 import { MatButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
 import { ActivatedRoute } from '@angular/router';
 import { BackendService } from '../backend/backend.service';
 import { ExplorerClipboardService } from './explorer-clipboard.service';
@@ -25,11 +24,10 @@ import { ExplorerService } from './explorer.service';
     ExplorerClipboardService,
     ExplorerTransferService,
   ],
-  imports: [ExplorerPanelComponent, MatIcon, MatButton],
+  imports: [ExplorerPanelComponent, MatButton],
 })
 export class ExplorerComponent {
   protected readonly workspace = inject(ExplorerWorkspaceStore);
-  protected readonly clipboard = inject(ExplorerClipboardService);
   private readonly explorer = inject(ExplorerService);
   private readonly backend = inject(BackendService);
 

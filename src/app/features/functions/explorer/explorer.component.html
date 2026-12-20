@@ -1,25 +1,4 @@
-<header>
-  <h2 i18n>Explorer</h2>
-  @if (clipboard.clipboard(); as source) {
-    <div class="clipboard" role="status">
-      <mat-icon fontIcon="content_paste" />
-      <span>
-        @if (source.type === "copy") {
-          <ng-container i18n>Copy</ng-container>
-        } @else {
-          <ng-container i18n>Move</ng-container>
-        }
-        ({{ clipboard.count() }}) ·
-        @if (source.backend) {
-          {{ source.backend }}
-        } @else {
-          <ng-container i18n> Local Filesystem </ng-container>
-        }
-      </span>
-      <button mat-button (click)="clipboard.clear()" i18n>Discard</button>
-    </div>
-  }
-</header>
+<h2 class="cdk-visually-hidden" i18n>Explorer</h2>
 @if (backends.error() || localFilesystems.error()) {
   <div role="alert">
     {{ backends.error()?.message || localFilesystems.error()?.message }}

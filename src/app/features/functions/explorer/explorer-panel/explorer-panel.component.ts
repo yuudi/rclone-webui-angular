@@ -10,7 +10,7 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
-import { MatButton } from '@angular/material/button';
+import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatTooltip } from '@angular/material/tooltip';
@@ -27,6 +27,7 @@ import { ExplorerPanel, formatExplorerLocation } from '../explorer.model';
     ExplorerViewerComponent,
     MatButton,
     MatIcon,
+    MatIconButton,
     MatMenu,
     MatMenuItem,
     MatMenuTrigger,
@@ -64,8 +65,9 @@ export class ExplorerPanelComponent {
   );
 
   private readonly directionality = inject(Directionality);
-  private readonly addTabButton =
-    viewChild.required<ElementRef<HTMLButtonElement>>('addTabButton');
+  private readonly addTabButton = viewChild.required('addTabButton', {
+    read: ElementRef<HTMLButtonElement>,
+  });
   private readonly tabList = viewChild<ElementRef<HTMLDivElement>>('tabList');
   private readonly tabButtons =
     viewChildren<ElementRef<HTMLButtonElement>>('tabButton');

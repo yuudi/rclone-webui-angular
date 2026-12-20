@@ -1,47 +1,40 @@
 :host {
+  --explorer-surface: #fff;
+  --explorer-text: #212121;
+  --explorer-muted: #616161;
+  --explorer-border: #e0e0e0;
+  --explorer-accent: #3f51b5;
+  --explorer-danger: #c62828;
+  --explorer-selected: #e8eaf6;
+  --explorer-hover: #f5f5f5;
   display: flex;
   flex: 1 0 0;
   min-height: 32rem;
   flex-direction: column;
-  background: #f5f7fc;
-  color: #20283e;
-  padding: 0 clamp(8px, 1.66vw, 24px) 16px;
+  background: #fafafa;
+  color: var(--explorer-text);
 }
 
-header,
-.clipboard {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
+:host-context(.dark-theme) {
+  --explorer-surface: #424242;
+  --explorer-text: #fff;
+  --explorer-muted: #ddd;
+  --explorer-border: #616161;
+  --explorer-accent: #c5cae9;
+  --explorer-danger: #ff8a80;
+  --explorer-selected: #39436c;
+  --explorer-hover: #505050;
+  --explorer-folder: #bdbdbd;
+  --explorer-file: #90caf9;
+  --explorer-image: #ff8a80;
+  --explorer-pdf: #ff8a80;
+  --explorer-spreadsheet: #69d6a0;
+  color-scheme: dark;
+  background: #303030;
 }
 
-header {
-  justify-content: space-between;
-  min-height: 72px;
-}
-
-h2 {
-  margin: 0;
-  font-size: clamp(20px, 2vw, 26px);
-  font-weight: 600;
-}
-
-.clipboard {
-  background: #e7ecff;
-  color: #3549a8;
-  padding-inline: 14px 4px;
-  border-radius: 24px;
-  font-size: 14px;
-  mat-icon,
-  button {
-    flex-shrink: 0;
-  }
-  span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+[role="alert"] {
+  padding: 8px 16px 0;
 }
 
 .panels {
@@ -52,26 +45,13 @@ h2 {
   grid-auto-flow: column;
   grid-auto-columns: minmax(min(100%, 22rem), 1fr);
   gap: 16px;
+  padding: 16px;
   overflow-x: auto;
 }
 
-:host-context(.dark-theme) {
-  background: #202126;
-  color: #eef1ff;
-  .clipboard {
-    background: #323c61;
-    color: #dce3ff;
-  }
-}
 @media (max-width: 520px) {
-  header {
-    min-height: 56px;
-  }
-  .clipboard {
-    gap: 4px;
-    padding-inline: 8px 0;
-  }
-  .clipboard mat-icon {
-    display: none;
+  .panels {
+    padding: 8px;
+    gap: 8px;
   }
 }
