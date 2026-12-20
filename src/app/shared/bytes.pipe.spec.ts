@@ -1,8 +1,8 @@
-import { BytesPipe } from './bytes.pipe';
+import { BytesPipeStandalone } from './bytes.pipe';
 
 describe('BytesPipe', () => {
   it('create an instance', () => {
-    const pipe = new BytesPipe();
+    const pipe = new BytesPipeStandalone();
     expect(pipe).toBeTruthy();
   });
 });

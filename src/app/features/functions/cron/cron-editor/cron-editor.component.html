@@ -21,7 +21,7 @@
 
   <mat-form-field>
     <mat-label i18n>Operation</mat-label>
-    <mat-select formControlName="type">
+    <mat-select [formControl]="cronForm.controls.operation">
       <mat-option value="sync" i18n>
         Sync (Delete items that is not present at source)
       </mat-option>

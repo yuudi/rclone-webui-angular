@@ -22,8 +22,8 @@
         <tbody>
           @if (usage.used) {
             <tr>
-              <td class="backend-info__field" i18n="Already Used Space">
-                Used
+              <td class="backend-info__field">
+                <ng-container i18n="Already Used Space">Used</ng-container>
               </td>
               <td class="backend-info__value">{{ usage.used | bytes }}</td>
             </tr>
@@ -52,8 +52,8 @@
           }
           @if (usage.objects) {
             <tr>
-              <td class="backend-info__field" i18n="Count of Objects">
-                Objects
+              <td class="backend-info__field">
+                <ng-container i18n="Count of Objects">Objects</ng-container>
               </td>
               <td class="backend-info__value">{{ usage.objects }}</td>
             </tr>

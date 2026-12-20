@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { CronService } from './cron.service';
 
 import { CronComponent } from './cron.component';
 
@@ -9,6 +10,12 @@ describe('CronComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [CronComponent],
+      providers: [
+        {
+          provide: CronService,
+          useValue: { getSchedular: () => ({ getTasks: async () => [] }) },
+        },
+      ],
     });
     fixture = TestBed.createComponent(CronComponent);
     component = fixture.componentInstance;

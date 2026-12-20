@@ -11,6 +11,8 @@ describe('BackendInfoComponent', () => {
       imports: [BackendInfoComponent],
     });
     fixture = TestBed.createComponent(BackendInfoComponent);
+    fixture.componentRef.setInput('backendName', 'local');
+    fixture.componentRef.setInput('backend', { type: 'local' });
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

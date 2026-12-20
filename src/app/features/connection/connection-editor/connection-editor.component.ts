@@ -110,7 +110,7 @@ export class ConnectionEditorComponent implements OnInit, OnChanges {
       let url;
       try {
         url = new URL(control.value);
-      } catch (e) {
+      } catch {
         return { pattern: true };
       }
       if (url.protocol === 'https:') {

@@ -121,8 +121,8 @@
     @for (language of languages; track language) {
       <button mat-menu-item (click)="activateLanguage(language.code)">
         {{ language.display }}
-        <!-- eslint-disable-next-line @angular-eslint/template/i18n -->
         @if (language.isAI) {
+          <!-- eslint-disable-next-line @angular-eslint/template/i18n -->
           <span> (🤖AI) </span>
         }
       </button>

@@ -50,6 +50,8 @@ import { EasyCronComponent } from './easy-cron/easy-cron.component';
   ],
 })
 export class CronEditorComponent implements OnInit, OnDestroy {
+  private readonly subscriptionGroup = new Subscription();
+
   cronForm = this.fb.nonNullable.group({
     advancedCron: [false],
     expression: ['', [Validators.required], [this.cronExpressionValidator()]],
@@ -69,8 +71,6 @@ export class CronEditorComponent implements OnInit, OnDestroy {
       this.patchTaskToForm(this.task);
     }
   }
-
-  subscriptionGroup = new Subscription();
 
   ngOnDestroy(): void {
     this.subscriptionGroup.unsubscribe();

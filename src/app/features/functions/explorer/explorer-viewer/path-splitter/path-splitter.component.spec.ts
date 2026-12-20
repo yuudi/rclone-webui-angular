@@ -11,6 +11,8 @@ describe('PathSplitterComponent', () => {
       imports: [PathSplitterComponent],
     });
     fixture = TestBed.createComponent(PathSplitterComponent);
+    fixture.componentRef.setInput('backend', '');
+    fixture.componentRef.setInput('path', '');
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
