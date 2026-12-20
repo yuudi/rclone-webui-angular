@@ -35,27 +35,24 @@ export interface ConnectionWithAuthentication extends Connection {
 export class ConnectionService {
   private activeConnection =
     new BehaviorSubject<ConnectionWithAuthentication | null>(null);
+  private readonly localConnection: ConnectionWithAuthentication = {
+    id: 'self',
+    displayName: 'This PC',
+    remoteAddress: window.location.origin,
+    isSameOrigin: true,
+    authentication: NoAuthentication,
+  };
   private connectionsStorage: ObservableAwaitableStorageItem<Connection[]>;
 
   constructor(private appStorageService: AppStorageService) {
     this.connectionsStorage = this.appStorageService.getObservableItem(
       'connections',
-      () => {
-        if (environment.connectSelf) {
-          return [
-            {
-              id: 'self',
-              displayName: 'This PC',
-              remoteAddress: window.location.origin,
-              isSameOrigin: true,
-              authentication: NoAuthentication,
-            },
-          ];
-        } else {
-          return [];
-        }
-      },
+      () => (environment.connectSelf ? [{ ...this.localConnection }] : []),
     );
+  }
+
+  activateLocalConnection(): void {
+    this.activeConnection.next({ ...this.localConnection });
   }
 
   async saveConnection(

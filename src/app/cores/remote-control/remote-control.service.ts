@@ -81,6 +81,22 @@ export class RemoteControlService {
     a.remove();
   }
 
+  hasLocalRclone(authorization?: string): Promise<boolean> {
+    return lastValueFrom(
+      this.http
+        .post<{ version?: string }>('/core/version', undefined, {
+          headers: authorization
+            ? { Authorization: `Basic ${authorization}` }
+            : undefined,
+          timeout: 3000,
+        })
+        .pipe(
+          map((result) => typeof result?.version === 'string'),
+          catchError(() => of(false)),
+        ),
+    );
+  }
+
   testConnection(
     connection?: {
       remoteAddress: string;

@@ -249,7 +249,8 @@
           "options": {
             "tsConfig": "tsconfig.spec.json",
             "buildTarget": "rclone-webui-angular:build:development,no-localize",
-            "providersFile": "src/test-providers.ts"
+            "providersFile": "src/test-providers.ts",
+            "runnerConfig": "vitest.config.mts"
           }
         },
         "lint": {

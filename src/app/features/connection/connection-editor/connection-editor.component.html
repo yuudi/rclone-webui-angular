@@ -1,4 +1,8 @@
-<form [formGroup]="connectionForm" class="connection__container">
+<form
+  [formGroup]="connectionForm"
+  (ngSubmit)="connectButtonClicked()"
+  class="connection__container"
+>
   <mat-form-field class="connection__field">
     <mat-label i18n>Display Name</mat-label>
     <input matInput formControlName="displayName" />
@@ -40,6 +44,7 @@
   }
   <button
     mat-raised-button
+    type="button"
     (click)="testConnectionClicked()"
     i18n
     class="connection__button"
@@ -48,7 +53,7 @@
   </button>
   <button
     mat-raised-button
-    (click)="connectButtonClicked()"
+    type="submit"
     color="primary"
     i18n
     class="connection__button"

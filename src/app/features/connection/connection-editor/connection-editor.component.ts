@@ -131,6 +131,10 @@ export class ConnectionEditorComponent implements OnInit, OnChanges {
   }
 
   async testConnectionClicked() {
+    if (!this.validateConnectionFields()) {
+      return;
+    }
+
     const result = await this.testConnection();
     if (result) {
       this.snackBar.open($localize`Connection successful`, 'OK', {
@@ -160,6 +164,12 @@ export class ConnectionEditorComponent implements OnInit, OnChanges {
   }
 
   async connectButtonClicked() {
+    const { displayName } = this.connectionForm.controls;
+    displayName.markAsTouched();
+    if (!this.validateConnectionFields() || !displayName.valid) {
+      return;
+    }
+
     const connectResult = await this.testConnection();
     if (!connectResult) {
       this.snackBar.open($localize`Connection failed`, 'OK', {
@@ -183,6 +193,16 @@ export class ConnectionEditorComponent implements OnInit, OnChanges {
         },
       );
     }
+  }
+
+  private validateConnectionFields(): boolean {
+    const { remoteAddress, notProtected, username, password } =
+      this.connectionForm.controls;
+    const fields = notProtected.value
+      ? [remoteAddress]
+      : [remoteAddress, username, password];
+    fields.forEach((field) => field.markAsTouched());
+    return fields.every((field) => field.valid);
   }
 
   async addConnectionAndActivate() {

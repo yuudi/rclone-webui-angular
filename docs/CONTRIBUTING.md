@@ -30,8 +30,10 @@ For new feature or big changes, please open an [issue](https://github.com/yuudi/
 1.  start project
 
     ```sh
-    npm start # it will start rclone and angular at same time, API calling will be properly proxied to backed
+    npm start # Starts Angular and the local rclone RC server
     ```
+
+    Open http://localhost:4200. The UI opens the dashboard directly when the local rclone server is reachable.
 
 ## Translation
 
