@@ -1,157 +1,94 @@
-import {
+﻿import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  OnChanges,
-  OnInit,
-  Output,
-  ViewChild,
+  computed,
+  inject,
+  input,
 } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { MatIcon } from '@angular/material/icon';
+import {
+  MatMenu,
+  MatMenuContent,
+  MatMenuItem,
+  MatMenuTrigger,
+} from '@angular/material/menu';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTooltip } from '@angular/material/tooltip';
 import { lastValueFrom } from 'rxjs';
 
-import { MatDialog } from '@angular/material/dialog';
-import {
-  MatDivider,
-  MatListItemIcon,
-  MatListItemLine,
-  MatListItemTitle,
-  MatListOption,
-  MatSelectionList,
-} from '@angular/material/list';
-import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
-import { MatSnackBar } from '@angular/material/snack-bar';
-
-import { DatePipe, NgClass, NgStyle } from '@angular/common';
-import { MatIcon } from '@angular/material/icon';
-import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { RemoteControlService } from 'src/app/cores/remote-control/remote-control.service';
 import { environment } from 'src/environments/environment';
 import { BytesPipeStandalone } from '../../../../shared/bytes.pipe';
-import { FsInfo } from '../../backend/backend.model';
+import { ExplorerClipboardService } from '../explorer-clipboard.service';
+import { ExplorerTabStore } from '../explorer-tab.store';
 import {
   AppClipboard,
-  DirItem,
   DirectoryItem,
-  ExplorerView,
-  FileItem,
+  ExplorerLocation,
+  joinExplorerPath,
 } from '../explorer.model';
 import { ExplorerService } from '../explorer.service';
 import { CopyDialogComponent } from './copy-dialog/copy-dialog.component';
 import { DeleteConfirmDialogComponent } from './delete-confirm-dialog/delete-confirm-dialog.component';
-import { FileIconPipe } from './file-icon.pipe';
+import { ExplorerFileListComponent } from './file-list/file-list.component';
 import { PathSplitterComponent } from './path-splitter/path-splitter.component';
 import { RenameDialogComponent } from './rename-dialog/rename-dialog.component';
 
-const Loading = undefined;
-type Loading = undefined;
-
 @Component({
-  selector: 'app-explorer-viewer[backend][path]',
+  selector: 'app-explorer-viewer',
   templateUrl: './explorer-viewer.component.html',
-  styleUrls: ['./explorer-viewer.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: './explorer-viewer.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     PathSplitterComponent,
-    MatProgressSpinner,
-    MatSelectionList,
-    MatListOption,
-    NgClass,
+    ExplorerFileListComponent,
     MatIcon,
-    MatListItemIcon,
-    MatListItemTitle,
-    MatListItemLine,
-    MatDivider,
-    MatMenuTrigger,
-    NgStyle,
     MatMenu,
+    MatMenuContent,
     MatMenuItem,
-    DatePipe,
+    MatMenuTrigger,
+    MatTooltip,
     BytesPipeStandalone,
-    FileIconPipe,
   ],
 })
-export class ExplorerViewerComponent implements OnInit, OnChanges {
-  @Input() backend!: string;
-  @Input() path!: string;
-  @Input() info: FsInfo | null = null;
-  @Output() backendChange = new EventEmitter<string>();
-  @Output() pathChange = new EventEmitter<string>();
-  @Output() clipboardAdded = new EventEmitter<AppClipboard>();
-  @Input() actions!: ExplorerView['actions'];
-  @ViewChild('selectionList') selectionList!: MatSelectionList;
-  @ViewChild(MatMenuTrigger) contextMenu!: MatMenuTrigger;
+export class ExplorerViewerComponent {
+  readonly store = input.required<ExplorerTabStore>();
 
-  children: DirectoryItem[] | Loading = Loading;
+  protected readonly clipboard = inject(ExplorerClipboardService);
+  private readonly snackBar = inject(MatSnackBar);
+  private readonly dialog = inject(MatDialog);
+  private readonly rc = inject(RemoteControlService);
+  private readonly explorerService = inject(ExplorerService);
 
-  multiSelectMode = false;
-  contextMenuItem?: DirectoryItem;
-  contextMenuPosition = { x: '0px', y: '0px' };
+  protected readonly canDownload = environment.explorerCanDownload;
+  protected readonly directoryReady = computed(() =>
+    this.store().directory.hasValue(),
+  );
+  protected readonly features = computed(() => {
+    const info = this.store().info;
+    return info.hasValue() ? info.value().Features : undefined;
+  });
+  protected readonly itemCount = computed(() => {
+    const directory = this.store().directory;
+    return directory.hasValue() ? directory.value().length : 0;
+  });
+  protected readonly selectedCount = computed(
+    () => this.store().selectedItems().length,
+  );
+  protected readonly selectedSize = computed(() =>
+    this.store()
+      .selectedItems()
+      .reduce(
+        (total, item) => total + (item.IsDir ? 0 : Math.max(0, item.Size)),
+        0,
+      ),
+  );
 
-  canDownload = environment.explorerCanDownload;
-
-  constructor(
-    private snackBar: MatSnackBar,
-    private dialog: MatDialog,
-    private rc: RemoteControlService,
-    private explorerService: ExplorerService,
-  ) {}
-
-  ngOnInit(): void {
-    this.actions.refresh = () => void this.fetchChildren();
-    this.actions.getPath = () => this.path;
-    this.actions.getChildren = () => this.children;
-    this.actions.addChild = (name, isFolder) => {
-      this.children?.push({
-        Name: name,
-        Path: this.path + '/' + name,
-        IsDir: isFolder,
-        Size: -1,
-        MimeType: 'inode/directory',
-        ModTime: new Date(),
-      });
-    };
-
-    this.fetchChildren();
-  }
-
-  ngOnChanges() {
-    this.fetchChildren();
-  }
-
-  async fetchChildren() {
-    this.children = Loading;
-    this.multiSelectMode = false;
-    const taskPath = this.path;
-
-    try {
-      const children = await this.explorerService.listChildren(
-        this.backend,
-        this.path,
-      );
-      if (taskPath !== this.path) {
-        // path changed
-        return;
-      }
-      this.children = children;
-    } catch (err) {
-      this.snackBar.open((err as Error).message, $localize`OK`);
-      this.children = [];
-      throw err;
-    }
-  }
-
-  selectionChanged() {
-    const selected = this.selectionList.selectedOptions.selected;
-
-    if (selected.length === 0) {
-      this.multiSelectMode = false;
-    }
-  }
-
-  itemOpened(item: FileItem | DirItem) {
+  protected itemOpened(item: DirectoryItem): void {
+    const store = this.store();
     if (item.IsDir) {
-      this.openFolder(item);
+      store.navigate({ backend: store.backend(), path: item.Path });
     } else {
       this.snackBar.open(
         $localize`Opening File is not implemented yet.`,
@@ -160,161 +97,204 @@ export class ExplorerViewerComponent implements OnInit, OnChanges {
     }
   }
 
-  openFolder(item: DirItem) {
-    this.path = item.Path;
-    this.pathChange.emit(this.path);
-  }
-
-  itemRightClicked(item: DirectoryItem, event: MouseEvent) {
-    event.preventDefault();
-    this.contextMenuItem = item;
-    this.contextMenuPosition.x = event.clientX + 'px';
-    this.contextMenuPosition.y = event.clientY + 'px';
-    this.contextMenu.openMenu();
-  }
-
-  multiSelectClicked() {
-    const item = this.contextMenuItem;
-    if (!item) {
-      throw new Error('No context menu item when copy clicked.');
-    }
-    this.multiSelectMode = true;
-  }
-
-  private getSelectedItems(): DirectoryItem[] {
-    if (this.multiSelectMode) {
-      return this.selectionList.selectedOptions.selected.map((i) => i.value);
-    } else {
-      const item = this.contextMenuItem;
-      if (!item) {
-        return [];
-      }
-      return [item];
-    }
-  }
-
-  copyClicked() {
-    const items = this.getSelectedItems();
-    if (items.length === 0) {
-      throw new Error('No context menu item when copy clicked.');
-    }
-    this.clipboardAdded.emit({
-      type: 'copy',
-      backend: this.backend,
-      items,
-    });
-    this.snackBar.open(
-      $localize`Item Added to Clipboard, now go to destination and paste`,
-      $localize`OK`,
-    );
-  }
-
-  moveClicked() {
-    const items = this.getSelectedItems();
-    if (items.length === 0) {
-      throw new Error('No context menu item when move clicked.');
-    }
-    this.clipboardAdded.emit({
-      type: 'move',
-      backend: this.backend,
-      items,
-    });
-    this.snackBar.open(
-      $localize`Item Added to Clipboard, now go to destination and paste`,
-      $localize`OK`,
-    );
-  }
-
-  async renameClicked() {
-    const item = this.contextMenuItem;
-    if (!item) {
-      throw new Error('No context menu item when delete clicked.');
-    }
-    const dialog = this.dialog.open(RenameDialogComponent, {
-      data: {
-        title: $localize`Rename`,
-        name: item.Name,
-        existNames: this.children?.map((i) => i.Name) ?? [],
-      },
-    });
-    const name = await lastValueFrom(dialog.afterClosed());
-    if (!name) {
-      // canceled
+  protected copyOrMove(
+    type: AppClipboard['type'],
+    items: DirectoryItem[],
+    location = this.store().location(),
+  ): void {
+    if (!items.length) {
       return;
     }
-    this.renameConfirmed(item, name);
+    this.clipboard.set({ type, backend: location.backend, items });
+    this.snackBar.open(
+      $localize`Item Added to Clipboard, now go to destination and paste`,
+      $localize`OK`,
+    );
   }
 
-  async renameConfirmed(item: DirectoryItem, newName: string) {
+  protected async paste(): Promise<void> {
+    if (!this.clipboard.count()) {
+      return;
+    }
     try {
-      await this.explorerService.renameItem(this.backend, item, newName);
-      this.snackBar.open($localize`Renamed`);
-      item.Name = newName;
-    } catch (err) {
-      this.snackBar.open((err as Error).message, $localize`OK`);
+      await this.clipboard.paste(this.store().location());
+      this.snackBar.open(
+        $localize`Task Created Successfully`,
+        $localize`Dismiss`,
+      );
+    } catch (error) {
+      this.showError(error);
     }
   }
 
-  async deleteClicked() {
-    const items = this.getSelectedItems();
-    if (items.length === 0) {
-      throw new Error('No context menu item when delete clicked.');
+  protected async createFolder(): Promise<void> {
+    const store = this.store();
+    const location = store.location();
+    const name = await this.promptForName(store, $localize`Create Folder`, '');
+    if (name) {
+      await this.mutate(
+        store,
+        location,
+        () =>
+          this.explorerService.createEmptyFolder(
+            location.backend,
+            joinExplorerPath(location.path, name),
+          ),
+        $localize`Folder Created Successfully`,
+      );
     }
-    const result: boolean | void = await lastValueFrom(
+  }
+
+  protected chooseFile(input: HTMLInputElement): void {
+    const store = this.store();
+    const location = store.location();
+    input.value = '';
+    input.onchange = () => {
+      const file = input.files?.[0];
+      if (!file) {
+        return;
+      }
+      if (file.size > 4 * 1024 * 1024) {
+        this.snackBar.open(
+          $localize`File size too large (max 4MB)`,
+          $localize`Dismiss`,
+        );
+        return;
+      }
+      void this.mutate(
+        store,
+        location,
+        () =>
+          this.explorerService.uploadSmallFile(
+            location.backend,
+            location.path,
+            file,
+          ),
+        $localize`File Uploaded Successfully`,
+      );
+    };
+    input.click();
+  }
+
+  protected async rename(
+    item: DirectoryItem,
+    location = this.store().location(),
+  ): Promise<void> {
+    const store = this.store();
+    const name = await this.promptForName(store, $localize`Rename`, item.Name);
+    if (name) {
+      await this.mutate(
+        store,
+        location,
+        () => this.explorerService.renameItem(location.backend, item, name),
+        $localize`Renamed`,
+      );
+    }
+  }
+
+  protected async deleteItems(
+    items: DirectoryItem[],
+    location = this.store().location(),
+  ): Promise<void> {
+    const store = this.store();
+    if (!items.length) {
+      return;
+    }
+    const confirmed = await lastValueFrom(
       this.dialog
-        .open(DeleteConfirmDialogComponent, {
-          data: items,
-        })
+        .open(DeleteConfirmDialogComponent, { data: items })
         .afterClosed(),
     );
-    if (result === true) {
-      this.deleteConfirmed(items);
+    if (confirmed !== true) {
+      return;
+    }
+    const results = await Promise.allSettled(
+      items.map((item) =>
+        this.explorerService.deleteItem(location.backend, item),
+      ),
+    );
+    if (results.some((result) => result.status === 'fulfilled')) {
+      this.refreshAt(store, location);
+    }
+    const failures = results.filter((result) => result.status === 'rejected');
+    if (failures.length > 0) {
+      this.showError(
+        failures.map((result) => this.errorText(result.reason)).join('\n'),
+      );
+    } else {
+      this.snackBar.open($localize`Deleted`);
     }
   }
 
-  async deleteConfirmed(items: DirectoryItem[]) {
-    await Promise.all(items.map((i) => this.deleteItem(i)));
-    this.snackBar.open($localize`Deleted`);
-  }
-
-  private async deleteItem(item: DirectoryItem) {
+  protected async generateLink(
+    item: DirectoryItem,
+    location: ExplorerLocation,
+  ): Promise<void> {
     try {
-      await this.explorerService.deleteItem(this.backend, item);
-      const index = this.children?.findIndex((i) => i.Path === item.Path);
-      if (index === undefined || index === -1) {
-        throw new Error('Deleted item not found in children.');
-      }
-      this.children?.splice(index, 1);
-    } catch (err) {
-      this.snackBar.open((err as Error).message, $localize`OK`);
-      throw err;
-    }
-  }
-
-  async generateLinkClicked() {
-    const item = this.contextMenuItem;
-    if (!item) {
-      throw new Error('No context menu item when generate link clicked.');
-    }
-    try {
-      const link = await this.explorerService.generateLink(
-        this.backend,
+      const content = await this.explorerService.generateLink(
+        location.backend,
         item.Path,
       );
-      this.dialog.open(CopyDialogComponent, {
-        data: {
-          content: link,
-        },
-      });
-    } catch (err) {
-      this.snackBar.open((err as Error).message, $localize`OK`);
+      this.dialog.open(CopyDialogComponent, { data: { content } });
+    } catch (error) {
+      this.showError(error);
     }
   }
 
-  downloadClicked() {
-    if (!this.contextMenuItem) {
-      throw new Error('No context menu item when download file clicked.');
+  protected download(item: DirectoryItem, location: ExplorerLocation): void {
+    try {
+      this.rc.downloadFile(location.backend, item.Path);
+    } catch (error) {
+      this.showError(error);
     }
-    return this.rc.downloadFile(this.backend, this.contextMenuItem.Path);
+  }
+
+  private promptForName(store: ExplorerTabStore, title: string, name: string) {
+    const directory = store.directory;
+    const existNames = directory.hasValue()
+      ? directory.value().map((item) => item.Name)
+      : [];
+    return lastValueFrom(
+      this.dialog
+        .open<
+          RenameDialogComponent,
+          RenameDialogComponent['data'],
+          string
+        >(RenameDialogComponent, { data: { title, name, existNames } })
+        .afterClosed(),
+    );
+  }
+
+  private async mutate(
+    store: ExplorerTabStore,
+    location: ExplorerLocation,
+    operation: () => Promise<unknown>,
+    message: string,
+  ): Promise<void> {
+    try {
+      await operation();
+      this.refreshAt(store, location);
+      this.snackBar.open(message, $localize`Dismiss`);
+    } catch (error) {
+      this.showError(error);
+    }
+  }
+
+  private refreshAt(store: ExplorerTabStore, location: ExplorerLocation): void {
+    const current = store.location();
+    if (
+      current.backend === location.backend &&
+      current.path === location.path
+    ) {
+      store.refresh();
+    }
+  }
+
+  private errorText(error: unknown): string {
+    return error instanceof Error ? error.message : String(error);
+  }
+
+  private showError(error: unknown): void {
+    this.snackBar.open(this.errorText(error), $localize`Dismiss`);
   }
 }

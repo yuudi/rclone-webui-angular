@@ -1,211 +1,41 @@
-<div>
-  <div class="group-container">
-    @for (
-      group of viewsGroups;
-      track group;
-      let groupIndex = $index;
-      let last = $last
-    ) {
-      <mat-card class="group-card">
-        <mat-card-header>
-          <mat-toolbar>
-            <button
-              mat-icon-button
-              [disabled]="
-                group.tabs.length === 0 ||
-                group.tabs[group.currentTab].path === ''
-              "
-              i18n-matTooltip
-              matTooltip="Go Up"
-              (click)="goUp(group.tabs[group.currentTab])"
-            >
-              <mat-icon fontIcon="arrow_upward"></mat-icon>
-            </button>
-            <button
-              mat-icon-button
-              [disabled]="group.tabs.length === 0"
-              i18n-matTooltip
-              matTooltip="Refresh"
-              (click)="refresh(group.tabs[group.currentTab])"
-            >
-              <mat-icon fontIcon="refresh"></mat-icon>
-            </button>
-            <button
-              mat-icon-button
-              [disabled]="group.tabs.length === 0"
-              [matMenuTriggerFor]="clipboardViewMenu"
-              i18n-matTooltip
-              matTooltip="Clipboard"
-            >
-              <mat-icon
-                fontIcon="content_paste"
-                class="material-icons-outlined"
-                [matBadge]="clipboard?.items.length ?? null"
-              ></mat-icon>
-            </button>
-            <mat-menu #clipboardViewMenu>
-              <button
-                mat-menu-item
-                [disabled]="!clipboard?.items.length"
-                (click)="clipboardPaste(group.tabs[group.currentTab])"
-              >
-                <mat-icon fontIcon="content_paste"></mat-icon>
-                <span i18n>Paste Here</span>
-              </button>
-              <button
-                mat-menu-item
-                [disabled]="!clipboard?.items.length"
-                (click)="clipboardClear()"
-              >
-                <mat-icon fontIcon="content_paste_off"></mat-icon>
-                <span i18n>Discard</span>
-              </button>
-            </mat-menu>
-            @if (
-              group.currentTab >= 0 &&
-              group.currentTab < group.tabs.length &&
-              (group.tabs[group.currentTab].info | async)?.Features
-                .CanHaveEmptyDirectories
-            ) {
-              <button
-                mat-icon-button
-                [disabled]="group.tabs.length === 0"
-                (click)="createFolderClicked(group.tabs[group.currentTab])"
-                i18n-matTooltip
-                matTooltip="Create Folder"
-              >
-                <mat-icon
-                  fontIcon="create_new_folder"
-                  class="material-icons-outlined"
-                ></mat-icon>
-              </button>
-            }
-            <button
-              mat-icon-button
-              (click)="uploadFileClicked(group.tabs[group.currentTab])"
-              i18n-matTooltip
-              matTooltip="Upload File"
-            >
-              <mat-icon
-                fontIcon="upload_file"
-                class="material-icons-outlined"
-              ></mat-icon>
-            </button>
-            <div class="spacer"></div>
-            <!--
-            <button
-              mat-icon-button
-              [disabled]="viewsGroups.length > 2"
-              i18n-matTooltip
-              matTooltip="Sync"
-              >
-              <mat-icon fontIcon="sync"></mat-icon>
-            </button>
-            -->
-            <button
-              mat-icon-button
-              [matMenuTriggerFor]="addViewMenu"
-              i18n-matTooltip
-              matTooltip="New Tab"
-            >
-              <mat-icon
-                fontIcon="library_add"
-                class="material-icons-outlined"
-              ></mat-icon>
-            </button>
-            <mat-menu #addViewMenu>
-              @for (backend of backendList; track backend) {
-                <button mat-menu-item (click)="tabAdd(group, backend)">
-                  {{ backend }}
-                </button>
-              }
-              @if (localFsList.length >= 2) {
-                <button mat-menu-item [matMenuTriggerFor]="localFsMenu" i18n>
-                  Local Filesystem
-                </button>
-              } @else {
-                <button mat-menu-item (click)="tabAdd(group, '')" i18n>
-                  Local Filesystem
-                </button>
-              }
-            </mat-menu>
-            <mat-menu #localFsMenu="matMenu">
-              @for (localFs of localFsList; track localFs) {
-                <button mat-menu-item (click)="tabAdd(group, localFs)">
-                  {{ localFs }}:\
-                </button>
-              }
-            </mat-menu>
-            @if (viewsGroups.length > 1) {
-              <button
-                mat-icon-button
-                i18n-matTooltip
-                matTooltip="Close panel"
-                (click)="splitRemove(groupIndex)"
-              >
-                <mat-icon
-                  fontIcon="tab_close"
-                  class="material-symbols-outlined"
-                ></mat-icon>
-              </button>
-            }
-            @if (last) {
-              <button
-                mat-icon-button
-                i18n-matTooltip
-                matTooltip="Split panel"
-                (click)="splitAdd()"
-              >
-                <mat-icon
-                  fontIcon="splitscreen"
-                  class="icon--rotate90"
-                ></mat-icon>
-              </button>
-            }
-          </mat-toolbar>
-        </mat-card-header>
-        <mat-card-content>
-          @if (group.tabs.length === 0) {
-            <div class="new-group-hint" i18n>
-              click
-              <mat-icon
-                fontIcon="library_add"
-                class="material-icons-outlined"
-              ></mat-icon>
-              to open a backend
-            </div>
-          }
-          <mat-tab-group preserveContent [(selectedIndex)]="group.currentTab">
-            @for (view of group.tabs; track view; let tabIndex = $index) {
-              <mat-tab>
-                <ng-template mat-tab-label>
-                  @if (view.backend; as backend) {
-                    {{ backend }}
-                  } @else {
-                    <ng-container i18n> Local Filesystem </ng-container>
-                  }
-                  <button
-                    mat-icon-button
-                    i18n-matTooltip
-                    matTooltip="Close"
-                    (click)="tabRemove(group, tabIndex)"
-                  >
-                    <mat-icon fontIcon="close"></mat-icon>
-                  </button>
-                </ng-template>
-                <app-explorer-viewer
-                  [(backend)]="view.backend"
-                  [(path)]="view.path"
-                  [info]="view.info | async"
-                  [actions]="view.actions"
-                  (clipboardAdded)="clipboardAdd($event)"
-                  #explorerViewer
-                ></app-explorer-viewer>
-              </mat-tab>
-            }
-          </mat-tab-group>
-        </mat-card-content>
-      </mat-card>
-    }
+<header>
+  <h2 i18n>Explorer</h2>
+  @if (clipboard.clipboard(); as source) {
+    <div class="clipboard" role="status">
+      <mat-icon fontIcon="content_paste" />
+      <span>
+        @if (source.type === "copy") {
+          <ng-container i18n>Copy</ng-container>
+        } @else {
+          <ng-container i18n>Move</ng-container>
+        }
+        ({{ clipboard.count() }}) ·
+        @if (source.backend) {
+          {{ source.backend }}
+        } @else {
+          <ng-container i18n> Local Filesystem </ng-container>
+        }
+      </span>
+      <button mat-button (click)="clipboard.clear()" i18n>Discard</button>
+    </div>
+  }
+</header>
+@if (backends.error() || localFilesystems.error()) {
+  <div role="alert">
+    {{ backends.error()?.message || localFilesystems.error()?.message }}
+    <button mat-button (click)="backends.reload(); localFilesystems.reload()">
+      <span i18n>Refresh</span>
+    </button>
   </div>
+}
+<div class="panels">
+  @for (panel of workspace.panels(); track panel.id) {
+    <app-explorer-panel
+      [panel]="panel"
+      [backends]="backends.hasValue() ? backends.value() : []"
+      [localFsList]="
+        localFilesystems.hasValue() ? localFilesystems.value() : []
+      "
+    />
+  }
 </div>

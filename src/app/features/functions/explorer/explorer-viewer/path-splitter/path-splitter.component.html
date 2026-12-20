@@ -1,37 +1,78 @@
-@if (!editMode) {
-  <button mat-button (click)="pathClicked('')">
-    {{ backend ? backend + ":" : "/" }}
-  </button>
-  @for (part of pathParts; track part; let last = $last) {
-    <button mat-button (click)="pathClicked(part.fullPath)">
-      {{ part.name }}
+﻿@if (editingPath() === null) {
+  <nav class="breadcrumbs" aria-label="Path" i18n-aria-label #breadcrumbs>
+    <button
+      type="button"
+      [attr.aria-current]="pathParts().length === 0 ? 'location' : null"
+      (click)="navigateToPath('')"
+    >
+      {{ rootName() }}
     </button>
-    @if (!last) {
-      /
+    @for (part of pathParts(); track part.fullPath; let last = $last) {
+      <mat-icon class="chevron" fontIcon="chevron_right"></mat-icon>
+      <button
+        type="button"
+        [attr.aria-current]="last ? 'location' : null"
+        [title]="part.name"
+        (click)="navigateToPath(part.fullPath)"
+      >
+        {{ part.name }}
+      </button>
     }
-  }
-  <button mat-icon-button (click)="pathCopy(path)">
+  </nav>
+  <button
+    type="button"
+    class="action copy-path"
+    aria-label="Copy path"
+    i18n-aria-label
+    matTooltip="Copy path"
+    i18n-matTooltip
+    [cdkCopyToClipboard]="fullPath()"
+    (cdkCopyToClipboardCopied)="pathCopied($event)"
+  >
     <mat-icon fontIcon="content_copy"></mat-icon>
   </button>
-  <button mat-icon-button (click)="pathEditClicked()">
+  <button
+    type="button"
+    class="action"
+    aria-label="Edit path"
+    i18n-aria-label
+    matTooltip="Edit path"
+    i18n-matTooltip
+    (click)="startEdit()"
+  >
     <mat-icon fontIcon="edit"></mat-icon>
   </button>
-}
-@if (editMode) {
-  <mat-form-field class="path-edit-field">
-    <mat-label i18n>Path</mat-label>
+} @else {
+  <form (submit)="saveEdit($event)" (keydown.escape)="cancelEdit()">
     <input
-      matInput
-      [(ngModel)]="editingPath"
-      (keyup.enter)="pathEditSave()"
-      (blur)="pathEditCancel()"
       #pathInput
+      type="text"
+      aria-label="Path"
+      i18n-aria-label
+      [value]="editingPath()"
+      (input)="editingPath.set(pathInput.value)"
+      spellcheck="false"
     />
-  </mat-form-field>
-  <button mat-icon-button (mousedown)="pathEditSave()">
-    <mat-icon fontIcon="check"></mat-icon>
-  </button>
-  <button mat-icon-button (click)="pathEditCancel()">
-    <mat-icon fontIcon="edit_off"></mat-icon>
-  </button>
+    <button
+      type="submit"
+      class="action"
+      aria-label="Save path"
+      i18n-aria-label
+      matTooltip="Save path"
+      i18n-matTooltip
+    >
+      <mat-icon fontIcon="check"></mat-icon>
+    </button>
+    <button
+      type="button"
+      class="action"
+      aria-label="Cancel"
+      i18n-aria-label
+      matTooltip="Cancel"
+      i18n-matTooltip
+      (click)="cancelEdit()"
+    >
+      <mat-icon fontIcon="close"></mat-icon>
+    </button>
+  </form>
 }

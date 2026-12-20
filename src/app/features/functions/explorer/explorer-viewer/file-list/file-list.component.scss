@@ -1,0 +1,267 @@
+﻿:host {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  container-type: inline-size;
+}
+
+.scroll-area {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  text-align: start;
+}
+
+thead,
+.grid-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--explorer-subtle);
+}
+
+th,
+td,
+.grid-heading {
+  border-bottom: 1px solid var(--explorer-border);
+  padding: 0;
+}
+
+th {
+  height: 2.375rem;
+  text-align: start;
+  font-weight: 600;
+}
+
+td {
+  height: 3.3125rem;
+}
+
+.check-cell {
+  width: 3.5rem;
+  text-align: center;
+}
+
+.size-cell {
+  width: 17%;
+}
+
+.date-cell {
+  width: 21%;
+}
+
+td.size-cell,
+td.date-cell,
+th {
+  font-size: 0.8125rem;
+}
+
+td.date-cell {
+  overflow-wrap: anywhere;
+}
+
+.menu-cell {
+  width: 3.25rem;
+  text-align: center;
+}
+
+input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  vertical-align: middle;
+  accent-color: var(--explorer-accent);
+  cursor: pointer;
+}
+
+button {
+  border: 0;
+  border-radius: 0.25rem;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--explorer-accent);
+  outline-offset: -2px;
+}
+
+.sort-button,
+.item-name {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 2rem;
+  text-align: start;
+}
+
+.item-name {
+  color: var(--explorer-text);
+  font-size: 0.9375rem;
+}
+
+.item-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-name:hover span {
+  text-decoration: underline;
+}
+
+.sort-button mat-icon,
+.menu-button mat-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  font-size: 1.125rem;
+}
+
+.menu-button {
+  display: inline-grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+}
+
+.menu-button:hover,
+.sort-button:hover {
+  background: var(--explorer-hover);
+}
+
+.file-icon {
+  flex: none;
+  color: var(--explorer-file, #417bd9);
+}
+
+.file-icon[data-icon="folder"] {
+  color: var(--explorer-folder, #efa942);
+}
+
+.file-icon[data-icon="image"] {
+  color: var(--explorer-image, #815bd9);
+}
+
+.file-icon[data-icon="picture_as_pdf"] {
+  color: var(--explorer-pdf, #db555c);
+}
+
+.file-icon[data-icon="table_chart"] {
+  color: var(--explorer-spreadsheet, #249a7c);
+}
+
+tbody tr:hover,
+.file-grid li:hover {
+  background: var(--explorer-hover);
+}
+
+tr.selected,
+.file-grid li.selected {
+  background: var(--explorer-selected);
+}
+
+.selected .item-name {
+  color: var(--explorer-accent);
+  font-weight: 600;
+}
+
+.grid-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.1875rem 1.25rem;
+  font-size: 0.8125rem;
+}
+
+.file-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(8rem, 100%), 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.75rem;
+  list-style: none;
+}
+
+.file-grid li {
+  min-width: 0;
+  border: 1px solid var(--explorer-border);
+  border-radius: 0.5rem;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 0.5625rem 0.125rem;
+}
+
+.file-grid .item-name {
+  flex-direction: column;
+  width: 100%;
+  padding: 0 0.5rem 0.75rem;
+  gap: 0.5rem;
+}
+
+.file-grid .item-name span {
+  max-width: 100%;
+}
+
+.file-grid .file-icon {
+  width: 2rem;
+  height: 2rem;
+  font-size: 2rem;
+}
+
+.status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  color: var(--explorer-danger);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@container (max-width: 27rem) {
+  .size-cell {
+    display: none;
+  }
+}
+
+@container (max-width: 21rem) {
+  .date-cell {
+    display: none;
+  }
+
+  .check-cell,
+  .menu-cell {
+    width: 2.5rem;
+  }
+}

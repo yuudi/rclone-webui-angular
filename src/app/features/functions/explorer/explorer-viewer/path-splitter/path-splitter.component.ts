@@ -1,134 +1,106 @@
+﻿import { CdkCopyToClipboard } from '@angular/cdk/clipboard';
 import {
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
+  computed,
   ElementRef,
-  EventEmitter,
-  Input,
-  OnChanges,
-  OnInit,
-  Output,
-  ViewChild,
+  inject,
+  input,
+  output,
+  signal,
+  viewChild,
 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { MatButton, MatIconButton } from '@angular/material/button';
-import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
-import { MatInput } from '@angular/material/input';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatTooltip } from '@angular/material/tooltip';
+import {
+  ExplorerLocation,
+  formatExplorerLocation,
+  parseExplorerLocation,
+} from '../../explorer.model';
 
 @Component({
-  selector: 'app-path-splitter[backend][path]',
+  selector: 'app-path-splitter',
   templateUrl: './path-splitter.component.html',
-  styleUrls: ['./path-splitter.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [
-    MatButton,
-    MatIconButton,
-    MatIcon,
-    MatFormField,
-    MatLabel,
-    MatInput,
-    FormsModule,
-  ],
+  styleUrl: './path-splitter.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [CdkCopyToClipboard, MatIcon, MatTooltip],
 })
-export class PathSplitterComponent implements OnInit, OnChanges {
-  @Input() backend!: string;
-  @Input() path!: string;
-  @Output() backendChange = new EventEmitter<string>();
-  @Output() pathChange = new EventEmitter<string>();
-  editMode = false;
-  editingPath = '';
+export class PathSplitterComponent {
+  readonly location = input.required<ExplorerLocation>();
+  readonly locationChange = output<ExplorerLocation>();
 
-  @ViewChild('pathInput') pathInput: ElementRef<MatInput> | undefined;
-
-  constructor(private snackBar: MatSnackBar) {}
-
-  pathParts: {
-    name: string;
-    fullPath: string;
-  }[] = [];
-
-  ngOnInit() {
-    this.updatePath();
-  }
-
-  ngOnChanges() {
-    this.updatePath();
-  }
-
-  updatePath() {
-    this.pathParts = [];
-    if (this.path === '') {
-      return;
+  protected readonly editingPath = signal<string | null>(null);
+  protected readonly fullPath = computed(() =>
+    formatExplorerLocation(this.location()),
+  );
+  protected readonly rootName = computed(() => {
+    const { backend } = this.location();
+    return backend ? backend + ':' : '/';
+  });
+  protected readonly pathParts = computed(() => {
+    const parts: { name: string; fullPath: string }[] = [];
+    let fullPath = '';
+    for (const name of this.location().path.split('/')) {
+      if (name) {
+        fullPath = fullPath ? fullPath + '/' + name : name;
+        parts.push({ name, fullPath });
+      }
     }
-    const paths = this.path.split('/');
-    const fullPathList = [];
-    for (const path of paths) {
-      fullPathList.push(path);
-      this.pathParts.push({
-        name: path,
-        fullPath: fullPathList.join('/'),
+    return parts;
+  });
+
+  private readonly pathInput =
+    viewChild<ElementRef<HTMLInputElement>>('pathInput');
+  private readonly breadcrumbs =
+    viewChild<ElementRef<HTMLElement>>('breadcrumbs');
+  private readonly snackBar = inject(MatSnackBar);
+
+  constructor() {
+    afterRenderEffect(() => {
+      this.pathInput()?.nativeElement.focus();
+    });
+    afterRenderEffect(() => {
+      this.pathParts();
+      const breadcrumbs = this.breadcrumbs()?.nativeElement;
+      breadcrumbs?.lastElementChild?.scrollIntoView?.({
+        block: 'nearest',
+        inline: 'end',
       });
-    }
-  }
-
-  pathClicked(fullPath: string) {
-    this.pathChange.emit(fullPath);
-  }
-
-  pathCopy(fullPath: string) {
-    navigator.clipboard.writeText('/' + fullPath);
-    this.snackBar.open($localize`Path copied to clipboard`, undefined, {
-      duration: 3000,
     });
   }
 
-  pathEditClicked() {
-    const backendIdentifier = this.backend ? this.backend + ':' : '/';
-    this.editingPath = backendIdentifier + this.path;
-    this.editMode = true;
-    // focus the input after DOM rendered
-    setTimeout(() => this.pathInput?.nativeElement.focus());
+  protected navigateToPath(path: string): void {
+    this.locationChange.emit({ backend: this.location().backend, path });
   }
 
-  pathEditCancel() {
-    this.editMode = false;
+  protected pathCopied(copied: boolean): void {
+    this.snackBar.open(
+      copied
+        ? $localize`Path copied to clipboard`
+        : $localize`Could not copy path`,
+      undefined,
+      { duration: 3000 },
+    );
   }
 
-  pathEditSave() {
-    let newPath = this.editingPath.trim();
-    // remove leading slash if present
-    if (newPath.startsWith('/')) {
-      newPath = newPath.substring(1);
-      this.pathChange.emit(newPath);
-      this.editMode = false;
-      return;
-    }
-    // find the first slash or colons
-    const firstSlashIndex = newPath.indexOf('/');
-    const firstColonIndex = newPath.indexOf(':');
-    if (firstSlashIndex === -1 && firstColonIndex === -1) {
-      // no slash or colon found, treat as a relative path
-      this.pathChange.emit(newPath);
-      this.editMode = false;
-      return;
-    }
-    // if a colon is found before the first slash, treat as a backend change
-    if (
-      firstColonIndex !== -1 &&
-      (firstSlashIndex === -1 || firstColonIndex < firstSlashIndex)
-    ) {
-      const backend = newPath.substring(0, firstColonIndex);
-      this.backendChange.emit(backend);
-      const innerPath = newPath.substring(firstColonIndex + 1);
-      this.pathChange.emit(innerPath);
-      this.editMode = false;
-      return;
-    } else {
-      // otherwise, treat as a path change
-      this.pathChange.emit(newPath);
-      this.editMode = false;
-      return;
+  protected startEdit(): void {
+    this.editingPath.set(this.fullPath());
+  }
+
+  protected cancelEdit(): void {
+    this.editingPath.set(null);
+  }
+
+  protected saveEdit(event: Event): void {
+    event.preventDefault();
+    const value = this.editingPath();
+    if (value !== null) {
+      this.locationChange.emit(
+        parseExplorerLocation(value.trim(), this.location().backend),
+      );
+      this.cancelEdit();
     }
   }
 }

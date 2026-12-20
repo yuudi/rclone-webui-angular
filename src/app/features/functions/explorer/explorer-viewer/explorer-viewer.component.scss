@@ -1,10 +1,186 @@
-.explorer-view__container {
-  height: 65vh;
-  overflow-y: scroll;
+﻿:host {
+  --explorer-text: #20283d;
+  --explorer-muted: #56647e;
+  --explorer-surface: #fff;
+  --explorer-subtle: #f6f7fa;
+  --explorer-path: #f1f3f9;
+  --explorer-border: #dbe1ef;
+  --explorer-hover: #eef1fa;
+  --explorer-selected: #e8ebfc;
+  --explorer-active-toolbar: #eff1fe;
+  --explorer-accent: #3e4bb4;
+  --explorer-danger: #bf3149;
+  --explorer-paste: #3e4bb4;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  container-type: inline-size;
+  background: var(--explorer-surface);
+  color: var(--explorer-muted);
+  font-size: 0.875rem;
 }
 
-.explorer-view__list-option--hide-checkbox {
-  ::ng-deep .mdc-list-item__end {
+:host-context(.dark-theme) {
+  --explorer-text: #e7eaf5;
+  --explorer-muted: #bec8dd;
+  --explorer-surface: #252938;
+  --explorer-subtle: #292d3c;
+  --explorer-path: #303647;
+  --explorer-border: #3d465c;
+  --explorer-hover: #353d51;
+  --explorer-selected: #383f64;
+  --explorer-active-toolbar: #2e3553;
+  --explorer-accent: #b9c1ff;
+  --explorer-danger: #ff9aa5;
+  --explorer-folder: #ffc466;
+  --explorer-file: #8cb6ff;
+  --explorer-image: #b89aff;
+}
+
+.navigation,
+.toolbar,
+footer {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.375rem;
+  padding-inline: 1rem;
+}
+
+.navigation {
+  min-height: 3.75rem;
+}
+
+.toolbar {
+  min-height: 3.25rem;
+  border-bottom: 1px solid var(--explorer-border);
+}
+
+.toolbar.has-selection {
+  gap: 0.625rem;
+  color: var(--explorer-accent);
+  background: var(--explorer-active-toolbar);
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 2.125rem;
+  padding-inline: 0.5rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  white-space: nowrap;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled),
+button:focus-visible {
+  background: var(--explorer-hover);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--explorer-accent);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+mat-icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  font-size: 1.25rem;
+}
+
+.icon-button {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  min-height: 0;
+  padding: 0;
+}
+
+.end {
+  margin-inline-start: auto;
+}
+
+.clear-selection {
+  position: relative;
+  margin-inline-end: 0.5rem;
+  font-weight: 600;
+}
+
+.clear-selection::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -0.5rem;
+  height: 1.25rem;
+  border-inline-end: 1px solid var(--explorer-border);
+}
+
+.danger {
+  color: var(--explorer-danger);
+}
+
+.paste {
+  display: flex;
+  align-items: center;
+  border-radius: 0.5rem;
+  color: #fff;
+  background: var(--explorer-paste);
+}
+
+.paste button {
+  min-height: 2.375rem;
+}
+
+.paste button:hover,
+.paste button:focus-visible {
+  background: #ffffff22;
+}
+
+footer {
+  min-height: 2.75rem;
+  border-top: 1px solid var(--explorer-border);
+  background: var(--explorer-subtle);
+  font-size: 0.8125rem;
+}
+
+footer [aria-pressed="true"] {
+  background: var(--explorer-selected);
+  color: var(--explorer-accent);
+}
+
+.summary-divider {
+  margin-inline: 0.625rem;
+}
+
+@container (max-width: 31rem) {
+  .action-label {
     display: none;
+  }
+}
+
+@container (max-width: 23rem) {
+  .navigation,
+  .toolbar,
+  .toolbar.has-selection,
+  footer {
+    gap: 0.125rem;
+    padding-inline: 0.5rem;
+  }
+
+  .summary-divider {
+    margin-inline: 0.25rem;
   }
 }

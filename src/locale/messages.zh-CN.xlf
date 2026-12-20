@@ -812,6 +812,126 @@
         <source>Split panel</source>
         <target state="translated">拆分面板</target>
       </trans-unit>
+      <trans-unit id="3193976279273491157" datatype="html">
+        <source>Actions</source>
+        <target state="translated">操作</target>
+      </trans-unit>
+      <trans-unit id="5413372320913453629" datatype="html">
+        <source>Save path</source>
+        <target state="translated">保存路径</target>
+      </trans-unit>
+      <trans-unit id="7268512804642532973" datatype="html">
+        <source>Close <x id="tabName" equiv-text="label"/></source>
+        <target state="translated">关闭 <x id="tabName" equiv-text="label"/></target>
+      </trans-unit>
+      <trans-unit id="7640416587392187464" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ selectedCount() }}"/> selected</source>
+        <target state="translated">已选 <x id="INTERPOLATION" equiv-text="{{ selectedCount() }}"/> 项</target>
+      </trans-unit>
+      <trans-unit id="7679393301604850402" datatype="html">
+        <source>List view</source>
+        <target state="translated">列表视图</target>
+      </trans-unit>
+      <trans-unit id="2906587845957718064" datatype="html">
+        <source>Local</source>
+        <target state="translated">本地</target>
+      </trans-unit>
+      <trans-unit id="220382639454511076" datatype="html">
+        <source>Item actions for <x id="INTERPOLATION" equiv-text="{{ item.Name }}"/></source>
+        <target state="translated"><x id="INTERPOLATION" equiv-text="{{ item.Name }}"/> 的操作</target>
+      </trans-unit>
+      <trans-unit id="2255875082873488097" datatype="html">
+        <source>No tabs open</source>
+        <target state="translated">尚未打开标签页</target>
+      </trans-unit>
+      <trans-unit id="103921551219467537" datatype="html">
+        <source>Clear selection</source>
+        <target state="translated">清除选择</target>
+      </trans-unit>
+      <trans-unit id="1076034653602123760" datatype="html">
+        <source>Edit path</source>
+        <target state="translated">编辑路径</target>
+      </trans-unit>
+      <trans-unit id="8142006518831123192" datatype="html">
+        <source>Deselect</source>
+        <target state="translated">取消选择</target>
+      </trans-unit>
+      <trans-unit id="5878257740360735538" datatype="html">
+        <source>Select all items</source>
+        <target state="translated">全选</target>
+      </trans-unit>
+      <trans-unit id="3797570084942068182" datatype="html">
+        <source>Select</source>
+        <target state="translated">选择</target>
+      </trans-unit>
+      <trans-unit id="8752128394257426597" datatype="html">
+        <source>Sort by name, descending</source>
+        <target state="translated">按名称降序排列</target>
+      </trans-unit>
+      <trans-unit id="4311303465889471086" datatype="html">
+        <source>Grid view</source>
+        <target state="translated">网格视图</target>
+      </trans-unit>
+      <trans-unit id="6357451566812902581" datatype="html">
+        <source>Copy path</source>
+        <target state="translated">复制路径</target>
+      </trans-unit>
+      <trans-unit id="2369742814572661392" datatype="html">
+        <source>Loading…</source>
+        <target state="translated">正在加载…</target>
+      </trans-unit>
+      <trans-unit id="1701074134171029122" datatype="html">
+        <source>Could not copy path</source>
+        <target state="translated">无法复制路径</target>
+      </trans-unit>
+      <trans-unit id="6556444319421068034" datatype="html">
+        <source>Select <x id="INTERPOLATION" equiv-text="{{ item.Name }}"/></source>
+        <target state="translated">选择 <x id="INTERPOLATION" equiv-text="{{ item.Name }}"/></target>
+      </trans-unit>
+      <trans-unit id="117068237894470695" datatype="html">
+        <source>More actions</source>
+        <target state="translated">更多操作</target>
+      </trans-unit>
+      <trans-unit id="276577335650445066" datatype="html">
+        <source>New folder</source>
+        <target state="translated">新建文件夹</target>
+      </trans-unit>
+      <trans-unit id="2772954171132983554" datatype="html">
+        <source>Sort by name, ascending</source>
+        <target state="translated">按名称升序排列</target>
+      </trans-unit>
+      <trans-unit id="6683788186159535830" datatype="html">
+        <source>Clipboard actions</source>
+        <target state="translated">剪贴板操作</target>
+      </trans-unit>
+      <trans-unit id="8008460670531865661" datatype="html">
+        <source>Explorer tabs</source>
+        <target state="translated">文件浏览器标签页</target>
+      </trans-unit>
+      <trans-unit id="8011875427159295688" datatype="html">
+        <source>Could not load this folder.</source>
+        <target state="translated">无法加载此文件夹。</target>
+      </trans-unit>
+      <trans-unit id="6932865105766151309" datatype="html">
+        <source>Upload</source>
+        <target state="translated">上传</target>
+      </trans-unit>
+      <trans-unit id="3553216189604488439" datatype="html">
+        <source>Modified</source>
+        <target state="translated">修改时间</target>
+      </trans-unit>
+      <trans-unit id="4901790529703340453" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 item} other {<x id="INTERPOLATION"/> items}}</source>
+        <target state="translated">{VAR_PLURAL, plural, =1 {1 项} other {<x id="INTERPOLATION"/> 项}}</target>
+      </trans-unit>
+      <trans-unit id="4127571452382238225" datatype="html">
+        <source>Explorer</source>
+        <target state="translated">文件浏览器</target>
+      </trans-unit>
+      <trans-unit id="45739481977493163" datatype="html">
+        <source>Size</source>
+        <target state="translated">大小</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

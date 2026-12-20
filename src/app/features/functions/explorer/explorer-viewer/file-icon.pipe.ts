@@ -1,4 +1,4 @@
-import { Pipe, PipeTransform } from '@angular/core';
+﻿import { Pipe, PipeTransform } from '@angular/core';
 import { DirectoryItem } from '../explorer.model';
 
 @Pipe({ name: 'fileIcon' })
@@ -7,10 +7,10 @@ export class FileIconPipe implements PipeTransform {
     if (value.IsDir) {
       return 'folder';
     }
-    const mimeParts = value.MimeType.split('/');
+    const mimeParts = (value.MimeType ?? '').split('/');
     switch (mimeParts[0]) {
       case 'text':
-        return 'description';
+        return mimeParts[1] === 'csv' ? 'table_chart' : 'description';
       case 'image':
         return 'image';
       case 'audio':
@@ -23,10 +23,12 @@ export class FileIconPipe implements PipeTransform {
           case 'vnd.openxmlformats-officedocument.wordprocessingml.document':
           case 'vnd.ms-powerpoint':
           case 'vnd.openxmlformats-officedocument.presentationml.presentation':
+            return 'description';
           case 'vnd.ms-excel':
           case 'vnd.openxmlformats-officedocument.spreadsheetml.sheet':
+            return 'table_chart';
           case 'pdf':
-            return 'docs';
+            return 'picture_as_pdf';
           case 'zip':
           case 'x-bzip':
           case 'x-bzip2':

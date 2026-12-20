@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
+﻿import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
 
 import { CdkCopyToClipboard } from '@angular/cdk/clipboard';
 import { CdkScrollable } from '@angular/cdk/scrolling';
@@ -18,7 +18,7 @@ import { MatInput } from '@angular/material/input';
   selector: 'app-copy-dialog',
   templateUrl: './copy-dialog.component.html',
   styleUrls: ['./copy-dialog.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     MatDialogTitle,
     CdkScrollable,

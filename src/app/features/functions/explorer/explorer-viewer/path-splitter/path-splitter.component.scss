@@ -1,8 +1,85 @@
-:host {
+﻿:host,
+form,
+.breadcrumbs {
   display: flex;
   align-items: center;
+  min-width: 0;
 }
 
-.path-edit-field {
+:host {
   flex: 1;
+  min-height: 2.5rem;
+  padding-inline: 0.375rem;
+  border-radius: 0.5rem;
+  background: var(--explorer-path, #f1f3f9);
+}
+
+form,
+.breadcrumbs,
+input {
+  flex: 1;
+}
+
+.breadcrumbs {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+button {
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: inherit;
+  white-space: nowrap;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+  background: var(--explorer-hover, #e8ebf7);
+}
+
+.breadcrumbs button {
+  min-height: 2rem;
+  padding-inline: 0.5rem;
+}
+
+[aria-current="location"] {
+  color: var(--explorer-text, #20283d);
+  font-weight: 600;
+}
+
+.action {
+  flex: none;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  padding: 0;
+}
+
+mat-icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  font-size: 1.125rem;
+}
+
+.chevron {
+  direction: ltr;
+
+  :host-context([dir="rtl"]) & {
+    transform: scaleX(-1);
+  }
+}
+
+input {
+  min-width: 0;
+  padding: 0.375rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: var(--explorer-text, #20283d);
+  font: inherit;
 }

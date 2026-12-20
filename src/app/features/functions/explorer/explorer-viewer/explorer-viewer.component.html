@@ -1,81 +1,269 @@
-<app-path-splitter
-  [path]="path"
-  (pathChange)="pathChange.emit($event)"
-  [backend]="backend"
-  (backendChange)="backendChange.emit($event)"
-></app-path-splitter>
-@if (children === undefined) {
-  <mat-spinner></mat-spinner>
-}
-@if (children?.length === 0) {
-  <div i18n>Empty</div>
-}
-<mat-selection-list class="explorer-view__container" #selectionList>
-  @for (item of children; track item) {
-    <mat-list-option
-      (click)="multiSelectMode ? selectionChanged() : itemOpened(item)"
-      (contextmenu)="listOption.selected = true; itemRightClicked(item, $event)"
-      [value]="item"
-      [ngClass]="{
-        'explorer-view__list-option--hide-checkbox': !multiSelectMode,
-      }"
-      #listOption
-    >
-      <mat-icon matListItemIcon [fontIcon]="item | fileIcon"></mat-icon>
-      <!-- TODO: icon base on MIME type -->
-      <div matListItemTitle>{{ item.Name }}</div>
-      <div matListItemLine>
-        @if (!item.IsDir) {
-          {{ item.Size | bytes }} |
-        }
-        {{ item.ModTime | date }}
-      </div>
-    </mat-list-option>
-    <mat-divider></mat-divider>
-  }
-  <div
-    [matMenuTriggerFor]="contextMenu"
-    [ngStyle]="{
-      position: 'fixed',
-      top: contextMenuPosition.y,
-      left: contextMenuPosition.x,
-    }"
-  ></div>
-</mat-selection-list>
+﻿<div class="navigation">
+  <button
+    type="button"
+    class="icon-button"
+    aria-label="Go Up"
+    i18n-aria-label
+    matTooltip="Go Up"
+    i18n-matTooltip
+    [disabled]="!store().canGoUp()"
+    (click)="store().goUp()"
+  >
+    <mat-icon fontIcon="arrow_upward"></mat-icon>
+  </button>
+  <button
+    type="button"
+    class="icon-button"
+    aria-label="Refresh"
+    i18n-aria-label
+    matTooltip="Refresh"
+    i18n-matTooltip
+    (click)="store().refresh()"
+  >
+    <mat-icon fontIcon="refresh"></mat-icon>
+  </button>
+  <app-path-splitter
+    [location]="store().location()"
+    (locationChange)="store().navigate($event)"
+  ></app-path-splitter>
+</div>
 
-<mat-menu #contextMenu="matMenu">
-  @if (!multiSelectMode) {
-    <button mat-menu-item (click)="multiSelectClicked()">
-      <mat-icon fontIcon="check_box"></mat-icon>
-      <span i18n>Multi-select</span>
+<div class="toolbar" [class.has-selection]="selectedCount() > 0">
+  @if (selectedCount() > 0) {
+    <button
+      type="button"
+      class="clear-selection"
+      (click)="store().clearSelection()"
+    >
+      <mat-icon fontIcon="close"></mat-icon>
+      <span i18n>{{ selectedCount() }} selected</span>
+    </button>
+    <button
+      type="button"
+      aria-label="Copy"
+      i18n-aria-label
+      matTooltip="Copy"
+      i18n-matTooltip
+      (click)="copyOrMove('copy', store().selectedItems())"
+    >
+      <mat-icon fontIcon="content_copy"></mat-icon>
+      <span class="action-label" i18n>Copy</span>
+    </button>
+    <button
+      type="button"
+      aria-label="Move"
+      i18n-aria-label
+      matTooltip="Move"
+      i18n-matTooltip
+      (click)="copyOrMove('move', store().selectedItems())"
+    >
+      <mat-icon fontIcon="drive_file_move"></mat-icon>
+      <span class="action-label" i18n>Move</span>
+    </button>
+    <button
+      type="button"
+      class="danger"
+      aria-label="Delete"
+      i18n-aria-label
+      matTooltip="Delete"
+      i18n-matTooltip
+      (click)="deleteItems(store().selectedItems())"
+    >
+      <mat-icon fontIcon="delete_outline"></mat-icon>
+      <span class="action-label" i18n>Delete</span>
+    </button>
+    <button
+      type="button"
+      class="icon-button end"
+      aria-label="More actions"
+      i18n-aria-label
+      [matMenuTriggerFor]="selectionMenu"
+    >
+      <mat-icon fontIcon="more_vert"></mat-icon>
+    </button>
+  } @else {
+    @if (features()?.CanHaveEmptyDirectories) {
+      <button
+        type="button"
+        aria-label="New folder"
+        i18n-aria-label
+        matTooltip="Create Folder"
+        i18n-matTooltip
+        [disabled]="!directoryReady()"
+        (click)="createFolder()"
+      >
+        <mat-icon fontIcon="create_new_folder"></mat-icon>
+        <span class="action-label" i18n>New folder</span>
+      </button>
+    }
+    <button
+      type="button"
+      aria-label="Upload File"
+      i18n-aria-label
+      matTooltip="Upload File"
+      i18n-matTooltip
+      (click)="chooseFile(fileInput)"
+    >
+      <mat-icon fontIcon="file_upload"></mat-icon>
+      <span class="action-label" i18n>Upload</span>
+    </button>
+    @if (clipboard.count()) {
+      <div class="paste end">
+        <button
+          type="button"
+          aria-label="Paste Here"
+          i18n-aria-label
+          matTooltip="Paste Here"
+          i18n-matTooltip
+          (click)="paste()"
+        >
+          <mat-icon fontIcon="content_paste"></mat-icon>
+          <span class="action-label" i18n>Paste Here</span>
+        </button>
+        <button
+          type="button"
+          class="icon-button"
+          aria-label="Clipboard actions"
+          i18n-aria-label
+          [matMenuTriggerFor]="pasteMenu"
+        >
+          <mat-icon fontIcon="expand_more"></mat-icon>
+        </button>
+      </div>
+    }
+  }
+  <input #fileInput type="file" hidden />
+</div>
+
+<app-explorer-file-list
+  [store]="store()"
+  [itemMenu]="itemMenu"
+  (itemOpen)="itemOpened($event)"
+></app-explorer-file-list>
+
+<footer>
+  <span class="summary" aria-live="polite">
+    <ng-container i18n>{itemCount(), plural,
+      =1 {1 item}
+      other {{{ itemCount() }} items}
+    }</ng-container>
+    @if (selectedCount() > 0) {
+      <span class="summary-divider" aria-hidden="true">/</span>
+      <ng-container i18n>{{ selectedCount() }} selected</ng-container>
+      @if (selectedSize() > 0) {
+        ({{ selectedSize() | bytes: 1 : 1000 }})
+      }
+    }
+  </span>
+  <button
+    type="button"
+    class="icon-button end"
+    aria-label="List view"
+    i18n-aria-label
+    matTooltip="List view"
+    i18n-matTooltip
+    [attr.aria-pressed]="store().viewMode() === 'list'"
+    (click)="store().viewMode.set('list')"
+  >
+    <mat-icon fontIcon="list"></mat-icon>
+  </button>
+  <button
+    type="button"
+    class="icon-button"
+    aria-label="Grid view"
+    i18n-aria-label
+    matTooltip="Grid view"
+    i18n-matTooltip
+    [attr.aria-pressed]="store().viewMode() === 'grid'"
+    (click)="store().viewMode.set('grid')"
+  >
+    <mat-icon fontIcon="grid_view"></mat-icon>
+  </button>
+</footer>
+
+<mat-menu #pasteMenu="matMenu">
+  <button mat-menu-item (click)="paste()">
+    <mat-icon fontIcon="content_paste"></mat-icon>
+    <span i18n>Paste Here</span>
+  </button>
+  <button mat-menu-item (click)="clipboard.clear()">
+    <mat-icon fontIcon="content_paste_off"></mat-icon>
+    <span i18n>Discard</span>
+  </button>
+</mat-menu>
+
+<mat-menu #selectionMenu="matMenu">
+  @if (selectedCount() === 1) {
+    @let item = store().selectedItems()[0];
+    <button mat-menu-item (click)="rename(item)">
+      <mat-icon fontIcon="edit"></mat-icon>
+      <span i18n>Rename</span>
+    </button>
+    @if (features()?.PublicLink) {
+      <button mat-menu-item (click)="generateLink(item, store().location())">
+        <mat-icon fontIcon="add_link"></mat-icon>
+        <span i18n>Generate Link</span>
+      </button>
+    }
+    @if (canDownload && !item.IsDir) {
+      <button mat-menu-item (click)="download(item, store().location())">
+        <mat-icon fontIcon="download"></mat-icon>
+        <span i18n>Download</span>
+      </button>
+    }
+  }
+  @if (clipboard.count()) {
+    <button mat-menu-item (click)="paste()">
+      <mat-icon fontIcon="content_paste"></mat-icon>
+      <span i18n>Paste Here</span>
     </button>
   }
-  <button mat-menu-item (click)="copyClicked()">
-    <mat-icon fontIcon="file_copy"></mat-icon>
-    <span i18n>Copy</span>
+  <button mat-menu-item (click)="store().clearSelection()">
+    <mat-icon fontIcon="deselect"></mat-icon>
+    <span i18n>Clear selection</span>
   </button>
-  <button mat-menu-item (click)="moveClicked()">
-    <mat-icon fontIcon="drive_file_move"></mat-icon>
-    <span i18n>Move</span>
-  </button>
-  <button mat-menu-item (click)="deleteClicked()">
-    <mat-icon fontIcon="delete"></mat-icon>
-    <span i18n>Delete</span>
-  </button>
-  <button mat-menu-item (click)="renameClicked()">
-    <mat-icon fontIcon="edit"></mat-icon>
-    <span i18n>Rename</span>
-  </button>
-  @if (info?.Features?.PublicLink) {
-    <button mat-menu-item (click)="generateLinkClicked()">
-      <mat-icon fontIcon="add_link"></mat-icon>
-      <span i18n>Generate Link</span>
+</mat-menu>
+
+<mat-menu #itemMenu="matMenu">
+  <ng-template matMenuContent let-item="item" let-location="location">
+    <button mat-menu-item (click)="store().toggleSelection(item)">
+      @let selected = store().selectedItems().includes(item);
+      <mat-icon
+        [fontIcon]="selected ? 'check_box_outline_blank' : 'check_box'"
+      ></mat-icon>
+      @if (selected) {
+        <span i18n>Deselect</span>
+      } @else {
+        <span i18n>Select</span>
+      }
     </button>
-  }
-  @if (canDownload && !contextMenuItem?.IsDir) {
-    <button mat-menu-item (click)="downloadClicked()">
-      <mat-icon fontIcon="download"></mat-icon>
-      <span i18n>Download</span>
+    <button mat-menu-item (click)="copyOrMove('copy', [item], location)">
+      <mat-icon fontIcon="content_copy"></mat-icon>
+      <span i18n>Copy</span>
     </button>
-  }
+    <button mat-menu-item (click)="copyOrMove('move', [item], location)">
+      <mat-icon fontIcon="drive_file_move"></mat-icon>
+      <span i18n>Move</span>
+    </button>
+    <button mat-menu-item (click)="deleteItems([item], location)">
+      <mat-icon fontIcon="delete_outline"></mat-icon>
+      <span i18n>Delete</span>
+    </button>
+    <button mat-menu-item (click)="rename(item, location)">
+      <mat-icon fontIcon="edit"></mat-icon>
+      <span i18n>Rename</span>
+    </button>
+    @if (features()?.PublicLink) {
+      <button mat-menu-item (click)="generateLink(item, location)">
+        <mat-icon fontIcon="add_link"></mat-icon>
+        <span i18n>Generate Link</span>
+      </button>
+    }
+    @if (canDownload && !item.IsDir) {
+      <button mat-menu-item (click)="download(item, location)">
+        <mat-icon fontIcon="download"></mat-icon>
+        <span i18n>Download</span>
+      </button>
+    }
+  </ng-template>
 </mat-menu>

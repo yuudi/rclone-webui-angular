@@ -1,4 +1,4 @@
-# AGENT.md - Project Maintenance & Architecture Guide
+# AGENTS.md - Project Maintenance & Architecture Guide
 
 Welcome to the **rclone-webui-angular** project! This repository contains an Angular-based Web UI for managing [rclone](https://rclone.org/) remote control endpoints (`rclone rcd`).
 
@@ -69,6 +69,11 @@ rclone-webui-angular/
 
 ## 4. Development Workflow & Scripts
 
+Each subagent that edits files works in its own Git worktree. The primary agent merges completed changes, then removes the temporary worktree and branch.
+
+On the local Windows setup, use PowerShell and invoke `rclone.exe` explicitly.
+The `rclone` alias has been redefined.
+
 - **Install Dependencies**: `npm install`
 - **Start Dev Server** (Angular only): `npm run start:angular`
 - **Start Dev Server with Local Rclone**: `npm run start` (starts rclone rcd on port 5572 and ng serve)
@@ -77,7 +82,7 @@ rclone-webui-angular/
   - `npm run build:embed` - Embedded rclone GUI build
   - `npm run build:native` - Native wrapper build
 - **Linting & Formatting**:
-  - `npm run lint` (runs ESLint & Prettier checks)
+  - `npm run lint` (runs ESLint and Prettier with automatic fixes)
   - `npm run lint:eslint`
   - `npm run lint:prettier`
 - **Testing**: `npm run test`
@@ -97,3 +102,9 @@ rclone-webui-angular/
    - Improve global error feedback (Notification/Toast system for uncaught UI errors).
    - Strengthen TypeScript types for rclone API request/response contracts.
    - Optimize state management across services.
+
+## 6. Roadmap
+
+- **Signals and zoneless Angular**. Migrate features incrementally. Prefer signal inputs, computed state, immutable updates and OnPush. Verify async UI updates in zoneless tests before removing the global Zone.js provider, polyfill and dependency.
+- **Explorer tabs**. Add drag sorting within a panel, moving tabs between panels and splitting a tab into a new side-by-side panel. Keep a stable tab ID and one store per logical tab. Moving or remounting a tab must preserve its location, directory results, pending reads, selection, sort order, view mode and scroll position. Dispose its resources when the tab closes or the workspace is destroyed. Test keyboard alternatives and moves involving the last tab in a panel.
+- **File drag and drop**. Support dragging selections to folders and other panels. Reuse the copy and move job flow, make the destination and operation explicit, and refresh affected directories after jobs finish. Handle files dropped from the operating system through the upload flow and its size limits.

@@ -812,6 +812,126 @@
         <source>Split panel</source>
         <target state="new">Split panel</target>
       </trans-unit>
+      <trans-unit id="3193976279273491157" datatype="html">
+        <source>Actions</source>
+        <target state="translated">İşlemler</target>
+      </trans-unit>
+      <trans-unit id="5413372320913453629" datatype="html">
+        <source>Save path</source>
+        <target state="translated">Yolu kaydet</target>
+      </trans-unit>
+      <trans-unit id="7268512804642532973" datatype="html">
+        <source>Close <x id="tabName" equiv-text="label"/></source>
+        <target state="translated"><x id="tabName" equiv-text="label"/> sekmesini kapat</target>
+      </trans-unit>
+      <trans-unit id="7640416587392187464" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ selectedCount() }}"/> selected</source>
+        <target state="translated"><x id="INTERPOLATION" equiv-text="{{ selectedCount() }}"/> öğe seçildi</target>
+      </trans-unit>
+      <trans-unit id="7679393301604850402" datatype="html">
+        <source>List view</source>
+        <target state="translated">Liste görünümü</target>
+      </trans-unit>
+      <trans-unit id="2906587845957718064" datatype="html">
+        <source>Local</source>
+        <target state="translated">Yerel</target>
+      </trans-unit>
+      <trans-unit id="220382639454511076" datatype="html">
+        <source>Item actions for <x id="INTERPOLATION" equiv-text="{{ item.Name }}"/></source>
+        <target state="translated"><x id="INTERPOLATION" equiv-text="{{ item.Name }}"/> için işlemler</target>
+      </trans-unit>
+      <trans-unit id="2255875082873488097" datatype="html">
+        <source>No tabs open</source>
+        <target state="translated">Açık sekme yok</target>
+      </trans-unit>
+      <trans-unit id="103921551219467537" datatype="html">
+        <source>Clear selection</source>
+        <target state="translated">Seçimi temizle</target>
+      </trans-unit>
+      <trans-unit id="1076034653602123760" datatype="html">
+        <source>Edit path</source>
+        <target state="translated">Yolu düzenle</target>
+      </trans-unit>
+      <trans-unit id="8142006518831123192" datatype="html">
+        <source>Deselect</source>
+        <target state="translated">Seçimi kaldır</target>
+      </trans-unit>
+      <trans-unit id="5878257740360735538" datatype="html">
+        <source>Select all items</source>
+        <target state="translated">Tüm öğeleri seç</target>
+      </trans-unit>
+      <trans-unit id="3797570084942068182" datatype="html">
+        <source>Select</source>
+        <target state="translated">Seç</target>
+      </trans-unit>
+      <trans-unit id="8752128394257426597" datatype="html">
+        <source>Sort by name, descending</source>
+        <target state="translated">Ada göre azalan sırala</target>
+      </trans-unit>
+      <trans-unit id="4311303465889471086" datatype="html">
+        <source>Grid view</source>
+        <target state="translated">Izgara görünümü</target>
+      </trans-unit>
+      <trans-unit id="6357451566812902581" datatype="html">
+        <source>Copy path</source>
+        <target state="translated">Yolu kopyala</target>
+      </trans-unit>
+      <trans-unit id="2369742814572661392" datatype="html">
+        <source>Loading…</source>
+        <target state="translated">Yükleniyor…</target>
+      </trans-unit>
+      <trans-unit id="1701074134171029122" datatype="html">
+        <source>Could not copy path</source>
+        <target state="translated">Yol kopyalanamadı</target>
+      </trans-unit>
+      <trans-unit id="6556444319421068034" datatype="html">
+        <source>Select <x id="INTERPOLATION" equiv-text="{{ item.Name }}"/></source>
+        <target state="translated"><x id="INTERPOLATION" equiv-text="{{ item.Name }}"/> öğesini seç</target>
+      </trans-unit>
+      <trans-unit id="117068237894470695" datatype="html">
+        <source>More actions</source>
+        <target state="translated">Diğer işlemler</target>
+      </trans-unit>
+      <trans-unit id="276577335650445066" datatype="html">
+        <source>New folder</source>
+        <target state="translated">Yeni klasör</target>
+      </trans-unit>
+      <trans-unit id="2772954171132983554" datatype="html">
+        <source>Sort by name, ascending</source>
+        <target state="translated">Ada göre artan sırala</target>
+      </trans-unit>
+      <trans-unit id="6683788186159535830" datatype="html">
+        <source>Clipboard actions</source>
+        <target state="translated">Pano işlemleri</target>
+      </trans-unit>
+      <trans-unit id="8008460670531865661" datatype="html">
+        <source>Explorer tabs</source>
+        <target state="translated">Dosya gezgini sekmeleri</target>
+      </trans-unit>
+      <trans-unit id="8011875427159295688" datatype="html">
+        <source>Could not load this folder.</source>
+        <target state="translated">Bu klasör yüklenemedi.</target>
+      </trans-unit>
+      <trans-unit id="6932865105766151309" datatype="html">
+        <source>Upload</source>
+        <target state="translated">Yükle</target>
+      </trans-unit>
+      <trans-unit id="3553216189604488439" datatype="html">
+        <source>Modified</source>
+        <target state="translated">Değiştirilme tarihi</target>
+      </trans-unit>
+      <trans-unit id="4901790529703340453" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {1 item} other {<x id="INTERPOLATION"/> items}}</source>
+        <target state="translated">{VAR_PLURAL, plural, =1 {1 öğe} other {<x id="INTERPOLATION"/> öğe}}</target>
+      </trans-unit>
+      <trans-unit id="4127571452382238225" datatype="html">
+        <source>Explorer</source>
+        <target state="translated">Dosya gezgini</target>
+      </trans-unit>
+      <trans-unit id="45739481977493163" datatype="html">
+        <source>Size</source>
+        <target state="translated">Boyut</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

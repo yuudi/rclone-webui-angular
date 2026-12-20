@@ -1,0 +1,171 @@
+﻿<div class="scroll-area" #scrollArea (scroll)="saveScroll($event)">
+  @if (store().viewMode() === "list") {
+    <table>
+      <thead>
+        <tr>
+          <th scope="col" class="check-cell">
+            <ng-container [ngTemplateOutlet]="selectAll"></ng-container>
+          </th>
+          <th
+            scope="col"
+            [attr.aria-sort]="
+              store().sortDirection() === 'asc' ? 'ascending' : 'descending'
+            "
+          >
+            <ng-container [ngTemplateOutlet]="sort"></ng-container>
+          </th>
+          <th scope="col" class="size-cell" i18n>Size</th>
+          <th scope="col" class="date-cell" i18n>Modified</th>
+          <th scope="col" class="menu-cell">
+            <span class="visually-hidden" i18n>Actions</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of items(); track item.Path) {
+          <tr
+            [class.selected]="selectedPaths().has(item.Path)"
+            (contextmenu)="openContextMenu($event, menuTrigger)"
+          >
+            <td class="check-cell">
+              <ng-container
+                [ngTemplateOutlet]="selectItem"
+                [ngTemplateOutletContext]="{ $implicit: item }"
+              ></ng-container>
+            </td>
+            <td>
+              <ng-container
+                [ngTemplateOutlet]="itemName"
+                [ngTemplateOutletContext]="{ $implicit: item }"
+              ></ng-container>
+            </td>
+            <td class="size-cell">
+              @if (item.IsDir || item.Size < 0) {
+                —
+              } @else {
+                {{ item.Size | bytes: 1 : 1000 }}
+              }
+            </td>
+            <td class="date-cell">{{ item.ModTime | date }}</td>
+            <td class="menu-cell">
+              <button
+                type="button"
+                class="menu-button"
+                [matMenuTriggerFor]="itemMenu()"
+                [matMenuTriggerData]="{ item, location: store().location() }"
+                #menuTrigger="matMenuTrigger"
+                [attr.aria-label]="actionsLabel(item)"
+              >
+                <mat-icon fontIcon="more_vert"></mat-icon>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <div class="grid-heading">
+      <ng-container [ngTemplateOutlet]="selectAll"></ng-container>
+      <ng-container [ngTemplateOutlet]="sort"></ng-container>
+    </div>
+    <ul class="file-grid">
+      @for (item of items(); track item.Path) {
+        <li
+          [class.selected]="selectedPaths().has(item.Path)"
+          (contextmenu)="openContextMenu($event, menuTrigger)"
+        >
+          <div class="card-actions">
+            <ng-container
+              [ngTemplateOutlet]="selectItem"
+              [ngTemplateOutletContext]="{ $implicit: item }"
+            ></ng-container>
+            <button
+              type="button"
+              class="menu-button"
+              [matMenuTriggerFor]="itemMenu()"
+              [matMenuTriggerData]="{ item, location: store().location() }"
+              #menuTrigger="matMenuTrigger"
+              [attr.aria-label]="actionsLabel(item)"
+            >
+              <mat-icon fontIcon="more_vert"></mat-icon>
+            </button>
+          </div>
+          <ng-container
+            [ngTemplateOutlet]="itemName"
+            [ngTemplateOutletContext]="{ $implicit: item }"
+          ></ng-container>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (store().directory.isLoading()) {
+    <div class="status" role="status">
+      <mat-spinner diameter="24"></mat-spinner>
+      <span i18n>Loading…</span>
+    </div>
+  } @else if (store().directory.status() === "error") {
+    <div class="status error" role="alert">
+      <span i18n>Could not load this folder.</span>
+      {{ errorMessage() }}
+    </div>
+  } @else if (items().length === 0) {
+    <div class="status" i18n>Empty</div>
+  }
+</div>
+
+<ng-template #selectAll>
+  <input
+    type="checkbox"
+    aria-label="Select all items"
+    i18n-aria-label
+    [checked]="allSelected()"
+    [indeterminate]="!allSelected() && selectedPaths().size > 0"
+    [disabled]="items().length === 0"
+    (change)="store().toggleAll()"
+  />
+</ng-template>
+
+<ng-template #sort>
+  <button
+    type="button"
+    class="sort-button"
+    (click)="toggleSort()"
+    [matTooltip]="
+      store().sortDirection() === 'asc' ? sortDescending : sortAscending
+    "
+  >
+    <span i18n>Name</span>
+    <mat-icon
+      [fontIcon]="
+        store().sortDirection() === 'asc' ? 'arrow_upward' : 'arrow_downward'
+      "
+    ></mat-icon>
+  </button>
+</ng-template>
+
+<ng-template #selectItem let-item>
+  <input
+    type="checkbox"
+    [attr.aria-label]="selectLabel(item)"
+    [checked]="selectedPaths().has(item.Path)"
+    (change)="store().toggleSelection(item)"
+  />
+</ng-template>
+
+<ng-template #itemName let-item>
+  <button
+    type="button"
+    class="item-name"
+    (click)="itemOpen.emit(item)"
+    [title]="item.Name"
+  >
+    @let icon = item | fileIcon;
+    <mat-icon
+      class="file-icon"
+      [attr.data-icon]="icon"
+      [fontIcon]="icon"
+    ></mat-icon>
+    <span>{{ item.Name }}</span>
+  </button>
+</ng-template>

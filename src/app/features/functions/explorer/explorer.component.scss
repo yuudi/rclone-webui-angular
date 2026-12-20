@@ -1,29 +1,77 @@
-.group-container {
+:host {
   display: flex;
-  flex-direction: row;
-  > * {
-    flex: 1;
-  }
+  flex: 1 0 0;
+  min-height: 32rem;
+  flex-direction: column;
+  background: #f5f7fc;
+  color: #20283e;
+  padding: 0 clamp(8px, 1.66vw, 24px) 16px;
 }
 
-.group-card {
-  margin: 1em;
-}
-
-.new-group-hint {
+header,
+.clipboard {
   display: flex;
   align-items: center;
-  margin: 1em;
+  gap: 10px;
+  min-width: 0;
+}
 
-  .mat-icon {
-    margin: 0.5em;
+header {
+  justify-content: space-between;
+  min-height: 72px;
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 600;
+}
+
+.clipboard {
+  background: #e7ecff;
+  color: #3549a8;
+  padding-inline: 14px 4px;
+  border-radius: 24px;
+  font-size: 14px;
+  mat-icon,
+  button {
+    flex-shrink: 0;
+  }
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 
-.spacer {
-  flex: 1 1 auto;
+.panels {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: 100%;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(min(100%, 22rem), 1fr);
+  gap: 16px;
+  overflow-x: auto;
 }
 
-.icon--rotate90 {
-  transform: rotate(90deg);
+:host-context(.dark-theme) {
+  background: #202126;
+  color: #eef1ff;
+  .clipboard {
+    background: #323c61;
+    color: #dce3ff;
+  }
+}
+@media (max-width: 520px) {
+  header {
+    min-height: 56px;
+  }
+  .clipboard {
+    gap: 4px;
+    padding-inline: 8px 0;
+  }
+  .clipboard mat-icon {
+    display: none;
+  }
 }

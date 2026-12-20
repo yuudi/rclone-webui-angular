@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
+﻿import { ChangeDetectionStrategy, Component, Inject } from '@angular/core';
 
 import {
   MAT_DIALOG_DATA,
@@ -16,7 +16,7 @@ import { DirectoryItem } from '../../explorer.model';
   selector: 'app-delete-confirm-dialog',
   templateUrl: './delete-confirm-dialog.component.html',
   styleUrls: ['./delete-confirm-dialog.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     MatDialogTitle,
     CdkScrollable,

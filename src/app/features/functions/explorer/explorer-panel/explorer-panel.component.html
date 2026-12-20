@@ -1,0 +1,134 @@
+<div class="panel-header">
+  @if (tabs().length) {
+    <div
+      #tabList
+      class="tab-list"
+      role="tablist"
+      aria-label="Explorer tabs"
+      i18n-aria-label
+    >
+      @for (tab of tabs(); track tab.id; let index = $index) {
+        @let active = tab.id === panel().activeTabId;
+        <div class="tab" [class.active]="active" role="presentation">
+          <button
+            #tabButton
+            type="button"
+            class="tab-button"
+            role="tab"
+            [id]="'explorer-tab-' + tab.id"
+            [attr.aria-controls]="'explorer-tab-panel-' + tab.id"
+            [attr.aria-selected]="active"
+            [tabIndex]="active ? 0 : -1"
+            [title]="tab.location"
+            (click)="activateTab(tab.id)"
+            (keydown)="handleTabKey($event, index, tab.id)"
+          >
+            <mat-icon [fontIcon]="tab.icon" class="material-icons-outlined" />
+            <span class="tab-label">{{ tab.label }}</span>
+          </button>
+          <button
+            type="button"
+            class="icon-button close-tab"
+            [attr.aria-label]="tab.closeLabel"
+            [tabIndex]="active ? 0 : -1"
+            matTooltip="Close"
+            i18n-matTooltip
+            (click)="closeTab(tab.id)"
+          >
+            <mat-icon fontIcon="close" />
+          </button>
+        </div>
+      }
+    </div>
+  }
+  <button
+    #addTabButton
+    type="button"
+    class="icon-button add-tab"
+    i18n-aria-label
+    aria-label="New Tab"
+    i18n-matTooltip
+    matTooltip="New Tab"
+    [matMenuTriggerFor]="backendMenu"
+  >
+    <mat-icon fontIcon="add" />
+  </button>
+  <div class="panel-actions">
+    <button
+      type="button"
+      class="icon-button"
+      i18n-aria-label
+      aria-label="Split panel"
+      i18n-matTooltip
+      matTooltip="Split panel"
+      (click)="workspace.splitPanel()"
+    >
+      <mat-icon
+        fontIcon="splitscreen"
+        class="material-symbols-outlined split-icon"
+      />
+    </button>
+    @if (workspace.panels().length > 1) {
+      <button
+        type="button"
+        class="icon-button"
+        i18n-aria-label
+        aria-label="Close panel"
+        i18n-matTooltip
+        matTooltip="Close panel"
+        (click)="workspace.closePanel(panel().id)"
+      >
+        <mat-icon fontIcon="tab_close" class="material-symbols-outlined" />
+      </button>
+    }
+  </div>
+</div>
+
+<mat-menu #backendMenu>
+  @for (backend of backends(); track backend) {
+    <button mat-menu-item (click)="openTab(backend)">
+      <mat-icon fontIcon="cloud_queue" class="material-icons-outlined" />
+      <span>{{ backend }}</span>
+    </button>
+  }
+  @if (localFsList().length > 1) {
+    <button mat-menu-item [matMenuTriggerFor]="localMenu">
+      <mat-icon fontIcon="desktop_windows" class="material-icons-outlined" />
+      <span>{{ localFilesystemLabel }}</span>
+    </button>
+  } @else {
+    <button mat-menu-item (click)="openTab(localFsList()[0] ?? '')">
+      <mat-icon fontIcon="desktop_windows" class="material-icons-outlined" />
+      <span>{{ localFilesystemLabel }}</span>
+    </button>
+  }
+</mat-menu>
+
+<mat-menu #localMenu>
+  @for (drive of localFsList(); track drive) {
+    <button mat-menu-item (click)="openTab(drive)">{{ drive }}:</button>
+  }
+</mat-menu>
+
+@for (tab of tabs(); track tab.id) {
+  @let active = tab.id === panel().activeTabId;
+  <div
+    class="tab-panel"
+    role="tabpanel"
+    [id]="'explorer-tab-panel-' + tab.id"
+    [attr.aria-labelledby]="'explorer-tab-' + tab.id"
+    [hidden]="!active"
+  >
+    @if (active) {
+      <app-explorer-viewer [store]="tab.store" />
+    }
+  </div>
+} @empty {
+  <div class="empty-panel">
+    <mat-icon fontIcon="folder_open" class="material-icons-outlined" />
+    <p i18n>No tabs open</p>
+    <button mat-button type="button" [matMenuTriggerFor]="backendMenu">
+      <span i18n>New Tab</span>
+    </button>
+  </div>
+}
