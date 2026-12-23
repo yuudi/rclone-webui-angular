@@ -1,5 +1,11 @@
 # Rclone-Webui-Angular
 
+Rclone has release official redesigned web gui. This repository is therefore discontinued and archived.
+
+Please use official rclone web gui by running: `rclone gui`
+
+---
+
 This project is another webui for [rclone](https://github.com/rclone/rclone)
 
 WARNING: this project is still in development, please do not use it in production environment
